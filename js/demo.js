@@ -161,10 +161,14 @@ const PDP_STEPS=[
   expect:'Fewer exits from this page, and more product views per visit.'}
 ];
 const SALE_STEPS=[
- {sel:'.sx-hero',t:'A sale page that sells the event',c:10,
-  why:'Clicking Sale on the current site drops shoppers into a list of 54 mattresses sorted by price, starting with a 4-inch foam mattress. We open with the offer, a ticking countdown, and the single biggest markdown in the sale.',
+ {sel:'.hx',t:'A sale page that sells the event',c:10,
+  why:'Clicking Sale on the current site drops shoppers into a list of 54 mattresses sorted by price, starting with a 4-inch foam mattress. We open with a full event banner in the look of the clearance ads: a ticking countdown up top, the offer in giant type, a large 3D Luna, four ways to save, and a ticker of real deals.',
   matters:'The first screen decides whether a shopper believes there is a real deal here. A plain product list says “nothing special”.',
   expect:'Fewer people leaving the sale page right away, and more clicks into deals.'},
+ {sel:'.hx-l3',t:'Luna greets every shopper, live',c:6,
+  why:'Our mascot stands beside the offer as a large 3D character. She waves hello, turns to follow the cursor and waves again when tapped.',
+  matters:'Movement draws the eye to the offer, and a friendly face makes a big clearance feel personal instead of pushy. It ties the sale page to the Luna guides and the Ask Luna chat.',
+  expect:'More time on the first screen, and more shoppers scrolling into the deals and opening Ask Luna.'},
  {sel:'.sx-nav',t:'Every way to shop the sale, one tap away',c:7,
   why:'A sticky bar lets shoppers jump to biggest savings, budget, need, brand, most popular, the deal finder or bases and bedding, with the time left always showing.',
   matters:'Different shoppers want different ways in. Nobody should have to scroll a list to find theirs.',
