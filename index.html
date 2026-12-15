@@ -323,7 +323,18 @@ nav.main .sale>a{gap:10px}
 .store .meta div{display:flex;gap:10px;align-items:flex-start}
 .store .meta svg{color:var(--gold);flex:none}
 .open{color:#7be3a7;font-weight:600}
-.near{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.near{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}
+.store .sh{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.store .chg{background:none;border:0;padding:0;color:#fff;font:inherit;font-weight:600;font-size:14px;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px;cursor:pointer}
+.store .chg:hover{color:var(--gold)}
+.store .untangle{margin:22px 0 0;color:#e1e9f4;font-size:16px;line-height:1.55;max-width:560px}
+.near .nlab{font-size:13px;color:#9fb1c8;margin-right:4px}
+.near button small{margin-left:8px;color:#9fb1c8;font-size:12px}.near button:hover small{color:var(--mut)}
+.sfind{display:flex;gap:8px;margin-top:16px;max-width:460px}
+.sfind label{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:0 16px;min-height:48px;color:var(--navy)}
+.sfind input{border:0;outline:0;flex:1;font:inherit;font-size:16px;min-width:0;color:var(--ink);background:none}
+.sfind .btn{min-height:48px;padding:0 22px}
+.store .allst{background:none;border:0;padding:0;margin-top:14px;color:#fff;font:inherit;font-weight:600;font-size:14px;cursor:pointer}.store .allst:hover{color:var(--gold)}
 .near button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:0 14px;min-height:40px;font-size:14px}
 .near button:hover{background:#fff;color:var(--navy)}
 .stfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px;text-align:center}
@@ -445,6 +456,21 @@ footer a:hover{color:#fff}
 .slist button{display:flex;width:100%;justify-content:space-between;gap:12px;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:14px 4px;color:var(--ink)}
 .slist button:hover{background:var(--soft)}
 .slist small{color:var(--mut)}
+#stores .pn{width:min(620px,100%);display:flex;flex-direction:column;max-height:88vh}
+#stores .slist{overflow:auto;flex:1;margin:0 -4px;padding:0 4px}
+.ssearch{display:flex;gap:8px;margin:14px 0 6px;flex-wrap:wrap}
+.sqw{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:0 16px;min-height:48px}
+.sqw:focus-within{border-color:var(--navy)}
+.sqw input{border:0;outline:0;flex:1;font:inherit;font-size:16px;background:none;min-width:0}
+.sgeo{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--navy);color:var(--navy);background:#fff;border-radius:999px;padding:0 16px;min-height:48px;font-weight:700;font-size:14px;cursor:pointer}
+.sgeo svg{width:18px;height:18px}.sgeo:hover{background:var(--navy);color:#fff}
+.scount{font-size:13px;color:var(--mut);margin:6px 2px 2px}
+.slist .sd{text-align:right;white-space:nowrap}
+.slist .me,.slist .soon{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--gold);color:var(--deep)}
+.slist .soon{background:var(--soft);color:var(--mut)}
+.slist button[disabled]{opacity:.6;cursor:default}
+.slist button[aria-current]{background:#fff8e6}
+.slist .none{padding:20px 4px;color:var(--mut)}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:120;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
 .credit{position:fixed;left:14px;bottom:14px;z-index:90;background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.12);border-radius:999px;font-size:12px;padding:6px 12px;font-weight:600}
@@ -924,19 +950,21 @@ window.lunaKit=(()=>{let p;return()=>p||(p=new Promise((res,rej)=>{const sc=docu
  <div class="w">
   <div class="ph"><img src="img/storefront.jpg" alt="Mancini's Sleepworld storefront"></div>
   <div class="info">
-   <span class="pill">Your nearest store</span>
+   <div class="sh"><span class="pill">Your nearest store</span><button class="chg" type="button" data-open="stores">Change location</button></div>
    <h2 style="margin-top:12px">Try it in store at <span class="sname">Livermore</span></h2>
    <div class="meta">
     <div><svg class="ic"><use href="#i-pin"/></svg><span class="saddr">3062 W Jack London Blvd, Livermore, CA 94550</span></div>
-    <div><svg class="ic"><use href="#i-clock"/></svg><span><span class="open">Open today</span> · Mon to Fri 10am to 8pm, Sat and Sun 10am to 7pm</span></div>
+    <div><svg class="ic"><use href="#i-clock"/></svg><span><span class="open">Open today</span> · <span class="shrs">Mon to Fri 10am to 8pm, Sat and Sun 10am to 7pm</span></span></div>
     <div><svg class="ic"><use href="#i-phone"/></svg><span class="sphone">925-245-5000</span></div>
    </div>
    <div style="display:flex;gap:10px;flex-wrap:wrap">
-    <a class="btn b-gold" href="https://www.sleepworld.com/locations">Get directions</a>
+    <a class="btn b-gold sdir" target="_blank" rel="noopener" href="https://www.sleepworld.com/locations">Get directions</a>
     <button class="btn b-ghost" data-toast="Opening SleepMatch visit booking…" style="background:transparent;color:#fff;border-color:#fff">Book a SleepMatch visit</button>
    </div>
-   <p style="margin:20px 0 0;color:#c6d3e4;font-size:15px">Lie down on Tempur-Pedic, Stearns &amp; Foster, Sealy, Avocado and more, side by side.</p>
+   <p class="untangle">Mattress shopping can feel like a maze. Let our team untangle the confusion, then try the top brands side by side and feel the difference for yourself.</p>
    <div class="near" aria-label="Other nearby stores"></div>
+   <form class="sfind" id="sfind" role="search"><label><svg class="ic"><use href="#i-pin"/></svg><input id="sfq" type="search" placeholder="Find a store by city or ZIP" aria-label="Find a store by city or ZIP"></label><button class="btn b-gold" type="submit">Find</button></form>
+   <button class="allst" type="button" data-open="stores">See all 56 locations →</button>
   </div>
  </div>
  <div class="w" style="box-shadow:none;display:block;padding:0 20px;border-radius:0">
@@ -1127,8 +1155,9 @@ window.lunaKit=(()=>{let p;return()=>p||(p=new Promise((res,rej)=>{const sc=docu
 
 <div class="modal" id="stores" role="dialog" aria-label="Choose your store"><div class="bg" data-close></div><div class="pn">
  <div style="display:flex;justify-content:space-between;align-items:center"><h3>Choose your store</h3><button class="x" data-close aria-label="Close">×</button></div>
+ <div class="ssearch"><label class="sqw"><svg class="ic"><use href="#i-pin"/></svg><input id="sq" type="search" placeholder="Search by city, ZIP or store name" aria-label="Search stores"></label><button class="sgeo" id="sgeo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Use my location</button></div>
+ <p class="scount" id="scount"></p>
  <div class="slist" id="slist"></div>
- <a class="lk" style="display:inline-block;margin-top:14px" href="https://www.sleepworld.com/locations">See all 56 stores</a>
 </div></div>
 
 <div class="toast" id="toast"></div>
@@ -1393,13 +1422,31 @@ const TP=['Best Cooling Mattresses of 2026','Best Mattresses for Side Sleepers i
 $('#tips').innerHTML=TP.map(t=>`<a class="tip" href="${SW}/blog">${t}<span>→</span></a>`).join('');
 
 // stores (from sleepworld.com/locations)
-const S=[['Livermore','3062 W Jack London Blvd, Livermore, CA 94550','925-245-5000'],['Dublin','7850 Dublin Blvd, Dublin, CA 94568','925-828-9760'],['San Ramon','110 Sunset Dr, San Ramon, CA 94583','925-806-0500'],['Union City','30970 Courthouse Dr, Union City, CA 94587','510-324-4700'],['Fremont','43479 Boscell Rd, Fremont, CA 94538','510-490-0100'],['Walnut Creek','1359 N. Main St., Walnut Creek, CA 94596','925-932-9200'],['San Leandro','1933 Davis St. #102, San Leandro, CA 94577','510-908-6100'],['Milpitas','217 Ranch Dr, Milpitas, CA 95035','408-957-0800']];
+const S=[["Livermore","3062 W Jack London Blvd, Livermore, CA 94550","925-245-5000",37.696,-121.8459,8,"Livermore","94550"],["Dublin","7850 Dublin Blvd, Dublin, CA 94568","925-828-9760",37.7034,-121.9307,8,"Dublin","94568"],["San Ramon","110 Sunset Dr, San Ramon, CA 94583","925-806-0500",37.7616,-121.9618,8,"San Ramon","94583"],["Union City","30970 Courthouse Dr, Union City, CA 94587","510-324-4700",37.602,-122.0678,8,"Union City","94587"],["Fremont","43479 Boscell Rd, Fremont, CA 94538","510-490-0100",37.5019,-121.9762,8,"Fremont","94538"],["Walnut Creek","1359 N. Main St., Walnut Creek, CA 94596","925-932-9200",37.8985,-122.0608,8,"Walnut Creek","94596"],["San Leandro","1933 Davis St. #102, San Leandro, CA 94577","510-908-6100",37.7176,-122.1807,8,"San Leandro","94577"],["Milpitas","217 Ranch Dr, Milpitas, CA 95035","408-957-0800",37.4292,-121.9195,8,"Milpitas","95035"],["Brentwood","6367 Lone Tree Way Suite A, Brentwood, CA 94513","925-634-7800",37.9605,-121.7346,8,"Brentwood","94513"],["Tracy","2884 W. Grant Line Rd., Tracy, CA 95304","209-835-7800",37.7529,-121.4689,8,"Tracy","95304"],["Pittsburg","4535 Century Blvd, Pittsburg, CA 94565","925-755-4600",38.0074,-121.8367,7,"Pittsburg","94565"],["Concord","1000 Sunvalley Blvd, Concord, CA 94523","925-689-9300",37.9624,-122.0611,8,"Concord","94523"],["Alameda","2298 S. Shore Center, Alameda, CA 94501","510-749-4800",37.7568,-122.252,8,"Alameda","94501"],["Oakland","3000 Broadway, Oakland, CA 94611","510-607-8816",37.8188,-122.2618,8,"Oakland","94611"],["Palo Alto","2080 El Camino Real, Palo Alto, CA 94306","650-838-0200",37.4271,-122.149,8,"Palo Alto","94306"],["Mountain View","2034 W. El Camino Real, Mountain View, CA 94040","650-988-1300",37.3956,-122.1002,8,"Mountain View","94040"],["Sunnyvale","968 E El Camino Real, Sunnyvale, CA 94087","408-245-6251",37.3518,-122.0098,8,"Sunnyvale","94087"],["Redwood City","2700 El Camino Real, Redwood City, CA 94061","650-367-1770",37.4714,-122.2153,8,"Redwood City","94061"],["Santa Clara","50 N Winchester Blvd, Santa Clara, CA 95050","408-261-7400",37.3244,-121.9506,8,"Santa Clara","95050"],["Berkeley","1099 Ashby Ave, Berkeley, CA 94710","510-540-8000",37.8524,-122.2873,8,"Berkeley","94710"],["Evergreen","1789 Capitol Expressway, San Jose, CA 95121","408-238-3000",37.31,-121.8102,8,"San Jose","95121"],["San Mateo","3806 S. El Camino Real, San Mateo, CA 94403","650-212-0200",37.5331,-122.2934,8,"San Mateo","94403"],["Cupertino","10465 S De Anza Blvd, Cupertino, CA 95014","408-725-7925",37.3163,-122.0355,8,"Cupertino","95014"],["Campbell","1870 S. Bascom Ave, Campbell, CA 95008","408-559-4800",37.2896,-121.9314,8,"Campbell","95008"],["Burlingame","1426 Burlingame Ave., Burlingame, CA 94010","650-389-6972",37.5777,-122.3491,8,"Burlingame","94010"],["Saratoga","1807 Saratoga Ave, Saratoga, CA 95070","408-252-2500",37.2895,-121.9953,8,"Saratoga","95070"],["San Jose","1086 Blossom Hill Rd, San Jose, CA 95123","408-264-6100",37.2494,-121.8742,8,"San Jose","95123"],["Potrero Hill","2300 16th St. #285, San Francisco, CA 94103","415-529-2336",37.7663,-122.408,7,"San Francisco","94103"],["Los Gatos","15545 Los Gatos Blvd., Los Gatos, CA 95032","408-560-9789",37.2429,-121.9602,8,"Los Gatos","95032"],["Nob Hill","1450 Van Ness Ave, San Francisco, CA 94109","415-447-1841",37.7892,-122.4217,7,"San Francisco","94109"],["Pinole","1336 Fitzgerald Dr, Pinole, CA 94564","510-758-3800",37.9866,-122.3119,8,"Pinole","94564"],["Laurel Heights","2950 Geary Blvd, San Francisco, CA 94118","415-750-0500",37.7823,-122.4508,7,"San Francisco","94118"],["Colma","5075 Junipero Serra Blvd, Colma, CA 94014","650-755-9100",37.6716,-122.4646,8,"Colma","94014"],["Stockton","6555 Pacific Ave, Stockton, CA 95207","209-951-5400",38.0095,-121.323,8,"Stockton","95207"],["Vallejo","121 Plaza Drive Suite 501, Vallejo, CA 94591","707-647-2240",38.1316,-122.2176,8,"Vallejo","94591"],["Pacifica","1430 Linda Mar Shopping Center, Pacifica, CA 94044","650-290-8122",37.594,-122.5042,8,"Pacifica","94044"],["San Rafael","620 Francisco Blvd. West, San Rafael, CA 94901","415-256-9800",37.9634,-122.5133,8,"San Rafael","94901"],["Lodi","2631 Reynolds Ranch Pkwy, Lodi, CA 95240","209-224-8460",38.1003,-121.2668,8,"Lodi","95240"],["Modesto","3250 Dale Rd Suite H, Modesto, CA 95356","209-524-7700",37.6871,-121.0489,8,"Modesto","95356"],["Vacaville","1001A Helen Power Drive, Vacaville, CA 95687","707-448-3720",38.3654,-121.962,8,"Vacaville","95687"],["Novato","65 Rowland Wy., Novato, CA 94945","415-892-5600",38.0938,-122.558,8,"Novato","94945"],["Riverbank","2107 Claribel Rd., Riverbank, CA 95367","916-588-4035",37.7124,-120.9618,0,"Riverbank","95367"],["Gilroy","8767 San Ysidro Ave, Gilroy, CA 95020","408-846-5300",37.0276,-121.568,8,"Gilroy","95020"],["Capitola","2647 41st Ave, Soquel, CA 95073","831-477-1300",36.9852,-121.9653,8,"Soquel","95073"],["Napa","4020 Bel Aire Plaza, Napa, CA 94558","707-492-1010",38.3221,-122.3064,8,"Napa","94558"],["Elk Grove","8225 Laguna Blvd, Elk Grove, CA 95758","916-588-4365",38.4222,-121.406,8,"Elk Grove","95758"],["Petaluma","201 S McDowell Blvd STE A, Petaluma, CA 94954","707-762-6400",38.2493,-122.6253,8,"Petaluma","94954"],["Davis","4525 Fermi Place, Davis, CA 95618","916-588-4036",38.5492,-121.7088,8,"Davis","95618"],["Arden","2001 Arden Way, Sacramento, CA 95825","916-588-4037",38.5967,-121.4191,8,"Sacramento","95825"],["Salinas","1920 N Davis Rd, Salinas, CA 93907","831-444-8000",36.7187,-121.6674,8,"Salinas","93907"],["Santa Rosa North","1993A Santa Rosa Ave, Santa Rosa, CA 95407","707-525-1900",38.4189,-122.7142,8,"Santa Rosa","95407"],["Monterey","2080 California Ave, Sand City, CA 93955","831-394-0200",36.6211,-121.8431,8,"Sand City","93955"],["Citrus Heights","7975-B Greenback Ln., Citrus Heights, CA 95610","916-588-4034",38.6795,-121.2686,8,"Citrus Heights","95610"],["Folsom","2780 E Bidwell St. #100, Folsom, CA 95630","916-588-2818",38.6562,-121.1204,8,"Folsom","95630"],["Roseville","10333 Fairway Dr. Suite 160, Roseville, CA 95678","916-588-2723",38.7888,-121.284,8,"Roseville","95678"],["Rocklin","5116 Commons Dr ste. 101, Rocklin, CA 95677","916-588-2828",38.803,-121.2089,8,"Rocklin","95677"]];
 let cur=0;
-function setStore(i){cur=i;const [n,a,p]=S[i];$$('.sname').forEach(e=>e.textContent=n);$('.sname2').textContent=n;$('.saddr').textContent=a;$('.sphone').textContent=p;$('.sphone2').textContent=n+': '+p;
- const now=new Date(),wk=now.getDay()%6!==0;$('.shours').textContent='Open today until '+(wk?'8pm':'7pm');
- $('.near').innerHTML=S.map((s,k)=>k==i?'':`<button data-s="${k}">${s[0]}</button>`).slice(0,6).join('');}
-$('#slist').innerHTML=S.map(([n,a,p],k)=>`<button data-s="${k}"><span><b>${n}</b><br><small>${a}</small></span><small>${p}</small></button>`).join('');
-document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){setStore(+b.dataset.s);$('#stores').classList.remove('on');toast(S[+b.dataset.s][0]+' is now your store.')}});
+const hv=(la,lo,b)=>{const R=3959,r=Math.PI/180,dl=(b[3]-la)*r,dg=(b[4]-lo)*r,h=Math.sin(dl/2)**2+Math.cos(la*r)*Math.cos(b[3]*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const mi=(i,j)=>hv(S[i][3],S[i][4],S[j]);
+function setStore(i){cur=i;const [n,a,p,,,c]=S[i];$$('.sname').forEach(e=>e.textContent=n);$('.sname2').textContent=n;$('.saddr').textContent=a;$('.sphone').textContent=p;$('.sphone2').textContent=n+': '+p;
+ const now=new Date(),wk=now.getDay()%6!==0;$('.shours').textContent='Open today until '+(wk?c:7)+'pm';const sh=$('.shrs');if(sh)sh.textContent='Mon to Fri 10am to '+c+'pm, Sat and Sun 10am to 7pm';
+ const nb=S.map((x,k)=>[k,mi(i,k)]).filter(([k])=>k!==i&&S[k][5]).sort((x,y)=>x[1]-y[1]).slice(0,3);
+ const ne=$('.near');if(ne)ne.innerHTML='<span class="nlab">Also near you</span>'+nb.map(([k,d])=>`<button data-s="${k}">${S[k][0]}<small>${d.toFixed(1)} mi</small></button>`).join('');
+ const g=$('.sdir');if(g)g.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent("Mancini's Sleepworld "+a);
+ renderList();}
+let qry='',from=null;
+function renderList(){const q=qry.trim().toLowerCase();let L=S.map((x,k)=>k);
+ const zip=/^\d{3,5}$/.test(q);
+ if(q&&!zip)L=L.filter(k=>(S[k][0]+' '+S[k][6]+' '+S[k][7]).toLowerCase().includes(q));
+ const dist=k=>from?hv(from[0],from[1],S[k]):(zip?Math.abs(+S[k][7]-+q.padEnd(5,'0')):mi(cur,k));
+ L.sort((x,y)=>dist(x)-dist(y));
+ $('#slist').innerHTML=L.length?L.map(k=>{const [n,a,p,,,c]=S[k];const d=from?hv(from[0],from[1],S[k]):mi(cur,k);return `<button data-s="${k}"${c?'':' disabled'}${k===cur?' aria-current="true"':''}><span><b>${n}</b>${k===cur?'<em class="me">Your store</em>':''}${c?'':'<em class="soon">Coming soon</em>'}<br><small>${a}</small></span><small class="sd">${(!zip||from)&&k!==cur?d.toFixed(1)+' mi<br>':''}${p}</small></button>`}).join(''):`<p class="none">No stores match "${qry.replace(/[<>&"]/g,'')}". Try a nearby city or ZIP.</p>`;
+ $('#scount').textContent=q?(zip?'Closest to ZIP '+q:L.length+' of '+S.length+' locations'):(from?'Closest to you':S.length+' locations, nearest to '+S[cur][0]+' first');}
+$('#sq').addEventListener('input',e=>{qry=e.target.value;from=null;renderList()});
+$('#sgeo').addEventListener('click',()=>{if(!navigator.geolocation){toast('Location is not available in this browser.');return}
+ navigator.geolocation.getCurrentPosition(p=>{from=[p.coords.latitude,p.coords.longitude];qry='';$('#sq').value='';renderList()},()=>toast('We couldn’t get your location. Try a city or ZIP.'))});
+function openStores(q){$('#stores').classList.add('on');if(q!=null){qry=q;from=null;$('#sq').value=q;renderList()}setTimeout(()=>$('#sq').focus(),50)}
+$$('[data-open="stores"]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();openStores()}));
+const sf=$('#sfind');if(sf)sf.addEventListener('submit',e=>{e.preventDefault();openStores($('#sfq').value)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b&&!b.disabled){setStore(+b.dataset.s);$('#stores').classList.remove('on');const f=$('#sfq');if(f)f.value='';toast(S[+b.dataset.s][0]+' is now your store.')}});
 setStore(0);
 
 // modal, drawer, toast
