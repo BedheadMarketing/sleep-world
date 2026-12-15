@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mattress Brands | Compare Top Brands | Mancini's Sleepworld</title>
+<meta name="claude:search" content="A clickable homepage redesign concept for Mancini's Sleepworld, a Bay Area mattress and furniture retailer. Visitors see the Year End Clearance sale, shop by need, size, comfort level or brand, find their nearest store, and use a mattress-finder hub. Navy and gold retail look with real product photos, responsive for desktop and phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--navy:#1d4470;--navy2:#27446e;--deep:#132e4d;--gold:#f4b928;--sale:#e5532d;--ink:#1b2a3d;--mut:#5b6b80;--line:#e3e8ef;--soft:#f3f6fa;--cream:#fbf6ea}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.08;margin:0;color:var(--navy);letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:700}
+h3{font-size:19px;font-weight:600}
+.sub{color:var(--mut);margin:8px 0 0;max-width:60ch}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.lk{color:var(--navy);font-weight:600;border-bottom:2px solid var(--gold);padding-bottom:2px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font-weight:600;font-size:16px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(19,46,77,.18)}
+.b-sale{background:var(--sale);color:#fff}
+.b-navy{background:var(--navy);color:#fff}
+.b-gold{background:var(--gold);color:var(--deep)}
+.b-ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+sec,section{display:block}
+.pad{padding:64px 0}
+.ic{width:22px;height:22px;flex:none}
+
+/* promo bar */
+.promo{background:var(--deep);color:#fff;font-size:14px}
+.promo .w{display:flex;align-items:center;justify-content:center;gap:14px;min-height:42px;flex-wrap:wrap;padding-block:6px;text-align:center}
+.promo b{color:var(--gold)}
+.cd{display:inline-flex;gap:6px;font-variant-numeric:tabular-nums}
+.cd span{background:rgba(255,255,255,.12);border-radius:6px;padding:1px 7px}
+.promo a{text-decoration:underline;text-underline-offset:3px;font-weight:600}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 1px 0 var(--line)}
+.top{display:flex;align-items:center;gap:18px;padding:12px 20px;max-width:1240px;margin:0 auto}
+.logo img{height:46px;width:auto}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:999px;padding:0 16px;min-height:46px;max-width:460px}
+.search input{border:0;background:none;font:inherit;font-size:16px;width:100%;outline:none;color:var(--ink)}
+.store-pill{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.25;background:none;border:0;text-align:left;color:var(--ink);padding:4px 6px;border-radius:10px}
+.store-pill:hover{background:var(--soft)}
+.store-pill small{display:block;color:#1b8a4b;font-weight:500}
+.tools{display:flex;align-items:center;gap:16px;margin-left:auto;font-size:14px;font-weight:500;color:var(--navy)}
+.tools a{display:flex;align-items:center;gap:6px}
+.burger{display:none;background:none;border:0;padding:8px;color:var(--navy)}
+nav.main{border-top:1px solid var(--line);position:relative}
+nav.main ul{list-style:none;margin:0 auto;padding:0 20px;max-width:1240px;display:flex;gap:2px;align-items:stretch}
+nav.main li{position:static}
+nav.main li>a{display:flex;align-items:center;gap:5px;min-height:48px;padding:0 13px;font-weight:500;color:var(--navy);font-size:15px;border-bottom:3px solid transparent;transition:border-color .2s}
+nav.main .chev{width:12px;height:12px;opacity:.55;transition:transform .25s}
+nav.main li.open>a{border-color:var(--gold)}nav.main li.open .chev{transform:rotate(180deg)}
+nav.main .sale>a{color:var(--sale);font-weight:700}
+nav.main .right{margin-left:auto}
+.mega{position:absolute;left:0;right:0;top:100%;z-index:60;background:#fff;border-top:1px solid var(--line);box-shadow:0 24px 48px rgba(19,46,77,.18);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+nav.main li.open .mega{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+.mw{max-width:1240px;margin:0 auto;padding:26px 34px 24px}
+.mgrid{display:grid;gap:34px;align-items:start}
+.g-mat{grid-template-columns:.8fr .8fr .9fr 1.9fr 1.35fr}.g-fur{grid-template-columns:2.6fr .9fr 1.3fr}.g-bed{grid-template-columns:1fr 1.6fr 1.3fr}
+.g-mat{align-items:stretch}.mpcol{display:flex;flex-direction:column}.mpcol h4{visibility:hidden}.mpcol .mpromo{flex:1;min-height:0}
+.g-bed{align-items:stretch}.g-bed .mfeat{align-items:stretch}.g-bed .mfi{aspect-ratio:auto;min-height:200px}.g-bed .mfc{align-self:center}
+.g-need{align-items:stretch}.g-need .mtiles{display:flex;flex-direction:column}.g-need .ng{flex:1;grid-auto-rows:1fr}.g-need .mn{justify-content:space-between}
+.g-need{grid-template-columns:2.6fr 1.3fr}.g-match,.g-ex{grid-template-columns:1.1fr 2fr}.g-st{grid-template-columns:2fr 1fr}
+.mega h4{margin:0 0 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.mcol a{display:block;padding:5px 0;font-size:15px;color:var(--ink);transition:color .15s,transform .15s}
+.mcol a:hover,.mcol a:focus-visible{color:var(--navy);transform:translateX(3px);font-weight:600}
+.mcol a.mhl{color:var(--sale);font-weight:700}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tg.t4{grid-template-columns:repeat(4,1fr)}.tg.t2{grid-template-columns:1fr 1fr}
+.mt{display:block;color:var(--ink)}
+.mti{display:block;border-radius:12px;overflow:hidden;aspect-ratio:3/2;background:var(--soft)}
+.tg.t4 .mti{aspect-ratio:4/5}.tg.t2 .mti{aspect-ratio:16/9}
+.mti img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.mt:hover .mti img{transform:scale(1.06)}
+.mt b{display:block;margin-top:8px;font-size:14px;color:var(--navy)}.mt small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.mt:hover b{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.mfeat{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:center;background:var(--soft);border-radius:16px;padding:12px}
+.mfi{border-radius:12px;overflow:hidden;aspect-ratio:3/2}.mfi img{width:100%;height:100%;object-fit:cover;transition:opacity .2s}
+.mfc b{display:block;font-size:19px;line-height:1.25;color:var(--navy);margin-bottom:10px}
+.mfd{display:block;font-size:14px;line-height:1.45;color:var(--mut);margin:-4px 0 14px;min-height:3em}
+.mlink{font-weight:700;color:var(--sale);font-size:14px}
+.mpromo{position:relative;display:block;min-height:240px;border-radius:16px;padding:20px 20px 18px;color:#fff;overflow:hidden;background:url(img/stars.png) 0 0/400px 400px,radial-gradient(260px 200px at 80% 90%,rgba(244,185,40,.25),transparent 70%),var(--deep)}
+.mpromo .mk{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.mpromo b{display:block;font-size:22px;line-height:1.15;margin:6px 0 6px;max-width:72%}
+.mpromo .mp{display:block;font-size:13px;opacity:.85;max-width:64%;line-height:1.4}
+.mpromo .mbtn{position:relative;z-index:1;display:inline-block;margin-top:14px;background:var(--gold);color:var(--deep);font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;transition:transform .2s}
+.mpromo:hover .mbtn{transform:translateY(-2px)}
+.mpromo .mlu{position:absolute;right:-4px;bottom:-4px;width:78px;transition:transform .35s}
+.mpromo:hover .mlu{transform:translateY(-6px) rotate(-4deg)}
+.ng{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mn{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--line);border-radius:14px;color:var(--navy);font-weight:600;font-size:14px;transition:.2s}
+.mn .ic{width:26px;height:26px;color:var(--navy)}.mn .ni{width:38px;height:38px;margin:-4px 0 -2px -3px}
+.mn:hover{border-color:var(--navy);background:var(--soft);transform:translateY(-2px)}
+.mfoot{border-top:1px solid var(--line);background:var(--soft);display:flex;justify-content:center;gap:28px;flex-wrap:wrap;padding:11px 20px;font-size:13px;color:var(--navy);font-weight:600}
+.mfoot span,.mfoot a{display:flex;align-items:center;gap:6px;color:var(--navy)}.mfoot .ic{width:16px;height:16px}
+.mscrim{position:fixed;inset:0;background:rgba(10,25,45,.28);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:.2s;z-index:40}
+.mscrim.on{opacity:1;visibility:visible}
+@media(max-width:1180px){.g-mat{grid-template-columns:.8fr .8fr .9fr 1.8fr}.g-mat .mpcol{display:none}}
+@media(prefers-reduced-motion:reduce){.mega,.mti img,.mpromo img,.mn{transition:none}}
+
+/* hero slider */
+.hero{position:relative;color:#fff;background:url(img/stars.png) 0 0/600px 600px,radial-gradient(800px 600px at 30% 50%,rgba(60,110,170,.25),transparent 70%),#0f2c4a}
+.sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.slides{position:relative;z-index:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:clamp(600px,82vh,780px)}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;overflow:hidden}
+.hph{position:absolute;top:0;right:0;bottom:0;width:56%;background:var(--gold);clip-path:ellipse(100% 130% at 100% 50%)}
+.hph img{position:absolute;top:0;right:0;bottom:0;left:10px;width:calc(100% - 10px);height:100%;object-fit:cover;clip-path:ellipse(100% 130% at 100% 50%);transform:scale(1.06);transition:transform 7s ease-out}
+.slide.on .hph img{transform:scale(1)}
+/* cinematic transitions: stacked slides, gold arch wipe, staggered copy */
+.slides{display:grid;overflow:hidden;scroll-snap-type:none;touch-action:pan-y}
+.slide{grid-area:1/1;visibility:hidden;pointer-events:none}
+.slide.on,.slide.out{visibility:visible}
+.slide.on{pointer-events:auto;z-index:2}.slide.out{z-index:1}
+.hph{--c0:ellipse(0% 130% at 100% 50%);--c1:ellipse(100% 130% at 100% 50%)}
+.hph img{transition:none}
+.slide.on .hph{animation:archIn 1.05s cubic-bezier(.75,0,.15,1) both}
+.slide.on .hph img{animation:archIn 1.05s .14s cubic-bezier(.75,0,.15,1) both,kb 8s .1s cubic-bezier(.2,.6,.3,1) both}
+.slide.out .hph{animation:archOut .8s cubic-bezier(.5,0,.5,1) both}
+.slide.on .sc>*{animation:txIn .9s cubic-bezier(.2,.8,.2,1) both}
+.slide.on .sc>*:nth-child(1){animation-delay:.3s}.slide.on .sc>*:nth-child(2){animation-delay:.4s}.slide.on .sc>*:nth-child(3){animation-delay:.55s}.slide.on .sc>*:nth-child(4){animation-delay:.65s}.slide.on .sc>*:nth-child(5){animation-delay:.75s}
+.slide.out .sc>*{animation:txOut .45s ease-in both}
+.slide.on .stamp{animation:pop .8s .95s cubic-bezier(.3,1.5,.5,1) both}
+.slide.on .badge{animation:txIn .8s .95s cubic-bezier(.2,.8,.2,1) both}
+.slide.on .hph::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,transparent 35%,rgba(255,236,190,.45) 50%,transparent 65%) 150% 0/250% 100% no-repeat;animation:sheenHero 1.4s .9s ease-out both}
+@keyframes archIn{from{clip-path:var(--c0)}to{clip-path:var(--c1)}}
+@keyframes archOut{to{opacity:0;transform:translateX(5%) scale(1.02)}}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes txIn{from{opacity:0;transform:translateY(30px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes txOut{to{opacity:0;transform:translateY(-18px);filter:blur(4px)}}
+@keyframes pop{from{opacity:0;transform:scale(.3) rotate(-25deg)}to{opacity:1;transform:none}}
+@keyframes sheenHero{from{background-position:150% 0;opacity:1}to{background-position:-60% 0;opacity:0}}
+@media(prefers-reduced-motion:reduce){.slide *,.slide{animation:none!important}}
+.sc{position:relative;z-index:2;max-width:1240px;margin:0 auto;height:100%;padding:0 20px 96px;display:flex;flex-direction:column;justify-content:center}
+.sc>*{max-width:min(540px,41%)}
+.eye{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;background:rgba(244,185,40,.14);border:1px solid rgba(244,185,40,.5);color:var(--gold);border-radius:999px;padding:6px 16px;font-weight:600;font-size:15px;max-width:none}
+.slide h1,.slide h2{font-size:clamp(44px,6.2vw,84px);font-weight:800;line-height:.98;letter-spacing:-.025em;color:#fff;margin:20px 0 18px}
+.slide h2.h-today{font-size:clamp(40px,5.5vw,76px)}
+.slide h1 em,.slide h2 em{font-style:normal;color:var(--gold)}
+.slide p{font-size:clamp(17px,1.5vw,20px);color:#d2deec;margin:0 0 30px;line-height:1.5}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;max-width:none}
+.btn.big{min-height:58px;padding:0 32px;font-size:17px}
+.b-line{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}.b-line:hover{border-color:#fff}
+.slide p.fine{font-size:13px;color:#9fb1c8;margin:16px 0 0}
+.luna{position:absolute;z-index:3;left:calc(44% - 95px);bottom:110px;width:clamp(120px,13vw,190px);aspect-ratio:290/385;background:url(img/luna.jpg) center/cover;-webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent 100%);mask-image:radial-gradient(closest-side,#000 74%,transparent 100%)}
+.stamp{position:absolute;z-index:3;right:clamp(20px,4vw,60px);bottom:116px;width:clamp(120px,12vw,160px);aspect-ratio:1;border-radius:50%;background:var(--sale);color:#fff;display:grid;place-items:center;text-align:center;line-height:1.05;font-weight:700;font-size:14px;box-shadow:0 14px 34px rgba(0,0,0,.35);transform:rotate(-8deg)}
+.stamp b{display:block;font-size:clamp(38px,4vw,52px);font-weight:800}
+.hbar{position:absolute;left:0;right:0;bottom:0;z-index:4;background:rgba(9,26,45,.78);backdrop-filter:blur(8px);border-top:1px solid rgba(255,255,255,.12)}
+.hbar .w{display:flex;align-items:center;gap:18px;min-height:84px;flex-wrap:wrap;padding-block:10px}
+.tabsx{display:flex;gap:6px;flex:1;min-width:0}
+.tabsx button{flex:1;background:none;border:0;color:#9fb1c8;text-align:left;padding:8px 10px 10px;font-size:14px;font-weight:600;position:relative;border-radius:8px}
+.tabsx button:hover{color:#fff;background:rgba(255,255,255,.05)}
+.tabsx button[aria-selected=true]{color:#fff}
+.tabsx button small{display:block;font-weight:400;font-size:12px;color:#8195ad}
+.tabsx button i{position:absolute;left:10px;right:10px;bottom:2px;height:3px;border-radius:2px;background:rgba(255,255,255,.15);overflow:hidden}
+.tabsx button i:after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.tabsx button[aria-selected=true] i:after{animation:prog 7s linear forwards}
+.hero.paused .tabsx button i:after{animation-play-state:paused}
+@keyframes prog{to{transform:scaleX(1)}}
+.hbar .w{min-height:64px;padding-block:6px;gap:14px}
+.tabsx button{padding-left:76px}
+.tabsx button i{left:76px}
+.tluna{position:absolute;left:4px;bottom:-8px;width:66px;height:80px;pointer-events:none}
+.tluna img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45));opacity:0;transform:translateY(10px) scale(.85);transition:opacity .3s,transform .35s cubic-bezier(.3,1.4,.5,1)}
+.tabsx button[aria-selected=true] .tluna img{opacity:1;transform:none}
+@media(max-width:700px){.tluna{display:none}.tabsx button{padding-left:10px}.tabsx button i{left:10px}}
+nav.main .sale>a{gap:10px}
+.navcd{display:inline-flex;align-items:center;gap:5px;background:var(--sale);color:#fff;font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px 4px 8px;font-variant-numeric:tabular-nums;white-space:nowrap;animation:navPulse 2.4s ease-in-out infinite}
+.navcd svg{width:13px;height:13px}.navcd b{font-weight:800}
+@keyframes navPulse{0%,100%{box-shadow:0 0 0 0 rgba(229,83,45,.45)}50%{box-shadow:0 0 0 5px rgba(229,83,45,0)}}
+@media(prefers-reduced-motion:reduce){.navcd{animation:none!important}}
+.urg{display:flex;align-items:center;gap:8px;font-size:14px;color:#d2deec;font-variant-numeric:tabular-nums;white-space:nowrap}
+.urg b{color:var(--gold)}
+.urg span.t{background:var(--sale);color:#fff;border-radius:8px;padding:3px 8px;font-weight:700}
+.harr{display:flex;gap:8px}
+.harr button{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:20px}
+.harr button:hover{background:#fff;color:var(--navy)}
+.badge{position:absolute;background:#fff;color:var(--ink);border-radius:16px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:14px;line-height:1.3;z-index:3}
+.badge.st{right:clamp(20px,4vw,60px);bottom:110px;display:flex;gap:12px;align-items:center;max-width:300px}
+.badge.st .dot{width:10px;height:10px;border-radius:50%;background:#1fae5b;flex:none;box-shadow:0 0 0 4px #d4f3e1}
+.badge.st a{color:var(--sale);font-weight:600}
+
+/* luna placements */
+.lu{display:block;height:auto;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.22))}
+.hl{position:absolute;z-index:3;left:calc(44% - 35px);bottom:100px;width:clamp(120px,12vw,175px)}
+.fcard{position:relative}
+.l-thumb{position:absolute;right:-28px;top:-62px;width:110px}
+.hd.withl{align-items:center}
+.hd .lin{display:flex;align-items:center;gap:16px}
+.l-inline{width:78px;flex:none}
+.hub .w{position:relative}
+.l-hub{position:absolute;z-index:3;left:calc((100% - 80px)*.409 - 40px);top:22%;width:clamp(120px,11vw,160px)}
+.l-jump{width:110px;flex:none;margin:-40px 0 -30px}
+.sign .lin{display:flex;align-items:center;gap:18px}
+
+/* value strip */
+.vals{background:var(--navy);color:#fff}
+.vals .w{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.val{display:flex;gap:12px;align-items:center;padding:18px 14px;border-left:1px solid rgba(255,255,255,.14);font-size:14px;line-height:1.3}
+.val:first-child{border-left:0}
+.val b{display:block;font-size:15px;color:#fff}
+.val span{color:#c6d3e4}
+.val svg{color:var(--gold);width:30px;height:30px;flex:none}
+
+/* sale */
+.sale-band{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.sale-band:before{content:"";position:absolute;right:-120px;top:-160px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(244,185,40,.28),transparent 65%)}
+.sale-band h2{color:#fff}
+.sale-band .sub{color:#c6d3e4}
+.banner{display:block;border-radius:22px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.28);transition:transform .2s}.banner:hover{transform:translateY(-2px)}.banner img{width:100%;height:auto}
+.big40{font-size:clamp(64px,9vw,120px);font-weight:800;line-height:.9;color:var(--gold);letter-spacing:-.03em}
+.sale-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:30px;align-items:center;margin-bottom:34px;position:relative}
+.sale-top .cdbig{display:flex;gap:8px}
+.cdbig div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px 12px;text-align:center;min-width:64px}
+.cdbig b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.cdbig small{font-size:12px;color:#c6d3e4}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:relative}
+.cat{background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.15s}
+.cat:hover{transform:translateY(-3px)}
+.cat .im{aspect-ratio:3/2;overflow:hidden;position:relative}
+.cat .im img{width:100%;height:100%;object-fit:cover}
+.cat .im em{position:absolute;left:12px;top:12px;background:var(--sale);color:#fff;font-style:normal;font-weight:700;font-size:13px;border-radius:999px;padding:4px 10px}
+.cat div.t{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:600;color:var(--navy)}
+.prices{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:22px;position:relative}
+.prices a{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:10px 8px;font-size:15px;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap}
+@media(max-width:1080px){.prices{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.prices{grid-template-columns:repeat(2,minmax(0,1fr))}.prices a{font-size:14px;white-space:normal}}
+.prices a:hover{background:#fff;color:var(--navy)}
+
+/* need */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tabs button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:0 18px;min-height:44px;font-weight:600;color:var(--navy)}
+.tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.need{background:var(--soft);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px;min-height:150px;transition:.15s;border:2px solid transparent}
+.need:hover{border-color:var(--navy);background:#fff}
+.need svg{width:34px;height:34px;color:var(--navy);margin-bottom:6px}
+.need b{color:var(--navy);font-size:17px}
+.need span{font-size:14px;color:var(--mut)}
+
+/* firmness */
+.firm{background:var(--cream)}
+.firm .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:center}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:20px 0 10px}
+.scale button{border:0;border-radius:12px;min-height:74px;font-weight:600;font-size:14px;color:var(--navy);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 4px;box-shadow:inset 0 0 0 2px var(--line)}
+.scale button i{display:block;height:8px;width:70%;border-radius:4px;background:var(--navy);opacity:.25}
+.scale button[aria-pressed=true]{background:var(--navy);color:#fff;box-shadow:none}
+.scale button[aria-pressed=true] i{background:var(--gold);opacity:1}
+.firm .w.fw{display:block}
+.fhead{text-align:center;margin:0 auto 30px}.fhead .sub{margin:10px auto 0}
+.fpanel{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:44px;align-items:center;background:#fff;border-radius:26px;padding:26px 40px 26px 26px;box-shadow:0 14px 40px rgba(19,46,77,.1)}
+.fpanel .fstage{margin:0 0 4px}
+.fpanel .scale{margin:14px 0 8px}
+.fright h3{font-size:30px;margin:12px 0 6px}.fright p{color:#3b4b60;font-size:17px}
+.fright .btn{margin-top:4px}
+@media(max-width:900px){.fpanel{grid-template-columns:1fr;gap:20px;padding:18px}}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.fcard{background:#fff;border-radius:22px;padding:26px;box-shadow:0 14px 40px rgba(19,46,77,.1)}
+.fcard h3{font-size:24px}
+.fcard p{color:#3b4b60}
+.fstage{position:relative;aspect-ratio:2/1;margin:-6px -6px 16px;border-radius:16px;background:radial-gradient(70% 80% at 50% 85%,#e7eef8,#f6f9fc 70%);overflow:hidden}
+.fstage img{position:absolute;left:5%;top:4%;width:90%;height:94%;object-fit:contain;opacity:0;transform:translateY(10px) scale(.97);transition:opacity .35s,transform .45s cubic-bezier(.3,.7,.4,1)}
+.fstage img.on{opacity:1;transform:none}
+.fstats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px}
+.fstats div{background:var(--cream);border-radius:12px;padding:10px 12px}
+.fstats small{display:block;font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.fstats b{display:block;color:var(--navy);font-size:15px;margin-top:2px}
+@media(prefers-reduced-motion:reduce){.fstage img{transition:none}}
+.ftags{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+.ftags span{background:var(--soft);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--navy);font-weight:500}
+
+/* products */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 60px)/4);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.prod{scroll-snap-align:start;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:#fff;transition:.15s}
+.prod:hover{box-shadow:0 14px 34px rgba(19,46,77,.13)}
+.prod .im{aspect-ratio:3/2;position:relative;background:var(--soft)}
+.prod .im img{width:100%;height:100%;object-fit:cover}
+.prod .im em{position:absolute;left:10px;top:10px;background:var(--sale);color:#fff;font-style:normal;font-weight:700;font-size:12px;border-radius:999px;padding:4px 10px}
+.prod .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod .br{font-size:12px;color:var(--mut);font-weight:600}
+.prod h3{font-size:16px;font-weight:600;color:var(--ink);line-height:1.3}
+.meter{display:flex;gap:3px;align-items:center;font-size:12px;color:var(--mut)}
+.meter i{width:16px;height:6px;border-radius:3px;background:var(--line)}
+.meter i.on{background:var(--navy)}
+.pr{margin-top:auto;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pr b{font-size:21px;color:var(--navy)}
+.pr s{color:var(--mut);font-size:14px}
+.mo{font-size:13px;color:#1b8a4b;font-weight:500}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--navy);font-size:20px}
+.arrows button:hover{border-color:var(--navy)}
+
+/* hub */
+.hub{background:var(--soft)}
+.hub .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:40px;align-items:stretch}
+.hubimg{border-radius:24px;overflow:hidden;position:relative;min-height:340px}
+.hubimg img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.hubimg div{position:absolute;left:0;right:0;bottom:0;padding:24px;background:linear-gradient(transparent,rgba(19,46,77,.92));color:#fff}
+.hubimg h2{color:#fff}
+.hubimg p{margin:8px 0 0;color:#dbe5f2}
+.tools6{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tool{background:#fff;border-radius:16px;padding:18px;display:flex;gap:14px;align-items:flex-start;border:2px solid transparent;transition:.15s;text-align:left}
+.tool:hover{border-color:var(--navy)}
+.tool .ico{width:44px;height:44px;border-radius:12px;background:var(--cream);display:grid;place-items:center;color:var(--navy);flex:none}
+.tool b{display:block;color:var(--navy)}
+.tool span{font-size:14px;color:var(--mut)}
+
+/* store */
+.store .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;border-radius:26px;overflow:hidden;box-shadow:0 20px 50px rgba(19,46,77,.14);padding:0;max-width:1200px}
+.store .ph{position:relative;min-height:380px}
+.store .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 35%}
+.store .info{background:var(--navy);color:#fff;padding:34px}
+.store h2{color:#fff}
+.store .meta{display:grid;gap:10px;margin:18px 0 22px;font-size:15px}
+.store .meta div{display:flex;gap:10px;align-items:flex-start}
+.store .meta svg{color:var(--gold);flex:none}
+.open{color:#7be3a7;font-weight:600}
+.near{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.near button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:0 14px;min-height:40px;font-size:14px}
+.near button:hover{background:#fff;color:var(--navy)}
+.stfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px;text-align:center}
+.stfacts b{display:block;font-size:clamp(30px,4vw,44px);color:var(--navy);font-weight:800;line-height:1}
+.stfacts span{color:var(--mut);font-size:15px}
+
+/* finance */
+.fin{background:linear-gradient(90deg,var(--gold),#f8cf5c)}
+.fin .w{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:30px;align-items:center;padding-block:34px}
+.fin .pct{font-size:clamp(44px,6vw,72px);font-weight:800;color:var(--deep);line-height:.9}
+.fin .pct small{display:block;font-size:16px;font-weight:600}
+.fin h2{color:var(--deep);font-size:clamp(22px,2.6vw,30px)}
+.fin p{margin:6px 0 0;color:#3d3415}
+
+/* shop category */
+.catgrid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:14px}
+.cg{position:relative;border-radius:20px;overflow:hidden;color:#fff}
+.cg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.cg:hover img{transform:scale(1.04)}
+.cg div{position:absolute;inset:auto 0 0 0;padding:18px;background:linear-gradient(transparent,rgba(10,25,45,.85))}
+.cg b{font-size:20px;display:block}
+.cg span{font-size:14px;color:#dbe5f2}
+.cg.big{grid-row:span 2}
+
+/* exclusives */
+.excl{background:var(--deep);color:#fff}
+.excl h2{color:#fff}
+.excl .sub{color:#c6d3e4}
+.exgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ex{border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:.15s}
+.ex:hover{background:rgba(255,255,255,.06);border-color:var(--gold)}
+.ex .nm{font-size:28px;font-weight:700;letter-spacing:-.01em}
+.ex span{color:#c6d3e4;font-size:15px}
+.ex .lk{color:#fff;align-self:flex-start;margin-top:auto}
+.excl .pill{color:var(--deep)}
+.pill{display:inline-block;background:var(--gold);color:var(--deep);font-weight:700;font-size:12px;border-radius:999px;padding:3px 10px;align-self:flex-start}
+
+/* brands */
+.brands{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.brands a{border:1px solid var(--line);border-radius:14px;min-height:74px;display:grid;place-items:center;font-weight:700;color:var(--navy);font-size:16px;text-align:center;padding:8px;transition:.15s}
+.brands a:hover{border-color:var(--navy);background:var(--soft)}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rev{background:var(--soft);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.stars{color:var(--gold);letter-spacing:2px;font-size:18px}
+.rev p{margin:0;color:#33445a}
+.rev .who{margin-top:auto;font-size:14px;color:var(--mut)}
+.rev .who b{color:var(--navy)}
+
+/* tips */
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tip{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:16px 4px;font-weight:500;color:var(--navy)}
+.tip:hover{color:var(--sale)}
+
+/* give */
+.give{background:var(--cream)}
+.give .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.give .ph{border-radius:22px;overflow:hidden;aspect-ratio:3/2}
+.give .ph img{width:100%;height:100%;object-fit:cover}
+
+/* signup + footer */
+.sign{background:var(--navy);color:#fff}
+.sign .w{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-block:36px}
+.sign h2{color:#fff;font-size:28px}
+.sign p{margin:6px 0 0;color:#c6d3e4}
+.sign form{display:flex;gap:8px;flex-wrap:wrap}
+.sign input{min-height:48px;border-radius:999px;border:0;padding:0 20px;font:inherit;font-size:16px;width:280px;max-width:100%}
+.thanks{color:var(--gold);font-weight:600}
+footer{background:var(--navy2);color:#c6d3e4;font-size:14px}
+footer .w{display:grid;grid-template-columns:1.3fr repeat(4,minmax(0,1fr));gap:28px;padding-block:44px}
+footer h4{color:#fff;margin:0 0 10px;font-size:15px}
+footer a{display:block;padding:3px 0}
+footer a:hover{color:#fff}
+.legal{border-top:1px solid rgba(255,255,255,.12);padding:16px 20px;text-align:center;font-size:12px;color:#9fb1c8}
+
+/* mobile bar, drawer, modal */
+.mbar{display:none}
+.drawer{position:fixed;inset:0;z-index:100;display:none}
+.drawer.on{display:block}
+.drawer .bg{position:absolute;inset:0;background:rgba(10,25,45,.5)}
+.drawer .pn{position:absolute;left:0;top:0;bottom:0;width:min(340px,88vw);background:#fff;padding:20px;overflow:auto}
+.drawer .pn a{display:flex;justify-content:space-between;padding:14px 4px;border-bottom:1px solid var(--line);font-weight:600;color:var(--navy)}
+.drawer .pn a.s{color:var(--sale)}
+.x{background:none;border:0;font-size:28px;color:var(--navy);width:44px;height:44px}
+.modal{position:fixed;inset:0;z-index:110;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.modal .bg{position:absolute;inset:0;background:rgba(10,25,45,.55)}
+.modal .pn{position:relative;background:#fff;border-radius:22px;padding:24px;width:min(560px,100%);max-height:86vh;overflow:auto}
+.slist button{display:flex;width:100%;justify-content:space-between;gap:12px;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:14px 4px;color:var(--ink)}
+.slist button:hover{background:var(--soft)}
+.slist small{color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:120;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.credit{position:fixed;left:14px;bottom:14px;z-index:90;background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.12);border-radius:999px;font-size:12px;padding:6px 12px;font-weight:600}
+
+/* Ask Luna chat */
+.lchat{position:fixed;right:18px;bottom:18px;z-index:95;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:15px}
+.lc-btn{position:relative;width:112px;height:132px;border:0;padding:0;background:none;cursor:pointer}
+.lc-btn::before{content:"";position:absolute;left:10px;right:10px;bottom:2px;height:86px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#27446e,#132e4d);box-shadow:0 10px 28px rgba(19,46,77,.35),inset 0 0 0 3px var(--gold)}
+.lc-btn img,.lc-btn canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .4s}
+.lc-btn img{padding:6px 10px 10px}
+.lc-btn canvas{opacity:0;top:-70px;height:calc(100% + 70px)}.lchat.ready .lc-btn canvas{opacity:1}.lchat.ready .lc-btn img{opacity:0}
+.lc-btn .dot{position:absolute;right:16px;bottom:58px;width:16px;height:16px;border-radius:50%;background:#2fbf71;border:3px solid #fff;z-index:2}
+.lc-tip{background:#fff;color:var(--ink);border-radius:16px 16px 4px 16px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.15);max-width:220px;font-weight:600;line-height:1.35;transition:.3s;cursor:pointer}
+.lc-tip b{color:var(--navy)}
+.lc-tip.gone{opacity:0;transform:translateY(6px);pointer-events:none}.lchat.open .lc-tip{display:none}
+.lc-panel{width:min(360px,calc(100vw - 28px));max-height:min(540px,calc(100vh - 180px));display:none;flex-direction:column;background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(19,46,77,.3);overflow:hidden}
+.lchat.open .lc-panel{display:flex}
+.lc-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--deep) url(img/stars.png) center/cover;color:#fff}
+.lc-head img{width:40px;height:40px;object-fit:contain;background:rgba(255,255,255,.12);border-radius:50%;padding:3px}
+.lc-head b{display:block;font-size:16px}.lc-head small{opacity:.8;font-size:12px}
+.lc-head button{margin-left:auto;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1;padding:4px 6px}
+.lc-log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--soft)}
+.lc-m{max-width:85%;padding:10px 13px;border-radius:14px;line-height:1.45;font-size:14px}
+.lc-m.l{background:#fff;color:var(--ink);border-bottom-left-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.lc-m.u{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
+.lc-m a{color:var(--navy);font-weight:700;text-decoration:underline}
+.lc-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 0;background:#fff}
+.lc-chips button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:7px 11px;font-size:13px;font-weight:600;cursor:pointer}
+.lc-chips button:hover{background:var(--soft);border-color:var(--navy)}
+.lc-form{display:flex;gap:8px;padding:10px 12px 12px;background:#fff}
+.lc-form input{flex:1;border:1px solid var(--line);border-radius:999px;padding:10px 14px;font:inherit;font-size:14px;min-width:0}
+.lc-form button{border:0;background:var(--gold);color:var(--deep);border-radius:999px;padding:0 16px;font-weight:700;cursor:pointer}
+@media(max-width:820px){.lchat{right:10px;bottom:82px}.lc-btn{width:84px;height:100px}.lc-btn::before{height:64px}.lc-btn .dot{bottom:42px;right:12px}.lc-tip{display:none}}
+
+/* AI assistant card: animated border + Luna hop */
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+.tool.ai{position:relative;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--ang),var(--gold),#7fb2ff,var(--navy),var(--gold)) border-box;border:2px solid transparent;animation:aiSpin 4s linear infinite;box-shadow:0 6px 24px rgba(244,185,40,.18);cursor:pointer}
+.tool.ai:hover{border-color:transparent;animation-duration:1.6s;box-shadow:0 10px 30px rgba(244,185,40,.35);transform:translateY(-2px)}
+.tool.ai .ico{background:var(--deep);color:var(--gold)}
+.tool.ai .go{display:block;font-style:normal;font-weight:700;font-size:14px;color:var(--sale);max-height:0;opacity:0;overflow:hidden;transform:translateY(-4px);transition:max-height .25s,opacity .25s,transform .25s,margin .25s}
+.tool.ai:hover .go,.tool.ai:focus-visible .go{max-height:24px;opacity:1;transform:none;margin-top:6px}
+@keyframes aiSpin{to{--ang:360deg}}
+@keyframes lunaHop{0%,100%{transform:translateY(0) scale(1,1)}12%{transform:translateY(0) scale(1.08,.9)}35%{transform:translateY(-34px) scale(.95,1.06)}55%{transform:translateY(0) scale(1,1)}64%{transform:translateY(0) scale(1.06,.93)}80%{transform:translateY(-12px)}}
+.lchat.hop .lc-btn{animation:lunaHop .9s cubic-bezier(.3,.7,.4,1) infinite}
+.lchat.hint .lc-tip{opacity:1!important;transform:none!important;pointer-events:auto!important;display:block}
+@media(prefers-reduced-motion:reduce){.tool.ai{animation:none}.lchat.hop .lc-btn{animation:none}}
+
+/* intro screen */
+body.intro-on{overflow:hidden}
+.intro{position:fixed;inset:0;z-index:300;display:grid;place-items:center;color:#fff;background:url(img/stars.png) 0 0/520px 520px,radial-gradient(900px 600px at 50% 60%,rgba(60,110,170,.45),transparent 70%),#0b2440;transition:opacity .7s ease,transform .9s cubic-bezier(.6,0,.2,1),visibility 0s .9s}
+.intro.out{opacity:0;transform:scale(1.06);visibility:hidden;pointer-events:none}
+.intro::after{content:"";position:absolute;inset:0;background:url(img/stars.png) 120px 80px/340px 340px;opacity:.5;animation:iTw 2.4s ease-in-out infinite alternate}
+@keyframes iTw{from{opacity:.15}to{opacity:.7}}
+.i-glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(244,185,40,.28),rgba(244,185,40,0) 65%);animation:iGlow 1.6s .3s ease-out both}
+@keyframes iGlow{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.i-stage{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center}
+.i-luna{position:relative;width:260px;height:290px;margin:-20px 0 -14px;animation:iLuna 1.1s .35s cubic-bezier(.2,1.4,.4,1) both}
+.i-luna img,.i-luna canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .35s}
+.i-luna canvas{opacity:0}.intro.ready .i-luna canvas{opacity:1}.intro.ready .i-luna img{opacity:0}
+@keyframes iLuna{0%{opacity:0;transform:translateY(120px) scale(.6) rotate(-12deg)}60%{opacity:1}100%{opacity:1;transform:none}}
+.i-logo{width:min(300px,70vw);height:auto;filter:drop-shadow(0 6px 24px rgba(0,0,0,.35));animation:iLogo .9s .15s cubic-bezier(.2,.8,.2,1) both;-webkit-mask:linear-gradient(100deg,#000 40%,rgba(0,0,0,.55) 50%,#000 60%) 100% 0/300% 100% no-repeat;mask:linear-gradient(100deg,#000 40%,rgba(0,0,0,.55) 50%,#000 60%) 100% 0/300% 100% no-repeat}
+.intro.sheen .i-logo{transition:-webkit-mask-position 1s ease,mask-position 1s ease;-webkit-mask-position:0 0;mask-position:0 0}
+@keyframes iLogo{from{opacity:0;transform:translateY(18px);filter:blur(8px)}to{opacity:1;transform:none;filter:drop-shadow(0 6px 24px rgba(0,0,0,.35))}}
+.i-tag{margin-top:14px;font-size:20px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);animation:iTag .7s 1.25s ease-out both}
+@keyframes iTag{from{opacity:0;letter-spacing:.5em}to{opacity:1;letter-spacing:.14em}}
+.i-load{margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,.8);animation:iTag .6s 1.5s ease-out both}
+.i-load span{transition:opacity .25s;min-height:1.4em}
+.i-load i{display:block;width:200px;height:4px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden}
+.i-load b{display:block;height:100%;width:100%;border-radius:4px;background:linear-gradient(90deg,var(--gold),#ffe08a);transform-origin:left;animation:iBar 2.5s 1.5s cubic-bezier(.4,0,.2,1) both}
+@keyframes iBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.i-skip{position:absolute;right:20px;bottom:20px;z-index:2;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 16px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.i-skip:hover{background:rgba(255,255,255,.2)}
+@media(prefers-reduced-motion:reduce){.intro,.intro *{animation:none!important;transition:opacity .3s!important}}
+
+/* shop by size */
+.sz{background:var(--cream)}
+.sz-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.sz-guide{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px;white-space:nowrap}
+.sz-grid{--u:clamp(1.1px,.128vw,1.7px);display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:30px 0 28px}
+.sz-grid button{font:inherit;color:var(--navy);border:2px solid transparent;background:#fff;box-shadow:0 4px 16px rgba(20,46,78,.05);border-radius:22px;position:relative;cursor:pointer;padding:0 0 18px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.sz-grid button:hover{transform:translateY(-4px);border-color:#acc3d8}
+.sz-grid button[aria-pressed=true]{border-color:var(--navy);box-shadow:0 8px 20px rgba(20,46,78,.12)}
+.sz-grid button[aria-pressed=true]::after{content:"✓";position:absolute;top:10px;right:10px;border-radius:50%;background:var(--gold);color:var(--deep);font:700 15px/26px Arial;width:26px}
+.sz-grid button b{display:block;font-size:clamp(15px,1.3vw,20px)}.sz-grid button small{display:block;font-size:14px;color:var(--mut);margin-top:2px}
+.sz-stage{display:flex;justify-content:center;align-items:flex-end;height:calc(84 * var(--u) + 40px);margin-bottom:22px}
+.sz-bed{width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));background:linear-gradient(115deg,#fffdf5,#eee9e0);border:1px solid #e1dbcf;border-radius:9%;box-shadow:0 3px #c6cee5,0 5px #e9af39,0 8px #28466b,0 12px 13px rgba(25,52,81,.22),inset 0 3px 4px #fff;position:relative;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.sz-grid button[aria-pressed=true] .sz-bed{transform:translateY(-4px)}
+.sz-top{height:26%;display:flex;gap:3%;justify-content:center;align-items:center}
+.sz-top i{width:43%;height:71%;background:linear-gradient(155deg,#fff,#f9f6f0 66%,#e4ded4);box-shadow:inset 0 0 4px #d9d2c6,0 2px 4px rgba(117,86,48,.3);border-radius:12% 14%;transform:rotate(2deg)}
+.sz-top i:first-child{transform:rotate(-3deg)}.sz-top i:only-child{width:71%}
+.sz-quilt{position:absolute;inset:26% -1px -1px;background:repeating-linear-gradient(90deg,rgba(163,181,208,.44) 0%,rgba(255,255,255,.27) 4%,transparent 10%,rgba(130,156,183,.2) 16.666%),linear-gradient(#c9dbef,#a6c2e0);border-radius:5px 5px 10px 10px;box-shadow:inset 0 -3px 6px rgba(54,94,145,.25)}
+.sz-quilt::after{content:"";position:absolute;inset:0 0 auto;height:17%;background:linear-gradient(#fff,#ebeef3);border-radius:4px;box-shadow:0 2px 3px rgba(23,56,86,.22)}
+.sz-run{position:absolute;left:0;right:0;bottom:7%;height:24%;background:linear-gradient(90deg,#183c64,#305680 30%,#193d66);border-block:1px solid #efba49;display:grid;place-items:center}
+.sz-run::after{content:"";height:63%;aspect-ratio:1;border-radius:100%;box-shadow:inset -6px 0 #ffbf24;transform:rotate(20deg) translateX(-2px)}
+.sz-card{position:relative;border-radius:25px;background:linear-gradient(110deg,#142e4e,#204671);color:#fff;padding:32px 4%;display:flex;align-items:center;justify-content:space-between;min-height:190px;isolation:isolate}
+.sz-card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:url(img/stars.png) 0 0/420px 420px;opacity:.45;z-index:-1}
+.sz-txt{width:46%}.sz-card h3{font-size:31px;color:#fff;margin:0}.sz-card p{margin:10px 0 0;max-width:510px;color:#edf4ff;font-size:16px;line-height:1.6}
+.sz-shop{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:50px;background:var(--gold);color:var(--deep);font-weight:700;margin-right:18%;white-space:nowrap}
+.sz-shop:hover{background:#ffda73}
+.sz-luna{position:absolute;right:1.5%;bottom:4%;height:111%;max-width:20%;object-fit:contain;object-position:bottom;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.3))}
+.sz-card.swap .sz-txt{animation:szIn .45s ease both}
+@keyframes szIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:1150px){.sz-grid{grid-template-columns:repeat(3,1fr);--u:1.6px}.sz-shop{margin-right:22%;font-size:14px;padding:14px}.sz-card h3{font-size:25px}}
+@media(max-width:870px){.sz-head,.sz-card{align-items:flex-start;flex-direction:column}.sz-txt{width:72%}.sz-shop{margin:18px 0 0}.sz-luna{max-width:29%;height:auto;width:29%}}
+@media(max-width:590px){.sz-grid{grid-template-columns:repeat(2,1fr);--u:1.44px;gap:10px;margin:22px 0}.sz-card{padding:22px 17px}.sz-card p{font-size:14px}.sz-txt{width:100%}.sz-shop{font-size:13px;padding:12px 14px;margin-top:42px}.sz-grid button[aria-pressed=true]::after{top:5px;right:6px}}
+
+@media(max-width:1080px){
+ .tools .hide-m{display:none}
+ .vals .w{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .val:nth-child(4){border-left:0}
+ .rail{grid-auto-columns:calc((100% - 40px)/3)}
+ .brands{grid-template-columns:repeat(4,minmax(0,1fr))}
+ footer .w{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:860px){
+ nav.main,.search,.store-pill{display:none}
+ .burger{display:block}
+ .top{padding:10px 14px;gap:10px}
+ .logo img{height:38px}
+ .slides{height:auto}
+ .slide{display:flex;flex-direction:column}
+ .hph{position:relative;width:100%;height:46vh;min-height:280px;clip-path:ellipse(130% 100% at 50% 0);--c0:ellipse(130% 0% at 50% 0);--c1:ellipse(130% 100% at 50% 0)}
+ .hph img{left:0;width:100%;bottom:8px;height:calc(100% - 8px);clip-path:ellipse(130% 100% at 50% 0)}
+ .sc{padding:22px 18px 120px;height:auto}
+ .sc>*{max-width:100%}
+ .luna{left:auto;right:12px;bottom:auto;top:calc(46vh - 120px);width:100px}
+ .lu:not(.lmob){display:none}
+ .hl{left:auto;right:14px;bottom:auto;top:calc(46vh - 150px);width:96px}
+ .l-hub{left:auto;right:10px;bottom:auto;top:-40px;width:96px}
+ .badge.st{display:none}
+ .stamp{width:104px;top:14px;right:14px;bottom:auto}.stamp b{font-size:32px}
+ .tabsx button small{display:none}
+ .urg{order:-1;width:100%;justify-content:center}
+ .harr{display:none}
+ .sale-top{grid-template-columns:1fr;gap:14px}
+ .cats,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .firm .w,.hub .w,.give .w{grid-template-columns:1fr;gap:26px}
+ .store .w{grid-template-columns:1fr;border-radius:0}
+ .store .ph{min-height:240px}
+ .fin .w{grid-template-columns:1fr;text-align:left;gap:12px}
+ .catgrid{grid-template-columns:1fr 1fr;grid-template-rows:200px 160px 160px}
+ .cg.big{grid-column:span 2;grid-row:auto}
+ .exgrid,.revs{grid-template-columns:1fr}
+ .tips{grid-template-columns:1fr}
+ .rail{grid-auto-columns:72%}
+ .brands{grid-template-columns:repeat(3,minmax(0,1fr))}
+ footer .w{grid-template-columns:1fr 1fr}
+ .pad{padding:46px 0}
+ .mbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:80;background:#fff;box-shadow:0 -4px 20px rgba(0,0,0,.12);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+ .mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600;color:var(--navy);min-height:48px;border-radius:12px}
+ .mbar a.s{background:var(--sale);color:#fff}
+ body{padding-bottom:76px}
+ .credit{bottom:84px}
+}
+@media(max-width:560px){
+ .paths{grid-template-columns:1fr}
+
+ .path{display:flex;gap:12px;align-items:center}
+ .path svg{margin:0}
+ .vals .w{grid-template-columns:1fr 1fr}
+ .val{border-left:0;border-top:1px solid rgba(255,255,255,.14);padding:14px 8px}
+ .val:nth-child(-n+2){border-top:0}
+ .val:last-child{grid-column:span 2}
+ .tools6{grid-template-columns:1fr}
+ .stfacts{grid-template-columns:1fr;gap:16px}
+ .promo .cd{display:none}
+ .cdbig div{min-width:56px;padding:8px}
+ .store .info{padding:24px 20px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.fbtn{margin-top:18px;min-height:56px;font-size:17px;padding:0 26px 0 10px;box-shadow:0 10px 24px rgba(244,185,40,.35)}.fbtn img{width:40px;height:40px;object-fit:contain;margin:-6px 2px -6px 0}.fbtn:hover{transform:translateY(-2px)}
+#finder{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:rgba(5,12,22,.72);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+#finder.on{opacity:1;visibility:visible;transition:opacity .3s}
+#finder .fbox{position:relative;width:min(94vw,calc(88vh*16/9));aspect-ratio:16/9;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:scale(.94);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+#finder.on .fbox{transform:none}
+#finder iframe{width:100%;height:100%;border:0;display:block;background:#0d2138}
+#finder .fx{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:2}
+#finder .fx:hover{background:rgba(255,255,255,.28)}
+
+.about{background:var(--cream);position:relative;overflow:hidden}
+.about .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:start}
+.about .ey{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b8860b}
+.about h2{margin:10px 0 18px;line-height:1.15}.about h2 em{font-style:normal;color:var(--navy);background:linear-gradient(transparent 62%,rgba(244,185,40,.45) 0)}
+.about p{color:var(--ink);line-height:1.7;margin:0 0 14px;font-size:16px}
+.about details{margin:6px 0 22px}.about summary{cursor:pointer;font-weight:600;color:var(--navy);list-style:none;display:inline-flex;align-items:center;gap:6px}
+.about summary::-webkit-details-marker{display:none}.about summary:after{content:"+";font-size:20px;line-height:1}.about details[open] summary:after{content:"−"}
+.about details[open] summary{margin-bottom:14px}
+.about .stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--navy);color:#fff;border-radius:20px;padding:22px 10px;text-align:center;position:relative}
+.about .stats b{display:block;font-size:34px;font-weight:800;color:var(--gold);line-height:1.1}.about .stats span{font-size:13px;color:#c6d3e4}
+.about .stats div+div{border-left:1px solid rgba(255,255,255,.15)}
+.about .stats img{position:absolute;right:-6px;top:-60px;width:74px}
+.about .svc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.about .svc div{background:#fff;border-radius:16px;padding:18px;box-shadow:0 6px 18px rgba(19,46,77,.06)}
+.about .svc svg{width:36px;height:36px;padding:7px;border-radius:10px;background:rgba(244,185,40,.18);color:var(--navy);margin-bottom:10px}
+.about .svc b{display:block;color:var(--navy);font-size:16px}.about .svc span{display:block;font-size:14px;color:var(--mut);margin-top:4px;line-height:1.45}
+@media(max-width:900px){.about .w{grid-template-columns:1fr;gap:56px}.about .stats img{width:58px;top:-50px;right:4px}}
+@media(max-width:480px){.about .svc{grid-template-columns:1fr}.about .stats b{font-size:26px}}
+
+.bstrip{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-radius:22px;overflow:hidden;background:url(img/stars.png) center/cover,linear-gradient(100deg,var(--deep),var(--navy) 60%,#27507f)}
+.bslot{position:relative;height:112px;display:block}
+.bslot+.bslot:before{content:"";position:absolute;left:0;top:26px;bottom:26px;width:1px;background:rgba(255,255,255,.12)}
+.bslot .lg{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.bslot .lg img{display:block;max-width:82%;height:auto;opacity:.92;transition:opacity .2s,transform .2s}
+.bslot .lg.wm{font:italic 700 25px Georgia,serif;color:#fff;letter-spacing:-.01em;opacity:.92}
+.bslot .lg.pre{opacity:0;transform:translateY(16px)}.bslot .lg.gone{opacity:0;transform:translateY(-16px)}
+.bslot:hover .lg img{opacity:1;transform:scale(1.06)}
+.bslot .bn{position:absolute;left:50%;bottom:10px;transform:translate(-50%,4px);font-size:12px;font-weight:600;color:var(--gold);opacity:0;transition:.2s;white-space:nowrap}
+.bslot:hover .bn,.bslot:focus-visible .bn{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.bstrip{grid-template-columns:repeat(3,minmax(0,1fr))}.bslot{height:96px}.bslot:nth-child(4):before{display:none}.bslot .lg img{transform:scale(.85)}}
+.g-match .mcol a[data-finder]{display:flex;align-items:center;gap:8px}.g-match .mcol a[data-finder]::before{content:"";flex:none;width:24px;height:30px;background:url(img/luna_wave.webp) center/contain no-repeat;margin-left:-2px}
+.lc-btn{isolation:isolate}.lc-btn::before{z-index:1}.lc-btn img,.lc-btn canvas{z-index:2}.lc-btn .dot{z-index:3}
+.lc-ask{position:absolute;z-index:0;right:78px;bottom:30px;white-space:nowrap;background:var(--gold);color:var(--deep);font:800 15px/1 Lexend,system-ui,sans-serif;padding:11px 28px 11px 16px;border-radius:12px;box-shadow:0 8px 22px rgba(19,46,77,.28);opacity:0;transform:translateX(40px) scale(.6);transform-origin:right center;transition:transform .35s cubic-bezier(.3,1.5,.5,1),opacity .2s;pointer-events:none}
+.lc-btn:hover .lc-ask,.lc-btn:focus-visible .lc-ask{opacity:1;transform:none}.lchat.open .lc-ask{display:none}
+.lc-m a.lc-guide{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:var(--navy);color:#fff!important;padding:7px 12px;border-radius:999px;font-weight:700;text-decoration:none}
+.lc-m a.lc-guide::before{content:"";width:18px;height:22px;background:url(img/luna_wave.webp) center/contain no-repeat}
+@media(prefers-reduced-motion:reduce){.lc-ask{transition:none}}
+</style>
+</head>
+<body>
+<script src="js/demo-guard.js"></script>
+<script>
+window.lunaTint=r=>r.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>{if(/honey gold/i.test(m.name)&&m.color){m.color.setHex(0xDC960E);if(m.color.convertSRGBToLinear)m.color.convertSRGBToLinear()}})});
+window.lunaKit=(()=>{let p;return()=>p||(p=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='js/three-gltf.js';sc.onload=()=>res();sc.onerror=rej;document.head.appendChild(sc)}).then(()=>fetch('luna-anim.txt')).then(x=>x.text()).then(b64=>{const bin=atob(b64.trim()),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer}))})();
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="20" r="1.5" fill="currentColor"/><circle cx="18" cy="20" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="18" r="2" fill="#fff" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-x2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><text x="12" y="15.5" font-size="8" font-weight="700" text-anchor="middle" fill="currentColor" font-family="Lexend,sans-serif">2x</text></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 10h20" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 4h6v16H4zM14 4h6v16h-6z"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 12h16"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 2v20M3.5 7l17 10M20.5 7l-17 10M9 4l3 2 3-2M9 20l3-2 3 2"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 3c-2 3-2 6 0 9s2 6 0 9M8 6h3M13 9h3M8 15h3M13 18h3"/></symbol>
+  <symbol id="i-press" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 17c3-4 6-4 9 0s6 4 9 0M12 3v9M8.5 8.5 12 12l3.5-3.5"/></symbol>
+  <symbol id="i-side" viewBox="1 3 22 18"><path d="M2 19h20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4.8" cy="12.6" r="2.5" fill="currentColor"/><path d="M8.6 15.4c2.1-1.2 4.5-1.4 6.8-.7L18.6 10.6l2.4 4.6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-couple" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20V6M22 20v-5M2 15h20"/><circle cx="6" cy="11" r="2"/><circle cx="11" cy="11" r="2"/><path d="M14 15v-2.5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2V15"/></g></symbol><symbol id="i-fire" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 22c4 0 7-2.8 7-6.8 0-3.6-2.3-6-4.2-7.9-.3 2-1.2 3.3-2.5 3.9.5-3.6-1-6.8-3.6-9.2-.2 3.7-2.6 6-4 8.1C3.8 11.7 5 13.5 5 15.2 5 19.2 8 22 12 22z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 22c-1.7 0-3-1.2-3-2.9 0-1.6 1.2-2.6 2-3.9.8 1 1.4 1.5 2.1 1.4.5 1 1.9 1.5 1.9 2.5 0 1.7-1.3 2.9-3 2.9z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l8-8"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+  <symbol id="i-dollar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ </defs>
+</svg>
+<div class="promo">
+ <div class="w">
+  <span><b>Year End Clearance:</b> up to 40% off mattresses, furniture &amp; bedding</span>
+  <span class="cd" aria-label="Time left in the sale"><span id="pd">0d</span><span id="ph">00h</span><span id="pm">00m</span></span>
+  <a href="index.html#sale">Shop the sale</a>
+ </div>
+</div>
+
+<div class="mscrim" id="mscrim"></div>
+<header>
+ <div class="top">
+  <button class="burger" id="burger" aria-label="Open menu"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
+  <a class="logo" href="index.html" aria-label="Mancini's Sleepworld home"><img src="img/logo.png" alt="Mancini's Sleepworld"></a>
+  <form class="search" role="search" id="sform"><svg class="ic" style="color:var(--mut)"><use href="#i-search"/></svg><input id="q" placeholder="Search mattresses, brands, sizes" aria-label="Search"></form>
+  <button class="store-pill" data-open="stores"><svg class="ic" style="color:var(--navy)"><use href="#i-pin"/></svg><span><span class="sname">Livermore</span> store<small class="shours">Open today until 8pm</small></span></button>
+  <div class="tools">
+   <a class="hide-m" href="index.html#financing"><svg class="ic"><use href="#i-card"/></svg>Financing</a>
+   <a class="hide-m" href="https://www.sleepworld.com/contact-us.html"><svg class="ic"><use href="#i-phone"/></svg>800-647-5337</a>
+   <a href="https://www.sleepworld.com/cart" aria-label="Cart"><svg class="ic"><use href="#i-cart"/></svg></a>
+  </div>
+ </div>
+ <nav class="main" aria-label="Main">
+  <ul>
+<li class=""><a href="https://www.sleepworld.com/mattresses/" aria-haspopup="true" aria-expanded="false">Mattresses<svg class="chev" viewBox="0 0 12 12"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><div class="mega"><div class="mw"><div class="mgrid g-mat"><div class="mcol"><h4>By size</h4><a href="https://www.sleepworld.com/mattresses/twin/">Twin</a><a href="https://www.sleepworld.com/mattresses/twin-xl/">Twin XL</a><a href="https://www.sleepworld.com/mattresses/full/">Full</a><a href="https://www.sleepworld.com/mattresses/queen/">Queen</a><a href="https://www.sleepworld.com/mattresses/eastern-king/">King</a><a href="https://www.sleepworld.com/mattresses/cal-king1">Cal King</a><a href="https://www.sleepworld.com/mattress-by-size.html">Size guide</a></div><div class="mcol"><h4>By comfort</h4><a href="index.html#comfort">Plush</a><a href="index.html#comfort">Medium plush</a><a href="index.html#comfort">Medium</a><a href="index.html#comfort">Medium firm</a><a href="index.html#comfort">Firm</a><a href="index.html#match" class="mhl">Find my match</a></div><div class="mcol"><h4>Top brands</h4><a href="https://www.sleepworld.com/mattresses/tempur-pedic/">Tempur-Pedic</a><a href="https://www.sleepworld.com/mattresses/stearns-and-foster/">Stearns &amp; Foster</a><a href="https://www.sleepworld.com/mattresses/sealy/">Sealy</a><a href="https://www.sleepworld.com/mattresses/avocado/">Avocado</a><a href="brands.html">Compare all brands</a><a href="index.html#exclusives" class="mhl">Online exclusives</a></div><div class="mtiles"><h4>By type</h4><div class="tg"><a class="mt" href="https://www.sleepworld.com/mattresses/hybrid/"><span class="mti"><img src="img/p_helix.jpg" alt="" loading="lazy"></span><b>Hybrid</b></a><a class="mt" href="https://www.sleepworld.com/mattresses/memory-foam/"><span class="mti"><img src="img/p_tempur.jpg" alt="" loading="lazy"></span><b>Memory foam</b></a><a class="mt" href="https://www.sleepworld.com/mattresses/innerspring/"><span class="mti"><img src="img/p_sealy.jpg" alt="" loading="lazy"></span><b>Innerspring</b></a><a class="mt" href="https://www.sleepworld.com/mattresses/bed-in-box/"><span class="mti"><img src="img/p_casper.jpg" alt="" loading="lazy"></span><b>Bed in a box</b></a></div></div><div class="mpcol"><h4 aria-hidden="true">&nbsp;</h4><a class="mpromo" href="https://www.sleepworld.com/sale/mattress-deals/"><span class="mk">Year End Clearance</span><b>Queens from $449</b><span class="mp">Up to 40% off top brands, ends Dec 31.</span><span class="mbtn">Shop mattress deals</span><img src="img/luna_pleft.webp" alt="" class="mlu"></a></div></div></div><div class="mfoot"><span><svg class="ic"><use href="#i-tag"/></svg>Lowest price guaranteed</span><span><svg class="ic"><use href="#i-truck"/></svg>Next-day delivery</span><span><svg class="ic"><use href="#i-moon"/></svg>365-night comfort guarantee*</span><span><svg class="ic"><use href="#i-card"/></svg>0% APR up to 60 months</span><a href="index.html#store"><svg class="ic"><use href="#i-pin"/></svg>56 local stores</a></div></div></li><li class=""><a href="https://www.sleepworld.com/furniture/" aria-haspopup="true" aria-expanded="false">Furniture<svg class="chev" viewBox="0 0 12 12"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><div class="mega"><div class="mw"><div class="mgrid g-fur"><div class="mtiles wide"><h4>Shop furniture</h4><div class="tg t4"><a class="mt" href="https://www.sleepworld.com/furniture/bedroom/beds/"><span class="mti"><img src="img/bedroom.jpg" alt="" loading="lazy"></span><b>Bedroom</b><small>Beds, dressers, nightstands</small></a><a class="mt" href="https://www.sleepworld.com/furniture/foundations/adjustable-foundations/"><span class="mti"><img src="img/adjustable.jpg" alt="" loading="lazy"></span><b>Adjustable bases</b><small>Lift, massage, zero gravity</small></a><a class="mt" href="https://www.sleepworld.com/furniture/living-room/sofas/"><span class="mti"><img src="img/living.jpg" alt="" loading="lazy"></span><b>Living room</b><small>Sofas and recliners</small></a><a class="mt" href="https://www.sleepworld.com/furniture/kids/"><span class="mti"><img src="img/kids.jpg" alt="" loading="lazy"></span><b>Kids</b><small>Bunk and twin beds</small></a></div></div><div class="mcol"><h4>Bedroom</h4><a href="https://www.sleepworld.com/furniture/bedroom/beds/">Beds</a><a href="https://www.sleepworld.com/furniture/bedroom/dressers/">Dressers</a><a href="https://www.sleepworld.com/furniture/bedroom/nightstands/">Nightstands</a><a href="https://www.sleepworld.com/furniture/bedroom/bed-frames/">Bed frames</a><a href="https://www.sleepworld.com/furniture/foundations/adjustable-foundations/">Adjustable bases</a><a href="https://www.sleepworld.com/furniture/foundations/low-profile-foundations-1/">Foundations</a></div><a class="mpromo" href="index.html#financing"><span class="mk">Easy financing</span><b>0% APR for 60 months</b><span class="mp">With approved Wells Fargo credit. Equal monthly payments.</span><span class="mbtn">See financing</span><img src="img/luna_thumbs.webp" alt="" class="mlu"></a></div></div><div class="mfoot"><span><svg class="ic"><use href="#i-tag"/></svg>Lowest price guaranteed</span><span><svg class="ic"><use href="#i-truck"/></svg>Next-day delivery</span><span><svg class="ic"><use href="#i-moon"/></svg>365-night comfort guarantee*</span><span><svg class="ic"><use href="#i-card"/></svg>0% APR up to 60 months</span><a href="index.html#store"><svg class="ic"><use href="#i-pin"/></svg>56 local stores</a></div></div></li><li class=""><a href="https://www.sleepworld.com/bedding/" aria-haspopup="true" aria-expanded="false">Bedding<svg class="chev" viewBox="0 0 12 12"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><div class="mega"><div class="mw"><div class="mgrid g-bed"><div class="mcol"><h4>Bedding</h4><a href="https://www.sleepworld.com/bedding/pillows/" data-img="bedding.jpg" data-cap="Pillows for every sleep position">Pillows</a><a href="https://www.sleepworld.com/bedding/bed-sheets/" data-img="bedding.jpg" data-cap="Cool, soft sheets in every size">Sheets</a><a href="https://www.sleepworld.com/bedding/protectors/" data-img="bedding.jpg" data-cap="Protect your mattress, unlock 365 nights">Mattress protectors</a><a href="https://www.sleepworld.com/bedding/mattress-toppers/" data-img="bedding.jpg" data-cap="Add a soft or cooling layer">Toppers</a></div><div class="mfeat"><div class="mfi"><img src="img/bedding.jpg" alt="" loading="lazy" data-def="img/bedding.jpg"></div><div class="mfc"><b>Finish your bed</b><span class="mfd" data-def="Pillows, sheets, protectors and toppers picked to pair with your new mattress.">Pillows, sheets, protectors and toppers picked to pair with your new mattress.</span><a class="mlink" href="https://www.sleepworld.com/bedding/">Shop all bedding →</a></div></div><a class="mpromo" href="https://www.sleepworld.com/bedding/protectors/"><span class="mk">Comfort guarantee</span><b>Sleep on it for 365 nights</b><span class="mp">Add a premium mattress protector to get a full year. Standard is 120 nights.</span><span class="mbtn">Shop protectors</span><img src="img/luna_sleep.webp" alt="" class="mlu"></a></div></div><div class="mfoot"><span><svg class="ic"><use href="#i-tag"/></svg>Lowest price guaranteed</span><span><svg class="ic"><use href="#i-truck"/></svg>Next-day delivery</span><span><svg class="ic"><use href="#i-moon"/></svg>365-night comfort guarantee*</span><span><svg class="ic"><use href="#i-card"/></svg>0% APR up to 60 months</span><a href="index.html#store"><svg class="ic"><use href="#i-pin"/></svg>56 local stores</a></div></div></li><li class=""><a href="index.html#need" aria-haspopup="true" aria-expanded="false">Shop by need<svg class="chev" viewBox="0 0 12 12"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><div class="mega"><div class="mw"><div class="mgrid g-need"><div class="mtiles wide"><h4>Shop by how you sleep</h4><div class="ng"><a class="mn" href="https://www.sleepworld.com/mattresses/"><img class="ic ni" src="img/need/sleeps-hot.svg" alt="">Sleeps hot</a><a class="mn" href="https://www.sleepworld.com/mattresses/"><img class="ic ni" src="img/need/back-pain.svg" alt="">Back pain</a><a class="mn" href="https://www.sleepworld.com/mattresses/"><img class="ic ni" src="img/need/pressure-relief.svg" alt="">Pressure relief</a><a class="mn" href="https://www.sleepworld.com/blog"><img class="ic ni" src="img/need/side-sleepers.svg" alt="">Side sleepers</a><a class="mn" href="https://www.sleepworld.com/mattresses/hybrid/"><img class="ic ni" src="img/need/couples.svg" alt="">Couples</a><a class="mn" href="https://www.sleepworld.com/mattresses/avocado/"><img class="ic ni" src="img/need/eco-friendly.svg" alt="">Eco friendly</a><a class="mn" href="https://www.sleepworld.com/sale/mattress-deals/"><img class="ic ni" src="img/need/best-under-599.svg" alt="">Best under $599</a><a class="mn" href="https://www.sleepworld.com/mattresses/"><img class="ic ni" src="img/need/top-reviewed.svg" alt="">Top reviewed</a></div></div><a class="mpromo" href="index.html#match"><span class="mk">Not sure yet?</span><b>Find your match in 2 minutes</b><span class="mp">Answer a few questions and we'll narrow it down.</span><span class="mbtn">Find my match</span><img src="img/luna_pright.webp" alt="" class="mlu"></a></div></div><div class="mfoot"><span><svg class="ic"><use href="#i-tag"/></svg>Lowest price guaranteed</span><span><svg class="ic"><use href="#i-truck"/></svg>Next-day delivery</span><span><svg class="ic"><use href="#i-moon"/></svg>365-night comfort guarantee*</span><span><svg class="ic"><use href="#i-card"/></svg>0% APR up to 60 months</span><a href="index.html#store"><svg class="ic"><use href="#i-pin"/></svg>56 local stores</a></div></div></li><li class=""><a href="index.html#match" aria-haspopup="true" aria-expanded="false">Find your mattress<svg class="chev" viewBox="0 0 12 12"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><div class="mega"><div class="mw"><div class="mgrid g-match"><div class="mcol"><h4>Find your mattress</h4><a href="index.html#match" data-img="quiz_menu.jpg" data-cap="Matched in about 2 minutes">Take the mattress quiz</a><a href="index.html#comfort" data-img="compare_comfort.jpg" data-cap="Plush to firm, explained">Compare comfort levels</a><a href="index.html#comfort" data-finder data-img="comfort_menu.jpg" data-title="Luna's comfort guide" data-cap="Two quick questions about how you sleep, and Luna points you to the right feel.">Which comfort should I choose?</a><a href="index.html#store" data-img="sleepmatch2.jpg" data-cap="Get fitted in store by a local expert">Book a SleepMatch visit</a><a href="brands.html#matchmaker" data-finder data-finder-src="brandmatch/index.html" data-img="luna_menu_brands2.jpg" data-title="Luna's brand matchmaker" data-cta="Start brand matchmaker →" data-cap="Answer 3 questions, then compare top brands head to head.">Which brand is right for me?</a><a href="index.html#adjust" data-finder data-finder-src="adjust/index.html" data-img="pdp/adapt_adjustable.jpg" data-title="Luna's adjustable base guide" data-cta="Start adjustable base guide →" data-cap="See how raising your head or feet can help with snoring, reflux, tired legs and back aches.">Is an adjustable base right for me?</a><a class="mhl" data-luna href="index.html#match" data-img="luna_chat.jpg" data-cap="Instant answers on comfort, sizes and brands">Ask Luna</a></div><div class="mfeat"><div class="mfi"><img src="img/sleepmatch2.jpg" alt="" loading="lazy" data-def="img/sleepmatch2.jpg"></div><div class="mfc"><b>Get fitted by a sleep expert</b><span class="mfd" data-def="Try top brands side by side in store while a local expert matches you to the right comfort.">Try top brands side by side in store while a local expert matches you to the right comfort.</span><a class="mlink" href="index.html#match">Find my match →</a></div></div></div></div><div class="mfoot"><span><svg class="ic"><use href="#i-tag"/></svg>Lowest price guaranteed</span><span><svg class="ic"><use href="#i-truck"/></svg>Next-day delivery</span><span><svg class="ic"><use href="#i-moon"/></svg>365-night comfort guarantee*</span><span><svg class="ic"><use href="#i-card"/></svg>0% APR up to 60 months</span><a href="index.html#store"><svg class="ic"><use href="#i-pin"/></svg>56 local stores</a></div></div></li><li class="sale"><a href="index.html#sale">Sale up to 40% off<span class="navcd" title="Year End Clearance ends Dec 31"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 9v4l2.5 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Ends in <b id="hcd">17d 00h 00m</b></span></a></li><li class="right"><a href="index.html#store" aria-haspopup="true" aria-expanded="false">Stores<svg class="chev" viewBox="0 0 12 12"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><div class="mega"><div class="mw"><div class="mgrid g-st"><div class="mtiles wide"><h4>Visit a store</h4><div class="tg t2"><a class="mt" href="index.html#store"><span class="mti"><img src="img/storefront.jpg" alt="" loading="lazy"></span><b>Find a store near you</b><small>56 stores, open 7 days</small></a><a class="mt" href="index.html#store"><span class="mti"><img src="img/experts.jpg" alt="" loading="lazy"></span><b>Meet our local experts</b><small>No pushy salespeople</small></a></div></div><div class="mcol"><h4>Store services</h4><a href="index.html#store">Livermore store</a><a href="index.html#store">Book a SleepMatch visit</a><a href="index.html#store">Next-day delivery</a><a href="index.html#store">Store hours and directions</a></div></div></div><div class="mfoot"><span><svg class="ic"><use href="#i-tag"/></svg>Lowest price guaranteed</span><span><svg class="ic"><use href="#i-truck"/></svg>Next-day delivery</span><span><svg class="ic"><use href="#i-moon"/></svg>365-night comfort guarantee*</span><span><svg class="ic"><use href="#i-card"/></svg>0% APR up to 60 months</span><a href="index.html#store"><svg class="ic"><use href="#i-pin"/></svg>56 local stores</a></div></div></li>
+  </ul>
+ </nav>
+</header>
+<style>
+.bh{position:relative;overflow:hidden;color:#fff;background:url(img/stars.png) center/cover,radial-gradient(120% 140% at 85% 10%,#2c5a8f 0%,var(--navy) 38%,var(--deep) 100%)}
+.bh .w{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-block:56px 64px}
+.crumb{font-size:13px;color:#b9c8dc;margin-bottom:16px}.crumb a{color:#dfe8f3}.crumb span{margin:0 6px;opacity:.6}
+.bh .tag{display:inline-flex;align-items:center;gap:8px;background:var(--sale);color:#fff;font-weight:700;font-size:13px;letter-spacing:.02em;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+.bh h1{color:#fff;font-size:clamp(34px,4.4vw,56px);line-height:1.04;letter-spacing:-.025em;margin:0 0 14px;font-weight:800}
+.bh h1 em{font-style:normal;color:var(--gold)}
+.bh p.lead{font-size:18px;line-height:1.55;color:#dbe5f1;margin:0 0 24px;max-width:540px}
+.b-line{background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.5)!important}.b-line:hover{background:rgba(255,255,255,.1)!important}
+.bh .acts{display:flex;gap:12px;flex-wrap:wrap}
+.bstats{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.bstats div{border-left:2px solid rgba(244,185,40,.7);padding-left:12px}.bstats b{display:block;font-size:26px;font-weight:800;line-height:1}.bstats span{font-size:13px;color:#b9c8dc}
+.lwall{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lwall a{height:86px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(4px);transition:.25s;opacity:0;animation:lw .6s ease forwards}
+.lwall a:hover{background:rgba(255,255,255,.14);transform:translateY(-3px)}
+.lwall img{max-width:72%;height:auto;opacity:.95}
+.lwall .wm{font:italic 700 21px Georgia,serif}
+@keyframes lw{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.bh .lu{position:absolute;right:-58px;bottom:-70px;width:110px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35));pointer-events:none}
+/* bar */
+.bbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bbar .w{display:flex;align-items:center;gap:14px;padding-block:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;font:500 14px Lexend,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 15px;border-radius:999px;cursor:pointer;transition:.15s;display:inline-flex;gap:7px;align-items:center}
+.chips button:hover{border-color:var(--navy)}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips button i{font-style:normal;font-size:12px;opacity:.65}
+.bsearch{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--soft);min-width:220px}
+.bsearch input{border:0;background:none;font:400 14px Lexend,sans-serif;outline:0;width:100%;color:var(--ink)}
+/* matchups */
+.mups{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:28px 0 6px}
+.mups b{font-size:14px;color:var(--mut);font-weight:500;margin-right:4px}
+.mups button{font:500 14px Lexend,sans-serif;border:1px dashed #b8c6d8;background:#fff;color:var(--navy);padding:9px 14px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.mups button:hover{border-style:solid;background:var(--soft)}
+.mups svg{width:17px;height:17px}
+/* grid */
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:22px 0 10px}
+.bc{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s;animation:lw .45s ease both}
+.bc:hover{box-shadow:0 18px 44px -18px rgba(19,46,77,.35);transform:translateY(-3px)}
+.bc.cmp{outline:2.5px solid var(--gold);outline-offset:-1px}
+.bc .ph{position:relative;aspect-ratio:16/10;overflow:hidden;cursor:pointer;background:#e9eef5}
+.bc .ph>img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.bc:hover .ph>img{transform:scale(1.05)}
+.bc .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,46,77,0) 38%,rgba(19,46,77,.82))}
+.bc .blogo{position:absolute;left:18px;bottom:14px;z-index:1;display:flex;align-items:flex-end;height:46px}
+.bc .blogo img{height:auto;max-height:44px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
+.wmk{font:italic 700 26px Georgia,serif;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.tier{position:absolute;left:14px;top:14px;z-index:1;background:rgba(255,255,255,.92);color:var(--ink);font-weight:700;font-size:12px;padding:5px 9px;border-radius:999px;letter-spacing:.04em}
+.tier i{font-style:normal;opacity:.25}
+.rib{position:absolute;right:14px;top:14px;z-index:1;font-weight:700;font-size:12px;padding:6px 10px;border-radius:999px;color:#fff;background:var(--sale);box-shadow:0 4px 14px rgba(229,83,45,.35)}
+.rib.gift{background:var(--gold);color:var(--deep);box-shadow:0 4px 14px rgba(244,185,40,.35)}
+.rib.apr{background:#fff;color:var(--navy);box-shadow:none}
+.bc .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.bc h3{margin:0;font-size:20px;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.bc h3 small{font-size:13px;font-weight:500;color:var(--mut);white-space:nowrap}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:12px;font-weight:500;color:var(--navy);background:#edf2f8;padding:4px 9px;border-radius:999px}
+.why{margin:0;font-size:14.5px;line-height:1.55;color:#33445a}
+.why b{color:var(--ink);font-weight:600}
+.pick{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 14px;border-radius:14px;background:var(--cream);border:1px solid #f1e6c8;text-decoration:none;color:inherit;transition:.15s}
+.pick:hover{border-color:var(--gold)}
+.pick .ey{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9a7412;display:flex;gap:6px;align-items:center}
+.pick .l{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pick .nm{font-size:14px;font-weight:600;color:var(--ink);line-height:1.35}
+.pick .sp{font-size:12.5px;color:var(--mut)}
+.pick .pr{text-align:right;align-self:end}
+.pick .pr b{display:block;font-size:18px;color:var(--ink)}
+.pick .pr s{font-size:12px;color:var(--mut)}
+.stars5{color:var(--gold);font-size:12px;letter-spacing:1px}.stars5 em{font-style:normal;color:var(--mut);letter-spacing:0;margin-left:4px}
+.bc .ft{display:flex;gap:10px;margin-top:auto;padding-top:4px}
+.bc .ft .btn{flex:1;justify-content:center}
+.cbx{display:inline-flex;align-items:center;gap:8px;font:600 14px Lexend,sans-serif;color:var(--navy);background:#fff;border:1.5px solid #c9d5e4;border-radius:999px;padding:0 16px;cursor:pointer;white-space:nowrap;transition:.15s}
+.cbx:hover{border-color:var(--navy)}
+.cbx .bx{width:17px;height:17px;border-radius:5px;border:1.5px solid currentColor;display:grid;place-items:center;font-size:12px;line-height:1}
+.cbx[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+.cbx[aria-pressed=true] .bx{background:var(--deep);color:var(--gold);border-color:var(--deep)}
+.empty{grid-column:1/-1;text-align:center;padding:50px 10px;color:var(--mut)}
+/* help band */
+.help{margin:44px 0 10px;border-radius:26px;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;padding:28px 34px;color:#fff;background:url(img/stars.png) center/cover,linear-gradient(100deg,var(--deep),var(--navy) 60%,#27507f)}
+.help img{width:110px}
+.help h2{margin:0 0 6px;font-size:26px;color:#fff}.help p{margin:0;color:#cfdbea}
+.help .acts{display:flex;gap:10px;flex-wrap:wrap}
+.promise{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:30px 0 56px}
+.promise div{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:16px;background:var(--soft)}
+.promise svg{width:26px;height:26px;color:var(--navy);flex:none}
+.promise b{display:block;font-size:15px}.promise span{font-size:13px;color:var(--mut)}
+/* compare tray */
+.tray{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:90;background:var(--deep);color:#fff;border-radius:20px;padding:12px 12px 12px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 20px 50px -10px rgba(0,0,0,.45);visibility:hidden;opacity:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility .35s;max-width:calc(100vw - 24px)}
+.tray.on{transform:translate(-50%,0);visibility:visible;opacity:1}
+.tray .tl{font-size:13px;color:#b9c8dc;white-space:nowrap}
+.tray .sl{display:flex;gap:8px}
+.tray .s{width:118px;height:52px;border-radius:12px;border:1.5px dashed rgba(255,255,255,.25);display:grid;place-items:center;position:relative;font-size:12px;color:#8fa3bd}
+.tray .s.f{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07)}
+.tray .s img{max-width:78%;max-height:30px;height:auto}
+.tray .s .wm{font:italic 700 16px Georgia,serif;color:#fff}
+.tray .s button{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;border:0;background:#fff;color:var(--deep);font-size:13px;line-height:1;cursor:pointer}
+.tray .go{white-space:nowrap}
+.tray .go[disabled]{opacity:.45;pointer-events:none}
+.tray .clr{background:none;border:0;color:#b9c8dc;font:500 13px Lexend,sans-serif;cursor:pointer;text-decoration:underline}
+body.has-tray .mbar{transform:translateY(120%)}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(10,22,38,.6);backdrop-filter:blur(3px)}
+.ov.on{display:flex;animation:fd .2s ease}
+@keyframes fd{from{opacity:0}to{opacity:1}}
+.ov .box{position:relative;background:#fff;border-radius:26px;width:min(1080px,100%);max-height:calc(100vh - 48px);overflow:auto;box-shadow:0 40px 80px -20px rgba(0,0,0,.5);animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{transform:translateY(18px) scale(.98)}to{transform:none}}
+.ov .x{position:absolute;right:14px;top:14px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:24px;line-height:1;cursor:pointer;color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.15)}
+/* profile */
+.pf{display:grid;grid-template-columns:1fr 1fr}
+.pf .pv{position:relative;min-height:100%;background:#0f2540}
+.pf .pv>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pf .pv:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,46,77,.05),rgba(19,46,77,.88))}
+.pf .pvc{position:absolute;left:28px;right:28px;bottom:26px;z-index:1;color:#fff}
+.pf .pvc img{max-height:54px;height:auto;margin-bottom:14px}
+.pf .pvc .wmk{font-size:34px;display:block;margin-bottom:10px}
+.pf .pvc p{margin:0;font-size:15px;line-height:1.55;color:#dbe5f1}
+.pf .pc{padding:30px 32px 30px;display:flex;flex-direction:column;gap:18px}
+.pf h2{margin:0;font-size:28px;letter-spacing:-.02em}
+.pf .eb{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.pf ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.pf li{display:flex;gap:10px;font-size:15px;line-height:1.45}
+.pf li:before{content:"";flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5 8.5 13.5 14.5 7' fill='none' stroke='%23132e4d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.facts div{background:var(--soft);border-radius:14px;padding:11px 12px}
+.facts span{display:block;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.facts b{font-size:14px;font-weight:600}
+.offer{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:#fdeee9;color:#8f2d14;font-size:14px;font-weight:500}
+.offer.gift{background:#fdf4dc;color:#7a5a07}.offer.apr{background:#edf2f8;color:var(--navy)}
+.offer svg{width:22px;height:22px;flex:none}
+.pf .acts{display:flex;gap:10px;flex-wrap:wrap}
+/* compare */
+.cp{padding:30px 30px 26px}
+.cp h2{margin:0 0 4px;font-size:28px;letter-spacing:-.02em}.cp .sub{margin:0 0 20px}
+.ctab{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.ctab th,.ctab td{padding:13px 14px;vertical-align:top;font-size:14.5px;line-height:1.45;border-bottom:1px solid var(--line);text-align:left}
+.ctab tbody th{width:170px;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);padding-top:16px}
+.ctab thead td{border:0;padding:0 7px 12px}
+.ctab .hc{border-radius:18px;overflow:hidden;position:relative;aspect-ratio:16/9;background:#0f2540}
+.ctab .hc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ctab .hc:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,46,77,0) 30%,rgba(19,46,77,.85))}
+.ctab .hc .lg{position:absolute;left:14px;bottom:12px;z-index:1}
+.ctab .hc .lg img{max-height:34px;height:auto}
+.ctab .hc .wmk{font-size:22px}
+.ctab td.win{background:linear-gradient(0deg,#fffaf0,#fffaf0)}
+.ctab .pp b{display:block}.ctab .pp s{color:var(--mut);font-size:12.5px;margin-left:6px}
+.ctab .chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#edf2f8;color:var(--navy);margin:0 4px 4px 0}
+.ctab .clk{white-space:normal;text-decoration:none;border:0;font-weight:600;color:var(--navy);font-size:14px}
+.ctab .tierb{font-weight:800;letter-spacing:.06em}.ctab .tierb i{font-style:normal;opacity:.2}
+.cnote{display:flex;gap:14px;align-items:center;margin-top:18px;padding:14px 16px;border-radius:16px;background:var(--cream);font-size:14px}
+.cnote img{width:54px}
+@media (max-width:1000px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.promise{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.bh .w{grid-template-columns:1fr;padding-block:34px 44px}.lwall{grid-template-columns:repeat(3,1fr)}.lwall a{height:64px}.bh .lu{display:none}
+ .pf{grid-template-columns:1fr}.pf .pv{min-height:250px}.help{grid-template-columns:1fr;text-align:center;justify-items:center}.bsearch{display:none}}
+@media (max-width:640px){.bgrid{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.promise{grid-template-columns:1fr}
+ .ov{padding:0;align-items:flex-end}.ov .box{border-radius:22px 22px 0 0;max-height:92vh}
+ .cp{padding:22px 14px}.ctab tbody th{width:92px;font-size:10.5px;padding:12px 6px}.ctab th,.ctab td{padding:11px 7px;font-size:13px}
+ .tray{left:12px;right:12px;transform:translateY(140%);bottom:12px;flex-wrap:wrap;padding:10px 12px}.tray.on{transform:none;visibility:visible;opacity:1}.tray .tl{display:none}.tray .s{width:calc((100vw - 64px)/3);height:46px}.tray .go{flex:1;justify-content:center}
+ .pf .pc{padding:22px 18px}.bh .bstats{gap:18px}}
+</style>
+
+<main id="top">
+<section class="bh">
+ <div class="w">
+  <div>
+   <div class="crumb"><a href="index.html">Home</a><span>/</span>Mattress brands</div>
+   <div class="tag"><svg class="ic" style="width:16px;height:16px"><use href="#i-tag"/></svg>Year End Clearance · up to 40% off · ends Dec 31</div>
+   <h1>Every top brand.<br><em>One place to compare.</em></h1>
+   <p class="lead">See why we carry each brand, the mattress our shoppers love most, and what’s on sale right now. Then lie down on them side by side at any of our 56 stores.</p>
+   <div class="acts"><button class="btn b-gold" type="button" data-finder data-finder-src="brandmatch/index.html">Find my brand with Luna</button><a class="btn b-line" href="#all">Browse all brands</a></div>
+   <div class="bstats"><div><b>18</b><span>brands</span></div><div><b id="nmod">235</b><span>mattresses online</span></div><div><b>56</b><span>stores to try them</span></div></div>
+  </div>
+  <div style="position:relative"><div class="lwall" id="lwall"></div><img class="lu" src="img/luna_pleft.webp" alt=""></div>
+ </div>
+</section>
+
+<div class="bbar" id="all">
+ <div class="w">
+  <div class="chips" id="chips" role="toolbar" aria-label="Filter brands"></div>
+  <label class="bsearch"><svg class="ic" style="color:var(--mut)"><use href="#i-search"/></svg><input id="bq" placeholder="Find a brand" aria-label="Find a brand"></label>
+ </div>
+</div>
+
+<div class="w">
+ <div class="mups"><button type="button" data-finder data-finder-src="brandmatch/index.html" style="background:var(--gold);border:0;color:var(--deep);font-weight:700"><img src="img/luna_wave.webp" alt="" style="width:26px;height:26px;object-fit:contain">Compare with Luna</button><b>Popular comparisons:</b><span id="mups" style="display:contents"></span></div>
+ <div class="bgrid" id="bgrid"></div>
+
+ <div class="help">
+  <img src="img/luna_thumbs.webp" alt="Luna giving a thumbs up">
+  <div><h2>Still deciding between brands?</h2><p>Start with the feel you need. Luna will point you to the right comfort, then you can pick the brand you love.</p></div>
+  <div class="acts"><button class="btn b-gold" type="button" data-finder>Start interactive comfort guide</button><a class="btn b-line" href="index.html#store">Try them in store</a></div>
+ </div>
+
+ <div class="promise">
+  <div><svg><use href="#i-tag"/></svg><p style="margin:0"><b>Lowest price guaranteed</b><span>Find it cheaper and we’ll match it.</span></p></div>
+  <div><svg><use href="#i-moon"/></svg><p style="margin:0"><b>365-night comfort guarantee*</b><span>With a premium protector. Standard is 120 nights.</span></p></div>
+  <div><svg><use href="#i-truck"/></svg><p style="margin:0"><b>Next-day delivery</b><span>In most areas, with setup and removal.</span></p></div>
+  <div><svg><use href="#i-card"/></svg><p style="margin:0"><b>0% APR up to 60 months†</b><span>With 60 equal monthly payments.</span></p></div>
+ </div>
+</div>
+</main>
+
+<div class="tray" id="tray" aria-live="polite">
+ <span class="tl">Compare up to 3</span>
+ <div class="sl" id="tslots"></div>
+ <button class="btn b-gold go" id="tgo" type="button">Compare</button>
+ <button class="clr" id="tclr" type="button">Clear</button>
+</div>
+
+<div class="ov" id="pov" role="dialog" aria-modal="true" aria-label="Brand profile"><div class="box"><button class="x" data-ovx aria-label="Close">×</button><div id="pbody"></div></div></div>
+<div class="ov" id="cov" role="dialog" aria-modal="true" aria-label="Compare brands"><div class="box"><button class="x" data-ovx aria-label="Close">×</button><div class="cp" id="cbody"></div></div></div>
+
+<script>
+{
+const SW='https://www.sleepworld.com';
+const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
+const BL={"tempur-pedic":[126,34],"stearns-and-foster":[115,37],"sealy":[89,46],"beautyrest":[98,44],"avocado":[190,19],"aireloom":[167,26],"casper":[116,37],"helix":[78,46],"nectar":[160,27],"dreamcloud":[190,20],"serta":[63,38],"kingsdown":[81,46],"kluft":[73,46],"brooklyn-bedding":[186,23],"glacier":[117,37],"mancinis":[111,39],"sleepworld":[116,37]};
+// [key, name, shop slug, tier 1-4, tags, construction, best for, feel range, why line, why bullets, models online, offer [type,text], pick [name, spec, price, was, rating, url]]
+const D=[
+['tempur-pedic','Tempur-Pedic','tempur-pedic',4,['lux','cool'],'Memory foam','Pressure relief, couples','Soft to firm',
+ 'The original TEMPUR material molds to your body, so hips and shoulders sink in while your spine stays aligned.',
+ ['Proprietary TEMPUR material for deep pressure relief','Almost no motion transfer, so a restless partner won’t wake you','Breeze models are built to sleep cooler'],22,['gift','Free gifts with select Tempur-Pedic mattresses'],
+ ['TEMPUR-ProBreeze 2.0 Medium 12"','Medium · Memory foam',3999,0,4.5,'/tempur-pedic-tempur-probreeze-2.0--medium-mattress-12in/TEM-PRO-BRE-3XM-MED-23.html']],
+['stearns-and-foster','Stearns & Foster','stearns-and-foster',4,['lux'],'Innerspring and hybrid','Classic luxury feel','Medium to firm',
+ 'Hand-built luxury with a tailored look and a supportive, hotel-bed feel that lasts.',
+ ['Crafted with premium materials and hand-finished details','Strong coil support with plush comfort layers on top','Pillow top, firm and hybrid options in each collection'],21,['gift','Free gifts with select Stearns & Foster mattresses'],
+ ['Estate II Firm Pillow Top 15"','Firm pillow top · Innerspring',2599,0,5,'/stearns-and-foster-estate-ii--firm-pillow-top-mattress-15in/SEA-EST-3XM-FPT-26.html']],
+['sealy','Sealy','sealy',2,['value'],'Innerspring and hybrid','Back support on a budget','Soft to firm',
+ 'Posturepedic support at prices that are easy to say yes to, from a name families have trusted for generations.',
+ ['Posturepedic support where your body needs it most','One of our widest ranges, with 34 mattresses online','Some of the deepest savings in the Year End Clearance'],34,['sale','Save up to 42% on popular Posturepedic models'],
+ ['Posturepedic Truett Soft 12.5"','Soft · Innerspring',449,779,4.2,'/sealy-posturepedic-truett-soft-mattress-12.5in/SEA-TRU-3M-SOF-25.html']],
+['beautyrest','Beautyrest','beautyrest',3,['lux'],'Pocketed coils, hybrid','Couples, motion isolation','Plush to firm',
+ 'Individually wrapped coils move on their own, so you get support and far less partner disturbance.',
+ ['Pocketed coil support that isolates motion','From everyday comfort to the Black Series luxury line','Our biggest range, with 48 mattresses online'],48,['apr','0% APR for 60 months on Beautyrest†'],
+ ['Black Series Four Plush Pillow Top 17.25"','Plush pillow top · Innerspring',4899,0,4.4,'/beautyrest-black-series-four-plush-pillow-top-mattress-17.25in/SIM-SE4-5M-PPT-24.html']],
+['avocado','Avocado','avocado',3,['eco'],'Organic latex hybrid','Eco-minded sleepers','Medium to firm',
+ 'Certified organic materials, natural latex and wool, with a responsive, buoyant feel.',
+ ['Made with certified organic latex, wool and cotton','Natural latex is bouncy and breathable','A healthy pick for kids’ rooms too'],7,['sale','On sale now, save up to 10%'],
+ ['Green Hybrid Firm 11.5"','Firm · Hybrid',1399,0,0,'/avocado-green-hybrid-firm-mattress-11.5in/AVO-GRN-HYB-3M-FM.html']],
+['aireloom','Aireloom','aireloom',4,['lux'],'Handmade innerspring','Heirloom-quality luxury','Medium to extra firm',
+ 'Handcrafted in California with natural fibers and deep coil support, built for people who want the best.',
+ ['Handmade in Los Angeles','Natural fibers and layered coil support','Firm and extra firm options for strong support'],13,['sale','On sale now, save up to 9%'],
+ ['Bay Preferred Trinity Firm 15.5"','Firm · Innerspring',3899.99,4199.99,0,'/aireloom-bay-preferred-trinity-firm-mattress-15.5in/ALB-TRI-3M-FM-26.html']],
+['casper','Casper','casper',2,['box','value'],'Foam and hybrid','First apartments, guest rooms','Medium to firm',
+ 'Simple, well-made foam and hybrid beds that are easy to get into the house and easy to love.',
+ ['Zoned support that’s firmer under hips','Arrives compressed, so stairs are no problem','Great value on firm memory foam'],6,['sale','Save up to 29% on Casper'],
+ ['Slate Firm 10.5"','Firm · Memory foam',595,839,0,'/casper-slate--firm-mattress-10.5in/CAS-SLA-3M-FM-24.html']],
+['helix','Helix','helix',3,['box','cool'],'Hybrid','Matching feel to sleep position','Medium to firm',
+ 'Each model is tuned to how you sleep, with cooling covers on the Luxe and Elite lines.',
+ ['Models designed for side, back and stomach sleepers','Hybrid coils with zoned support','Save up to 30% right now'],5,['sale','Save up to 30% on Helix'],
+ ['Luxe Midnight Medium Euro-Top 13.5"','Medium euro-top · Hybrid',1306,1741.33,4.5,'/helix-luxe-midnight-medium-euro-top-mattress-13.5in/BRK-HLX-LUX-GTC-MID-3M-MET-25.html']],
+['nectar','Nectar','nectar',2,['box','value','cool'],'Memory foam and hybrid','Memory foam lovers on a budget','Medium firm to luxury firm',
+ 'Memory foam comfort with gel cooling at a price that’s hard to beat, especially during the sale.',
+ ['Gel memory foam with a cooling cover','Shoppers rate it highly, with a 5 star popular pick','Up to 48% off select models'],8,['sale','Save up to 48% on Nectar'],
+ ['Luxe Hybrid Luxury Firm 14"','Luxury firm · Hybrid',1099,1799,5,'/nectar-luxe-hybrid--luxury-firm-mattress-14in/ASH-NEC-LUX-HYB-3M-LF-24.html']],
+['dreamcloud','DreamCloud','dreamcloud',2,['box'],'Hybrid','Luxury feel for less','Plush euro-top',
+ 'A plush euro-top hybrid that feels far more expensive than it is.',
+ ['Euro-top comfort with coil support','Strong edges, so the whole bed is usable','Ships compressed for easy setup'],1,['apr','0% APR for 60 months on DreamCloud†'],
+ ['Premier Hybrid Plush Euro-Top 13"','Plush euro-top · Hybrid',1099,0,0,'/dreamcloud-premier-hybrid-plush-euro-top-mattress-13in/ASH-DRM-PRE-5M-PET.html']],
+['serta','Serta','serta',2,['value'],'Innerspring','Everyday comfort','Medium to firm',
+ 'The Perfect Sleeper family is a reliable, comfortable choice for any bedroom, at a fair price.',
+ ['Trusted Perfect Sleeper comfort','Plenty of choices under $800','Up to 23% off select models'],13,['sale','Save up to 23% on Serta'],
+ ['Perfect Sleeper Cascade Canyon Firm 13"','Firm · Innerspring',799,0,0,'/serta-perfect-sleeper-cascade-canyon-firm-mattress-13in/SER-CAS-CAN-3M-FM-26.html']],
+['kingsdown','Kingsdown','kingsdown',2,['value'],'Innerspring','Firm support fans','Medium firm to extra firm',
+ 'A family mattress maker since 1904, known for strong, supportive coils at honest prices.',
+ ['Building mattresses since 1904','Great choice if you like it firm','Save up to 23% right now'],13,['sale','Save up to 23% on Kingsdown'],
+ ['Prime Gingerwood 2.0 Medium Firm 13"','Medium firm · Innerspring',749.99,974.99,4.1,'/kingsdown-prime-gingerwood-2.0-medium-firm-mattress-13in/KIG-GIN-3M-MF-26.html']],
+['kluft','Kluft','kluft',4,['lux'],'Handmade innerspring','The ultimate splurge','Plush to firm',
+ 'Our most luxurious beds, handmade with rare natural materials for a truly one-of-a-kind feel.',
+ ['Handcrafted, ultra-premium construction','Natural, breathable materials throughout','Loved by shoppers, with a 4.9 star popular pick'],5,['sale','On sale now, save up to 10%'],
+ ['Regalia Luxury Firm 13.75"','Luxury firm · Innerspring',7099.99,7799.99,4.9,'/kluft-regalia--luxury-firm-mattress-13.75in/ALB-REG-3M-LF.html']],
+['beautysleep','BeautySleep','beautysleep',1,['value'],'Innerspring','Kids, guest rooms, tight budgets','Firm to medium',
+ 'A solid, comfortable innerspring for the price of a nice dinner out.',
+ ['Our lowest prices on a name brand','Simple coil support that lasts','Queens under $250 during the sale'],7,['sale','Save up to 29% on BeautySleep'],
+ ['Dream Weaver Firm Tight Top 11.5"','Firm · Innerspring',249,349,0,'/beautysleep-dream-weaver--firm-tight-top-mattress-11.5in/SIM-DRM-11-3M-FM-25.html']],
+['brooklyn-bedding','Brooklyn Bedding','brooklyn-bedding',3,['box','cool'],'Hybrid','Hot sleepers','Medium',
+ 'Made in Arizona, with copper-infused foams that pull heat away and a hybrid feel shoppers rate highly.',
+ ['Built in their own Arizona factory','CopperFlex foam helps you sleep cooler','A 4.9 star popular pick'],3,['apr','0% APR for 60 months on Brooklyn Bedding†'],
+ ['CopperFlex Pro Hybrid Medium Euro-Top 14"','Medium euro-top · Hybrid',932,0,4.9,'/brooklyn-bedding-copperflex-pro-hybrid-medium-euro-top-mattress-14in/BRK-COP-PRO-3M-MET.html']],
+['glacier','Glacier','glacier',2,['cool','value'],'Cooling hybrid','Sleeping cool for less','Medium firm to plush',
+ 'Cooling that moves through every layer, so you stay comfortable all night without paying luxury prices.',
+ ['Cooling built into every layer','Choose your level of cool across three models','Up to 25% off right now'],6,['sale','Save up to 25% on Glacier'],
+ ['Original Hybrid Medium Firm 12"','Medium firm · Hybrid',509,599,0,'/glacier-original-hybrid-medium-firm-mattress-12in/GLA-ORI-3M-MF-26.html']],
+['mancinis',"Mancini's",'mancini%27s',1,['value','own'],'Foam and innerspring','The best price per night','Medium firm to extra firm',
+ 'Our own brand, made to our specs so we can give you more mattress for the money.',
+ ['Designed by our sleep experts','Big savings, up to 42% off','A 5 star popular pick'],15,['sale','Save up to 42% on Mancini’s mattresses'],
+ ['Diamond Extra Firm 11"','Extra firm · Innerspring',499.99,649.99,5,'/mancini%27s-sleepworld-diamond-extra-firm-mattress-11in/BRK-DIA-3M-XF-25.html']],
+['sleepworld','Sleepworld Express','sleepworld',1,['value','own','box'],'Foam, memory foam, innerspring','Fast, easy and affordable','Medium firm to firm',
+ 'Our ship-fast line, rolled and boxed so it’s at your door quickly, from just $179.',
+ ['Our lowest prices, from $179','Boxed for easy delivery and setup','Foam, memory foam and innerspring options'],8,['sale','Save up to 25% on Sleepworld Express'],
+ ['Express 7" Foam Medium Firm','Medium firm · Foam',179,239,5,'/sleepworld-express-7in-foam-medium-firm-mattress/BRK-B100-3M-MF-25.html']],
+].map(r=>({k:r[0],n:r[1],slug:r[2],tier:r[3],tags:r[4],con:r[5],best:r[6],feel:r[7],why:r[8],bul:r[9],mod:r[10],off:r[11],p:r[12]}));
+const USP={"tempur-pedic": "TEMPUR material, first developed by NASA, adapts to your shape, weight and temperature.", "stearns-and-foster": "Handcrafted to order since 1846, with IntelliCoil coil-within-coil support.", "sealy": "Posturepedic support: a reinforced center third for the heaviest part of your body.", "beautyrest": "Pioneered the pocketed coil in 1925. Each spring is wrapped to support you and stop motion.", "avocado": "Certified organic latex, wool and cotton (GOTS and GOLS), hand-tufted in California.", "aireloom": "Handmade in the USA since 1940 with natural fibers like cashmere, silk and wool.", "casper": "Zoned Support: firmer under your hips and waist to keep your spine aligned.", "helix": "The cradle of memory foam over a traditional coil core, tuned to how you sleep.", "nectar": "Deep, cradling gel memory foam that hugs pressure points, at an everyday price.", "dreamcloud": "A plush cashmere-blend euro top over coils, with reinforced edges.", "serta": "Perfect Sleeper: zoned comfort over coil support to ease aches and back pain.", "kingsdown": "Mattress makers since 1904. Every bed is tested and certified for its support level.", "kluft": "Hand-built by master craftsmen with cashmere, wool, horsehair and Talalay latex.", "beautysleep": "Pocketed coil support from the makers of Beautyrest, at an entry-level price.", "brooklyn-bedding": "Built in its own Arizona factory, with copper-infused foams that pull heat away.", "glacier": "Cooling-first design, from its GlacierTech cover to copper and graphite foams.", "mancinis": "Our own label, designed by our sleep experts for a premium feel at house-brand prices.", "sleepworld": "Our ready-to-go line of simple, supportive foam and coil beds at our lowest prices."};D.forEach(b=>b.u=USP[b.k]);
+const by=Object.fromEntries(D.map(b=>[b.k,b]));
+const TAG={lux:'Luxury',value:'Best value',cool:'Cooling',eco:'Eco-friendly',box:'Ships in a box',own:'Our brands'};
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const tierH=t=>'$'.repeat(t)+'<i>'+'$'.repeat(4-t)+'</i>';
+const logo=(b,cls='')=>BL[b.k]?`<img src="img/brands/${b.k}.png" alt="${b.n}" width="${Math.round(BL[b.k][0]*1.25)}" height="${Math.round(BL[b.k][1]*1.25)}">`:`<span class="wmk ${cls}">${b.n}</span>`;
+const rib=b=>{const [t,x]=b.off;const s=x.match(/up to (\d+)%/i);return `<span class="rib ${t}">${t=='sale'?(s?'Up to '+s[1]+'% off':'On sale'):t=='gift'?'Free gifts':'0% APR†'}</span>`};
+const stars=r=>r>=4?`<span class="stars5" aria-label="${r} out of 5">${'★'.repeat(Math.round(r))}${'☆'.repeat(5-Math.round(r))}<em>${r.toFixed(1)}</em></span>`:'';
+const price=p=>`<b>${money(p[2])}</b>${p[3]?`<s>${money(p[3])}</s>`:''}`;
+const offIc={sale:'tag',gift:'heart',apr:'card'};
+
+q('#nmod').textContent=D.reduce((a,b)=>a+b.mod,0);
+// logo wall
+q('#lwall').innerHTML=D.slice(0,9).map((b,i)=>`<a href="#b-${b.k}" data-pf="${b.k}" style="animation-delay:${.08*i}s">${BL[b.k]?`<img src="img/brands/${b.k}.png" alt="${b.n}">`:`<span class="wm">${b.n}</span>`}</a>`).join('');
+
+// chips
+const CH=[['all','All brands'],['lux','Luxury'],['value','Best value'],['cool','Cooling'],['box','Ships in a box'],['eco','Eco-friendly'],['own','Our brands']];
+let filt='all',term='';
+q('#chips').innerHTML=CH.map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${k=='all'}">${t}<i>${k=='all'?D.length:D.filter(b=>b.tags.includes(k)).length}</i></button>`).join('');
+q('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;qa('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()};
+q('#bq').oninput=e=>{term=e.target.value.trim().toLowerCase();render()};
+
+// matchups
+const MU=[['Luxury showdown',['tempur-pedic','stearns-and-foster','beautyrest']],['Boxed favorites',['casper','helix','nectar']],['Classic innerspring',['sealy','serta','kingsdown']],['Sleep cool',['glacier','brooklyn-bedding','tempur-pedic']]];
+q('#mups').innerHTML=MU.map(([t,ks],i)=>`<button type="button" data-mu="${i}"><svg><use href="#i-compare"/></svg>${t}</button>`).join('');
+q('#mups').onclick=e=>{const b=e.target.closest('[data-mu]');if(!b)return;cmp=[...MU[+b.dataset.mu][1]];sync();openCmp()};
+
+// grid
+let cmp=[];
+function card(b,i){const p=b.p,on=cmp.includes(b.k);
+ return `<article class="bc${on?' cmp':''}" id="b-${b.k}" style="animation-delay:${Math.min(i,8)*.04}s">
+ <div class="ph" data-pf="${b.k}" role="button" tabindex="0" aria-label="See why we like ${b.n}"><img src="img/bp/${b.k}.jpg" alt="${b.n} mattress in a bedroom" loading="lazy"><span class="tier" title="Price range">${tierH(b.tier)}</span>${rib(b)}<span class="blogo">${logo(b)}</span></div>
+ <div class="bd">
+  <h3>${b.n}<small>${b.mod} mattress${b.mod>1?'es':''}</small></h3>
+  <div class="tags"><span>${b.con}</span>${b.tags.filter(t=>t!='value'||b.tier<=2).slice(0,2).map(t=>`<span>${TAG[t]}</span>`).join('')}</div>
+  <p class="why"><b>Why we like it:</b> ${b.why}</p>
+  <a class="pick" href="${SW+p[5]}"><span class="l"><span class="ey"><svg class="ic" style="width:13px;height:13px"><use href="#i-star"/></svg>Popular pick</span><span class="nm">${p[0]}</span><span class="sp">${p[1]} ${stars(p[4])}</span></span><span class="pr">${price(p)}</span></a>
+  <div class="ft"><button class="btn b-navy" type="button" data-pf="${b.k}">See brand</button><button class="cbx" type="button" data-c="${b.k}" aria-pressed="${on}"><span class="bx">${on?'✓':''}</span>Compare</button></div>
+ </div></article>`}
+function render(){const L=D.filter(b=>(filt=='all'||b.tags.includes(filt))&&(!term||b.n.toLowerCase().includes(term)));
+ q('#bgrid').innerHTML=L.length?L.map(card).join(''):`<div class="empty">No brands match “${term.replace(/[<>&]/g,'')}”. <a href="#" onclick="document.getElementById('bq').value='';document.getElementById('bq').dispatchEvent(new Event('input'));return false">Show all brands</a></div>`}
+render();
+
+// compare state
+const tray=q('#tray');
+function sync(){qa('.bc').forEach(c=>{const k=c.id.slice(2),on=cmp.includes(k);c.classList.toggle('cmp',on);const b=c.querySelector('.cbx');b.setAttribute('aria-pressed',on);b.querySelector('.bx').textContent=on?'✓':''});
+ q('#tslots').innerHTML=[0,1,2].map(i=>{const b=by[cmp[i]];return b?`<div class="s f">${BL[b.k]?`<img src="img/brands/${b.k}.png" alt="${b.n}">`:`<span class="wm">${b.n}</span>`}<button type="button" data-rm="${b.k}" aria-label="Remove ${b.n}">×</button></div>`:`<div class="s">Add a brand</div>`}).join('');
+ const go=q('#tgo');go.disabled=cmp.length<2;go.textContent=cmp.length<2?'Pick 2 or 3':'Compare '+cmp.length;
+ tray.classList.toggle('on',cmp.length>0);document.body.classList.toggle('has-tray',cmp.length>0);
+ const pb=q('#pov.on [data-c]');if(pb){const on=cmp.includes(pb.dataset.c);pb.textContent=on?'✓ Added to compare':'Add to compare'}}
+let toastT;function note(m){const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
+function toggle(k){if(cmp.includes(k))cmp=cmp.filter(x=>x!=k);else{if(cmp.length>=3){note('You can compare up to 3 brands. Remove one first.');return}cmp.push(k)}sync()}
+q('#tclr').onclick=()=>{cmp=[];sync()};
+q('#tgo').onclick=openCmp;
+tray.addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(r)toggle(r.dataset.rm)});
+
+// overlays
+let lastF=null;
+function openOv(id){lastF=document.activeElement;const o=q(id);o.classList.add('on');o.querySelector('.box').scrollTop=0;document.body.style.overflow='hidden';setTimeout(()=>o.querySelector('.x').focus(),30)}
+function closeOv(){qa('.ov.on').forEach(o=>o.classList.remove('on'));document.body.style.overflow='';if(lastF)lastF.focus()}
+qa('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-ovx]'))closeOv()}));
+addEventListener('keydown',e=>{if(e.key=='Escape'&&q('.ov.on'))closeOv()});
+
+function profile(k){const b=by[k],p=b.p,on=cmp.includes(k);
+ q('#pbody').innerHTML=`<div class="pf">
+ <div class="pv"><img src="img/bp/${b.k}.jpg" alt=""><div class="pvc">${logo(b)}<p>${b.why}</p></div></div>
+ <div class="pc">
+  <div><div class="eb">Signature</div><p style="margin:0;font-size:16px;font-weight:600;line-height:1.45">${b.u}</p></div>
+  <div><div class="eb">Why we like ${b.n}</div><ul>${b.bul.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <div class="facts"><div><span>Best for</span><b>${b.best}</b></div><div><span>Feel</span><b>${b.feel}</b></div><div><span>Price range</span><b class="tierb">${tierH(b.tier)}</b></div></div>
+  <div class="offer ${b.off[0]}"><svg><use href="#i-${offIc[b.off[0]]}"/></svg>${b.off[1]}</div>
+  <div><div class="eb">Popular pick</div><a class="pick" href="${SW+p[5]}"><span class="l"><span class="nm">${b.n} ${p[0]}</span><span class="sp">${p[1]} ${stars(p[4])}</span></span><span class="pr">${price(p)}</span></a></div>
+  <div class="acts"><a class="btn b-gold" href="${SW}/mattresses/${b.slug}/">Shop all ${b.mod} ${b.n} mattress${b.mod>1?'es':''}</a><button class="btn b-ghost" type="button" data-c="${b.k}">${on?'✓ Added to compare':'Add to compare'}</button></div>
+  <a href="index.html#store" style="font-size:14px;font-weight:600;color:var(--navy)">Try ${b.n} at a store near you →</a>
+ </div></div>`;
+ openOv('#pov')}
+
+function openCmp(){if(cmp.length<2)return;const L=cmp.map(k=>by[k]);
+ const minP=Math.min(...L.map(b=>b.p[2]));
+ const row=(h,f,win)=>`<tr><th scope="row">${h}</th>${L.map(b=>`<td${win&&win(b)?' class="win"':''}>${f(b)}</td>`).join('')}</tr>`;
+ q('#cbody').innerHTML=`<h2>${L.map(b=>b.n).join(' vs ')}</h2><p class="sub">Side by side, with prices from sleepworld.com today.</p>
+ <div style="overflow-x:auto"><table class="ctab"><thead><tr><td></td>${L.map(b=>`<td><div class="hc"><img src="img/bp/${b.k}.jpg" alt=""><span class="lg">${logo(b)}</span></div></td>`).join('')}</tr></thead><tbody>
+ ${row('Signature',b=>`<b>${b.u}</b>`)}
+ ${row('Why we like it',b=>b.why)}
+ ${row('Best for',b=>`<b>${b.best}</b>`)}
+ ${row('Feel',b=>b.feel)}
+ ${row('Built with',b=>`<span class="chip">${b.con}</span>${b.tags.filter(t=>t!='value').map(t=>`<span class="chip">${TAG[t]}</span>`).join('')}`)}
+ ${row('Price range',b=>`<span class="tierb">${tierH(b.tier)}</span>`)}
+ ${row('Popular pick',b=>`<span class="pp"><a class="clk" href="${SW+b.p[5]}">${b.p[0]}</a><br>${price(b.p)}${b.p[2]===minP?' <span class="chip" style="background:var(--gold);color:var(--deep)">Lowest price</span>':''}<br>${stars(b.p[4])}</span>`,b=>b.p[2]===minP)}
+ ${row('Current offer',b=>b.off[1])}
+ ${row('Online',b=>`${b.mod} mattress${b.mod>1?'es':''}<br><a class="clk" href="${SW}/mattresses/${b.slug}/">Shop ${b.n} →</a>`)}
+ </tbody></table></div>
+ <div class="cnote"><img src="img/luna_heart.webp" alt=""><span><b>Luna’s tip:</b> brands matter less than feel. Lie on all ${L.length} at your local store, or <a href="#" data-finder style="font-weight:600">find your comfort level</a> first.</span></div>`;
+ openOv('#cov')}
+
+document.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c){e.preventDefault();toggle(c.dataset.c);return}
+ const p=e.target.closest('[data-pf]');if(p){e.preventDefault();if(q('#cov.on'))closeOv();profile(p.dataset.pf)}
+ const f=e.target.closest('[data-finder]');if(f&&q('.ov.on'))closeOv()});
+document.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches('.ph[data-pf]')){e.preventDefault();profile(e.target.dataset.pf)}});
+sync();
+if(location.hash==='#matchmaker')setTimeout(()=>{const t=q('[data-finder-src]');if(t)t.click()},400);
+if(location.hash.startsWith('#b-')){const k=location.hash.slice(3);if(by[k])setTimeout(()=>profile(k),300)}
+}
+</script>
+
+<footer>
+ <div class="w">
+  <div><img src="img/logo_w.png" alt="Mancini's Sleepworld" style="height:46px;width:auto;margin-bottom:12px"><p style="margin:0 0 10px">56 stores across the Bay Area, Sacramento and the Central Coast.</p><a href="https://www.sleepworld.com/contact-us.html" style="color:#fff;font-weight:600">800-647-5337</a></div>
+  <div><h4>Shop</h4><a href="https://www.sleepworld.com/mattresses/">Mattresses</a><a href="https://www.sleepworld.com/furniture/">Furniture</a><a href="https://www.sleepworld.com/bedding/">Bedding</a><a href="index.html#sale">Sale</a><a href="index.html#exclusives">Online exclusives</a></div>
+  <div><h4>Get matched</h4><a href="https://www.sleepworld.com/sleepmatch.html">SleepMatch</a><a href="https://www.sleepworld.com/bed-mattress-guides.html">Mattress guides</a><a href="https://www.sleepworld.com/mattress-by-size.html">Size guide</a><a href="https://www.sleepworld.com/blog">All things sleep</a></div>
+  <div><h4>Help</h4><a href="https://www.sleepworld.com/financing-option.html">Financing</a><a href="https://www.sleepworld.com/faq.html">FAQ</a><a href="https://www.sleepworld.com/contact-us.html">Contact us</a><a href="https://www.sleepworld.com/locations">Store locator</a></div>
+  <div><h4>Company</h4><a href="https://www.sleepworld.com/about-us.html">About us</a><a href="https://www.sleepworld.com/on/demandware.store/Sites-Sleepworld-Site/en_US/Page-Show?cid=social-responsibility">Social responsibility</a></div>
+ </div>
+ <div class="legal">† 0% APR financing with approved credit on the Mancini's Sleepworld credit card, issued by Wells Fargo Bank, N.A. Monthly amounts shown assume 60 equal payments. 365-night comfort guarantee with purchase of a premium mattress protector; standard guarantee is 120 nights. © Mancini's Sleepworld.</div>
+</footer>
+
+<nav class="mbar" aria-label="Quick actions">
+ <a class="s" href="index.html#sale"><svg class="ic"><use href="#i-tag"/></svg>Sale 40% off</a>
+ <a href="index.html#match"><svg class="ic"><use href="#i-moon"/></svg>Find my match</a>
+ <a href="index.html#store"><svg class="ic"><use href="#i-pin"/></svg>My store</a>
+</nav>
+
+<div class="drawer" id="drawer"><div class="bg" data-close></div><div class="pn">
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><img src="img/logo.png" alt="Mancini's Sleepworld" style="height:36px;width:auto"><button class="x" data-close aria-label="Close">×</button></div>
+ <a class="s" href="index.html#sale" data-close>Sale up to 40% off <span>›</span></a>
+ <a href="https://www.sleepworld.com/mattresses/">Mattresses <span>›</span></a>
+ <a href="https://www.sleepworld.com/furniture/">Furniture <span>›</span></a>
+ <a href="https://www.sleepworld.com/bedding/">Bedding <span>›</span></a>
+ <a href="index.html#need" data-close>Shop by need <span>›</span></a>
+ <a href="index.html#comfort" data-close>Comfort levels <span>›</span></a>
+ <a href="index.html#match" data-close>Find your mattress <span>›</span></a>
+ <a href="index.html#exclusives" data-close>Online exclusives <span>›</span></a>
+ <a href="index.html#store" data-close>Stores <span>›</span></a>
+ <a href="index.html#financing" data-close>Financing <span>›</span></a>
+ <p style="margin-top:18px;font-size:14px;color:var(--mut)">Call 800-647-5337</p>
+</div></div>
+
+<div class="modal" id="stores" role="dialog" aria-label="Choose your store"><div class="bg" data-close></div><div class="pn">
+ <div style="display:flex;justify-content:space-between;align-items:center"><h3>Choose your store</h3><button class="x" data-close aria-label="Close">×</button></div>
+ <div class="slist" id="slist"></div>
+ <a class="lk" style="display:inline-block;margin-top:14px" href="https://www.sleepworld.com/locations">See all 56 stores</a>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<div class="lchat" id="lchat">
+ <div class="lc-panel" role="dialog" aria-label="Ask Luna">
+  <div class="lc-head"><img src="img/luna_wave.webp" alt=""><div><b>Ask Luna</b><small>Your Sleepworld sleep guide</small></div><button type="button" id="lcx" aria-label="Close chat">×</button></div>
+  <div class="lc-log" id="lclog" aria-live="polite"></div>
+  <div class="lc-chips" id="lcchips"></div>
+  <form class="lc-form" id="lcform"><input id="lcin" placeholder="Ask about mattresses, deals, delivery…" aria-label="Message Luna" autocomplete="off"><button>Send</button></form>
+ </div>
+ <div class="lc-tip" id="lctip">Hi, I'm Luna! <b>Need help finding your mattress?</b></div>
+ <button type="button" class="lc-btn" id="lcbtn" aria-label="Chat with Luna" aria-expanded="false"><img src="img/luna_wave.webp" alt=""><canvas aria-hidden="true"></canvas><span class="dot"></span><span class="lc-ask" aria-hidden="true">Ask Luna</span></button>
+</div>
+<div class="credit">Brands page concept · Prepared by Bedhead</div>
+<script>
+{
+const __n=new Proxy(function(){},{get:(t,p)=>p==='textContent'||p==='innerHTML'||p==='value'?'':p===Symbol.toPrimitive?()=>'':__n,set:()=>true,apply:()=>__n});const $=s=>document.querySelector(s)||__n,$$=s=>[...document.querySelectorAll(s)];
+const svg=i=>`<svg><use href="#i-${i}"/></svg>`;
+const SW='https://www.sleepworld.com';
+
+// countdown to end of Dec 31 Pacific
+const end=new Date('2027-01-01T00:00:00-08:00');
+function tick(){let s=Math.max(0,(end-new Date())/1000);const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+ $('#pd').textContent=d+'d';$('#ph').textContent=String(h).padStart(2,'0')+'h';$('#pm').textContent=String(m).padStart(2,'0')+'m';
+ $('#hcd').textContent=d+'d '+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m';$('#cd-d').textContent=d;$('#cd-h').textContent=h;$('#cd-m').textContent=m;}
+tick();setInterval(tick,30000);
+// mega menu: hover intent, click/keyboard, image preview
+{const items=$$('nav.main li').filter(li=>li.querySelector('.mega'));const scrim=$('#mscrim');let openLi=null,ti;
+function show(li){if(openLi===li)return;if(openLi)hide(openLi,true);openLi=li;li.classList.add('open');li.firstElementChild.setAttribute('aria-expanded','true');scrim.classList.add('on')}
+function hide(li,swap){li.classList.remove('open');li.firstElementChild.setAttribute('aria-expanded','false');if(openLi===li)openLi=null;if(!swap)scrim.classList.remove('on')}
+items.forEach(li=>{const a=li.firstElementChild;
+ li.addEventListener('mouseenter',()=>{clearTimeout(ti);ti=setTimeout(()=>show(li),openLi?0:110)});
+ li.addEventListener('mouseleave',()=>{clearTimeout(ti);ti=setTimeout(()=>hide(li),180)});
+ a.addEventListener('keydown',e=>{if(e.key=='ArrowDown'||e.key==' '){e.preventDefault();show(li);li.querySelector('.mega a').focus()}});
+ li.addEventListener('focusout',e=>{if(!li.contains(e.relatedTarget))hide(li)});
+ li.querySelectorAll('.mega a').forEach(x=>x.addEventListener('click',()=>hide(li)));
+ const fi=li.querySelector('.mfi img'),fb=li.querySelector('.mfc .mfd')||li.querySelector('.mfc b');if(fb&&!fb.dataset.def)fb.dataset.def=fb.textContent;
+ const ml=li.querySelector('.mfc .mlink'),mt=li.querySelector('.mfc b');if(ml&&!ml.dataset.def){ml.dataset.def=ml.textContent;ml.dataset.href=ml.getAttribute('href')}if(mt&&mt!==fb&&!mt.dataset.def)mt.dataset.def=mt.textContent;
+ const mx=x=>{const f=x&&x.hasAttribute('data-finder'),c=x&&x.dataset.cta;if(ml){ml.textContent=f?(c||'Start interactive comfort guide →'):c?c:ml.dataset.def;f?ml.setAttribute('data-finder',''):ml.removeAttribute('data-finder');const fs=x&&x.dataset.finderSrc;fs?ml.setAttribute('data-finder-src',fs):ml.removeAttribute('data-finder-src');ml.setAttribute('href',f?'#comfort':c?x.getAttribute('href'):ml.dataset.href)}if(mt&&mt!==fb)mt.textContent=(x&&x.dataset.title)||mt.dataset.def;};
+ if(fi)li.querySelectorAll('[data-img]').forEach(x=>{const on=()=>{if(fi.getAttribute('src')!=='img/'+x.dataset.img){fi.style.opacity=0;setTimeout(()=>{fi.src='img/'+x.dataset.img;fi.style.opacity=1},120)}fb.textContent=x.dataset.cap;mx(x)};
+  x.addEventListener('mouseenter',on);x.addEventListener('focus',on)});
+ if(fi)li.querySelector('.mega').addEventListener('mouseleave',()=>{fi.src=fi.dataset.def;fb.textContent=fb.dataset.def;mx(null)})});
+scrim.onclick=()=>openLi&&hide(openLi);addEventListener('keydown',e=>{if(e.key=='Escape'&&openLi){const a=openLi.firstElementChild;hide(openLi);a.focus()}});}
+
+// Ask Luna chat + animated 3D Luna
+{const wrap=$('#lchat'),btn=$('#lcbtn'),log=$('#lclog'),chips=$('#lcchips'),tip=$('#lctip');let greeted=false;
+const A={
+ sale:["Year End Clearance is on now: up to 40% off mattresses, with queens from $449. It ends Dec 31.",'#sale','See the sale'],
+ comfort:["Not sure how firm to go? My comfort guide asks a couple of quick questions about how you sleep, then shows you the feel that fits.",'#comfort','Start the comfort guide','finder/index.html'],
+ brand:["With 18 brands, it's a lot to sort through. My brand matchmaker asks about your budget and what matters most, then compares your top brands side by side.",'brands.html#matchmaker','Start the brand matchmaker','brandmatch/index.html'],
+ adjust:["An adjustable base lifts your head or feet. My guide shows how it can help with snoring, acid reflux, tired legs and back aches, and which base fits.",'#adjust','See how it helps','adjust/index.html'],
+ match:["Tell me how you sleep and I'll narrow it down. Our quiz and comfort scale match you in about 2 minutes.",'#match','Find my match'],
+ fin:["You can get 0% APR for up to 60 months with approved Wells Fargo credit.",'#financing','See financing'],
+ store:["We have 56 stores, so there's one near you. Come lie down on any mattress and our local experts will help you compare.",'#store','Find a store'],
+ del:["Order today and in most areas you can be sleeping on it tomorrow with next-day delivery.",'#store','Check my store'],
+ trial:["Sleep on it for a full 365 nights when you add a premium mattress protector. The standard trial is 120 nights.",'#best','Shop best sellers'],
+ price:["We guarantee the lowest price. If you find it cheaper, we'll match it.",'#best','Shop best sellers']};
+const K=[[/adjust|base|snor|reflux|elevat|zero.?grav|raise|legs/,'adjust'],[/brand|tempur|sealy|serta|beautyrest|stearns|casper|nectar|helix|avocado|purple|compare/,'brand'],[/firm|soft|plush|feel|comfort|side|back|stomach|sleeper|hot|pain/,'comfort'],[/sale|deal|discount|clearance|off\b|cheap/,'sale'],[/financ|apr|credit|month|pay/,'fin'],[/store|near|location|visit|livermore|try/,'store'],[/deliver|ship|tomorrow|haul/,'del'],[/trial|night|return|guarantee|365|120/,'trial'],[/price|match|lowest|cost/,'price'],[/firm|soft|back|side|hot|pain|which|best|recommend|quiz|help|mattress/,'match']];
+const Q=[['Find my comfort','comfort'],['Match my brand','brand'],['Adjustable bases','adjust'],['Shop the sale','sale'],['Financing','fin'],['Stores near me','store']];
+chips.innerHTML=Q.map(([t,k])=>`<button type="button" data-k="${k}">${t}</button>`).join('');
+function say(t,who,link){const d=document.createElement('div');d.className='lc-m '+who;d.textContent=t;
+ if(link){d.append(' ');const a=document.createElement('a');let h=link[0];if(h[0]=='#'&&!document.getElementById(h.slice(1)))h='index.html'+h;a.href=h;a.textContent=link[1]+' →';if(link[2]){a.setAttribute('data-finder','');a.setAttribute('data-finder-src',link[2]);a.className='lc-guide'}a.onclick=()=>setOpen(false);d.append(a)}
+ log.append(d);log.scrollTop=log.scrollHeight}
+function reply(k){setTimeout(()=>{const r=A[k];if(r)say(r[0],'l',[r[1],r[2],r[3]]);else say("Great question. A Sleepworld expert can help with that. Pick a topic below, or visit any of our 56 stores.",'l',['#store','Find a store'])},450)}
+function setOpen(o){wrap.classList.remove('hop','hint');window.__lunaJump&&window.__lunaJump(false);wrap.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);
+ if(o&&!greeted){greeted=true;say("Hi, I'm Luna! I can walk you through picking your comfort, your brand or an adjustable base, or help with deals and stores. What can I help with?",'l')}
+ if(o)setTimeout(()=>$('#lcin').focus({preventScroll:true}),50);window.__lunaWave&&window.__lunaWave()}
+btn.onclick=()=>setOpen(!wrap.classList.contains('open'));$$('[data-luna]').forEach(b=>b.onclick=e=>{e.preventDefault();setOpen(true)});$$('[data-luna]').forEach(b=>{const t0=tip.innerHTML;b.addEventListener('mouseenter',()=>{if(wrap.classList.contains('open'))return;tip.innerHTML='Click to get started! <b>Ask me anything.</b>';wrap.classList.add('hint');if(!(window.__lunaJump&&window.__lunaJump(true)))wrap.classList.add('hop');});b.addEventListener('mouseleave',()=>{wrap.classList.remove('hop','hint');window.__lunaJump&&window.__lunaJump(false);tip.innerHTML=t0})});tip.onclick=()=>setOpen(true);$('#lcx').onclick=()=>setOpen(false);
+addEventListener('keydown',e=>{if(e.key=='Escape')setOpen(false)});
+chips.onclick=e=>{const b=e.target.closest('button');if(!b)return;say(b.textContent,'u');reply(b.dataset.k)};
+$('#lcform').onsubmit=e=>{e.preventDefault();const i=$('#lcin'),v=i.value.trim();if(!v)return;i.value='';say(v,'u');const l=v.toLowerCase(),hit=K.find(([r])=>r.test(l));reply(hit&&hit[1])};
+setTimeout(()=>tip.classList.add('gone'),12000);
+// 3D: load after the page settles
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function load3d(){if(reduce)return;lunaKit().then(init3d).catch(()=>{})}
+(window.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>setTimeout(load3d,600));
+function init3d(){const T=window.THREE;if(!T||!T.GLTFLoader)return;const cv=btn.querySelector('canvas');let r;
+ try{r=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){return}
+ if(!r.getContext())return;r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.outputEncoding=T.sRGBEncoding;
+ const scene=new T.Scene(),cam=new T.PerspectiveCamera(26,112/132,.1,20);
+ scene.add(new T.HemisphereLight(0xffffff,0x6f84a8,1.15));const key=new T.DirectionalLight(0xffffff,1.5);key.position.set(1.5,2,3);scene.add(key);const rim=new T.DirectionalLight(0xf4d58a,.8);rim.position.set(-2,1,-2);scene.add(rim);
+ const rig=new T.Group();scene.add(rig);const eyeNodes=[];let eyeR=0,mixer=null,act=null,ready=false,hello=null,baseY=0,jump=null,jmixer=null,jact=null,jumping=false;const clock=new T.Clock();
+ lunaKit().then(buf=>{
+  new T.GLTFLoader().parse(buf.slice(0),'',g=>{window.lunaTint&&lunaTint(g.scene);const m=g.scene,bb=new T.Box3().setFromObject(m),c=bb.getCenter(new T.Vector3()),sz=bb.getSize(new T.Vector3());
+   m.position.sub(c);rig.add(m);rig.rotation.y=-.25;cam.position.set(0,0,Math.max(sz.y,sz.x*1.2)*2.25);cam.lookAt(0,0,0);
+   if(g.animations&&g.animations.length){mixer=new T.AnimationMixer(m);act=mixer.clipAction(g.animations[0]);act.setLoop(T.LoopRepeat);act.play()}
+   hello=m;baseY=-sz.y/2;ready=true;m.traverse(o=>{if(/pupil|glint/i.test(o.name))eyeNodes.push({o,p:o.position.clone()});if(/sclera/i.test(o.name)&&!eyeR){const s=new T.Box3().setFromObject(o).getSize(new T.Vector3());eyeR=Math.max(s.x,s.y)/2}});wrap.classList.add('ready');
+   (window.requestIdleCallback||(f=>setTimeout(f,2000)))(loadJump)},()=>{})}).catch(()=>{});
+ function loadJump(){fetch('luna-jump.txt').then(x=>x.text()).then(b64=>{const bin=atob(b64.trim()),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  new T.GLTFLoader().parse(u.buffer,'',g=>{window.lunaTint&&lunaTint(g.scene);const m=g.scene,bb=new T.Box3().setFromObject(m),c=bb.getCenter(new T.Vector3());
+   m.position.sub(c);m.position.y+=baseY-(bb.min.y-c.y);m.visible=false;rig.add(m);jump=m;
+   if(g.animations&&g.animations.length){jmixer=new T.AnimationMixer(m);jact=jmixer.clipAction(g.animations[0]);jact.setLoop(T.LoopRepeat)}},()=>{})}).catch(()=>{})}
+ window.__lunaJump=on=>{if(!jump||!jact)return false;jumping=on;jump.visible=on;hello.visible=!on;if(on){jact.reset();jact.play()}else jact.stop();return true};
+ window.__lunaWave=()=>{if(act){act.reset();act.play()}};
+ function size(){const w=cv.clientWidth,H=cv.clientHeight;if(!w)return;r.setSize(w,H,false);const e=70,h=H-e,F=h+2*e;cam.fov=2*Math.atan(Math.tan(13*Math.PI/180)*F/h)*180/Math.PI;cam.aspect=w/F;cam.setViewOffset(w,F,0,0,w,H);cam.updateProjectionMatrix()}
+ new ResizeObserver(size).observe(cv);size();
+ let hover=0;btn.addEventListener('pointerenter',()=>hover=1);btn.addEventListener('pointerleave',()=>hover=0);
+ // look at the cursor: body turns left/right and tilts up/down, pupils follow
+ let px=null,py=null,lastMove=0,yaw=-.25,pitch=0;addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;lastMove=performance.now()},{passive:true});
+ document.addEventListener('pointerleave',()=>{px=null});
+ function aim(){const idle=px===null||performance.now()-lastMove>4000;if(idle||hover){yaw=hover?.15:-.25;pitch=hover?-.08:0;return}
+  const b=cv.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height*.45;
+  const dx=(px-cx)/Math.max(320,innerWidth*.6),dy=(py-cy)/Math.max(320,innerHeight*.6);
+  yaw=Math.max(-.75,Math.min(.45,dx*1.1));pitch=Math.max(-.42,Math.min(.3,dy*.7))}
+ const tv=new T.Vector3();
+ function eyes(){if(!eyeNodes.length)return;const k=eyeR*.22,ox=Math.max(-1,Math.min(1,(yaw+.25)/.6)),oy=Math.max(-1,Math.min(1,-pitch/.35));
+  rig.updateMatrixWorld(true);for(const e of eyeNodes){const par=e.o.parent;tv.copy(e.p);par.localToWorld(tv);tv.add(new T.Vector3(ox*k,oy*k,0).applyQuaternion(rig.quaternion));e.o.position.copy(par.worldToLocal(tv))}}
+
+ (function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05);if(!ready||document.hidden)return;
+  if(jumping&&jmixer)jmixer.update(dt);else if(mixer)mixer.update(dt);const t=clock.elapsedTime;rig.position.y=Math.sin(t*1.6)*.02;aim();rig.rotation.y+=(yaw-rig.rotation.y)*.08;rig.rotation.x+=(pitch-rig.rotation.x)*.08;eyes();
+  r.render(scene,cam)})();
+}}
+
+// stores (from sleepworld.com/locations)
+const S=[['Livermore','3062 W Jack London Blvd, Livermore, CA 94550','925-245-5000'],['Dublin','7850 Dublin Blvd, Dublin, CA 94568','925-828-9760'],['San Ramon','110 Sunset Dr, San Ramon, CA 94583','925-806-0500'],['Union City','30970 Courthouse Dr, Union City, CA 94587','510-324-4700'],['Fremont','43479 Boscell Rd, Fremont, CA 94538','510-490-0100'],['Walnut Creek','1359 N. Main St., Walnut Creek, CA 94596','925-932-9200'],['San Leandro','1933 Davis St. #102, San Leandro, CA 94577','510-908-6100'],['Milpitas','217 Ranch Dr, Milpitas, CA 95035','408-957-0800']];
+let cur=0;
+function setStore(i){cur=i;const [n,a,p]=S[i];$$('.sname').forEach(e=>e.textContent=n);$('.sname2').textContent=n;$('.saddr').textContent=a;$('.sphone').textContent=p;$('.sphone2').textContent=n+': '+p;
+ const now=new Date(),wk=now.getDay()%6!==0;$('.shours').textContent='Open today until '+(wk?'8pm':'7pm');
+ $('.near').innerHTML=S.map((s,k)=>k==i?'':`<button data-s="${k}">${s[0]}</button>`).slice(0,6).join('');}
+$('#slist').innerHTML=S.map(([n,a,p],k)=>`<button data-s="${k}"><span><b>${n}</b><br><small>${a}</small></span><small>${p}</small></button>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){setStore(+b.dataset.s);$('#stores').classList.remove('on');toast(S[+b.dataset.s][0]+' is now your store.')}});
+setStore(0);
+
+// modal, drawer, toast
+const tEl=$('#toast');let tt;function toast(m){tEl.textContent=m;tEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>tEl.classList.remove('on'),2600)}
+$$('[data-open]').forEach(b=>b.onclick=()=>$('#'+b.dataset.open).classList.add('on'));
+$('#burger').onclick=()=>$('#drawer').classList.add('on');
+$$('[data-close]').forEach(b=>b.addEventListener('click',()=>{$('#drawer').classList.remove('on');$('#stores').classList.remove('on')}));
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){$('#drawer').classList.remove('on');$('#stores').classList.remove('on')}});
+$$('[data-toast]').forEach(b=>b.onclick=()=>toast(b.dataset.toast));
+$('#sform').onsubmit=e=>{e.preventDefault();toast('Searching sleepworld.com for “'+$('#q').value+'”…')};
+}
+</script>
+<div id="finder" role="dialog" aria-modal="true" aria-label="Which comfort should I choose?"><div class="fbox"><button class="fx" aria-label="Close">×</button><iframe title="Luna comfort finder" allow="autoplay"></iframe></div></div>
+<script>
+(function(){const m=document.getElementById('finder'),f=m.querySelector('iframe');let last=null;
+ function open(e,t){e.preventDefault();last=document.activeElement;f.src=(t&&t.dataset.finderSrc)||'finder/index.html';m.classList.add('on');document.body.style.overflow='hidden';
+  document.querySelectorAll('nav.main li.open').forEach(l=>l.classList.remove('open'));const sc=document.getElementById('mscrim');if(sc)sc.classList.remove('on');setTimeout(()=>m.querySelector('.fx').focus(),50);}
+ function close(){m.classList.remove('on');document.body.style.overflow='';setTimeout(()=>{f.src='about:blank';},300);if(last)last.focus();}
+ document.addEventListener('click',e=>{const t=e.target.closest('[data-finder]');if(t)open(e,t);});
+ m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.fx'))close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))close();});
+})();
+</script>
+</body>
+</html>

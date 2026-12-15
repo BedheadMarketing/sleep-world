@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luna's brand matchmaker</title>
+<link rel="stylesheet" href="../finder/fonts/lex.css">
+<style>
+:root{--navy:#1d4470;--deep:#132e4d;--night:#0d2138;--gold:#f4b928;--ink:#1b2a3d;--cream:#fbf6ea}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#050c16;overflow:hidden}
+body{font-family:Lexend,system-ui,sans-serif;color:#fff}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;overflow:hidden;transform-origin:center;
+ background:radial-gradient(1200px 800px at 75% 20%,#24508a 0%,transparent 60%),radial-gradient(900px 700px at 10% 100%,#1a3d68 0%,transparent 60%),linear-gradient(180deg,var(--deep),var(--night))}
+.stars{position:absolute;inset:0;pointer-events:none}
+.star{position:absolute;border-radius:50%;background:#fff;animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+.comet{position:absolute;width:260px;height:2px;background:linear-gradient(90deg,transparent,#fff);border-radius:2px;opacity:0;transform:rotate(-18deg);animation:comet 1.6s ease-out infinite}
+@keyframes comet{0%{opacity:0;translate:0 0}2%{opacity:1}12%,100%{opacity:0;translate:-900px 300px}}
+.moonglow{position:absolute;right:-180px;top:-220px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(244,185,40,.18),transparent 65%)}
+
+/* scenes: animations only run while a scene is on, so they replay on each visit */
+.sc{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.sc.on{opacity:1;visibility:visible;transition:opacity .5s}
+.on .pop{animation:pop .8s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.5) translateY(40px)}to{opacity:1;transform:none}}
+.on .up{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:none}}
+.on .fl{animation:fl .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fl{from{opacity:0;transform:translateX(-80px)}to{opacity:1;transform:none}}
+.on .fr{animation:fr .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fr{from{opacity:0;transform:translateX(80px)}to{opacity:1;transform:none}}
+.on .fade{animation:fade .8s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.sway{animation:sway 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.on .sink{animation:sink 2s ease-in-out both}
+@keyframes sink{0%{transform:translateY(-60px);opacity:0}30%{opacity:1}60%{transform:translateY(6px)}100%{transform:translateY(0)}}
+
+/* hud */
+.hud{position:absolute;left:70px;top:52px;right:70px;display:flex;align-items:center;gap:30px;z-index:5;transition:opacity .5s}
+.hud.off{opacity:0;pointer-events:none}
+.hud img{height:62px}
+.back{font-size:24px;font-weight:500;color:#c9d6ea;padding:10px 20px;border-radius:30px;border:2px solid rgba(255,255,255,.18)}
+.back:hover{border-color:var(--gold);color:#fff}
+.steps{margin-left:auto;display:flex;gap:14px;font-size:22px;font-weight:500;color:#b9c8df}
+.steps span{padding:10px 22px;border-radius:40px;border:2px solid rgba(255,255,255,.18);transition:.3s}
+.steps span.cur{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.steps span.done{border-color:var(--gold);color:var(--gold)}
+
+.eyebrow{font-size:28px;letter-spacing:.14em;font-weight:600;color:var(--gold);text-transform:uppercase}
+h1{font-size:104px;line-height:1.02;font-weight:700;letter-spacing:-.02em}
+h2{font-size:76px;line-height:1.05;font-weight:700;letter-spacing:-.015em}
+h1 em,h2 em{font-style:normal;color:var(--gold)}
+.lead{font-size:36px;line-height:1.4;color:#d6e1f0;font-weight:300}
+.card{background:var(--cream);border-radius:40px;box-shadow:0 40px 90px rgba(0,0,0,.35);color:var(--ink)}
+.ticks{list-style:none;display:grid;gap:26px}
+.ticks li{display:flex;gap:22px;align-items:flex-start;font-size:36px;line-height:1.3}
+.ticks li i{flex:none;width:50px;height:50px;border-radius:50%;background:var(--gold);display:grid;place-items:center;margin-top:-2px}
+.ticks li i:after{content:"";width:22px;height:12px;border:solid var(--ink);border-width:0 0 5px 5px;transform:translateY(-3px) rotate(-45deg)}
+
+/* buttons */
+.cta{display:inline-flex;align-items:center;gap:14px;background:var(--gold);color:var(--ink);font-size:32px;font-weight:700;padding:24px 46px;border-radius:60px;box-shadow:0 16px 40px rgba(244,185,40,.3);transition:transform .2s,box-shadow .2s;text-decoration:none}
+.cta:hover{transform:translateY(-3px);box-shadow:0 22px 50px rgba(244,185,40,.45)}
+.cta.ghost{background:transparent;color:#fff;border:3px solid rgba(255,255,255,.4);box-shadow:none}
+.sndc{display:flex;align-items:center;gap:12px;margin:0 0 26px;font-size:24px;color:#c9d6ea}
+.sndc span{margin-right:6px}
+.sndc button{font:inherit;font-size:22px;font-weight:600;color:#fff;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.3);border-radius:40px;padding:10px 24px;cursor:pointer;transition:.2s}
+.sndc button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.cta.ghost:hover{border-color:var(--gold)}
+.cta .ar{transition:transform .2s}.cta:hover .ar{transform:translateX(6px)}
+.hint{font-size:22px;color:#8fa3c0}
+
+/* comfort scale */
+
+.hud .snd{margin-left:0}
+/* drifting logos on intro */
+.drift{position:absolute;inset:0;pointer-events:none}
+.drift img{position:absolute;opacity:.13;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(40px,-30px)}}
+/* option cards */
+.opts{position:absolute;left:130px;right:130px;display:grid;gap:34px}
+.opt{position:relative;padding:34px 30px 34px;text-align:left;transition:transform .25s,box-shadow .25s;outline:0;display:flex;flex-direction:column;gap:10px}
+.opt:hover,.opt:focus-visible{transform:translateY(-10px);box-shadow:0 0 0 6px var(--gold),0 40px 90px rgba(0,0,0,.35)}
+.opt[aria-pressed=true]{box-shadow:0 0 0 7px var(--gold),0 40px 90px rgba(0,0,0,.35)}
+.opt[aria-pressed=true]:after{content:"✓";position:absolute;right:22px;top:20px;width:50px;height:50px;border-radius:50%;background:var(--gold);color:var(--ink);font-size:30px;font-weight:800;display:grid;place-items:center}
+.opt .big{font-size:64px;font-weight:800;color:var(--navy);letter-spacing:.02em;line-height:1}
+.opt .big i{font-style:normal;opacity:.18}
+.opt b{font-size:40px;font-weight:700;line-height:1.15}
+.opt small{font-size:24px;color:#5b6b80;line-height:1.35}
+.opt svg{width:76px;height:76px;color:var(--navy)}
+.opt .tagp{position:absolute;right:22px;top:22px;background:var(--navy);color:#fff;font-size:18px;font-weight:600;padding:6px 14px;border-radius:30px}
+.opt img.lc{width:100%;margin:-10px 0 0}
+.opt.c{text-align:center;align-items:center;padding:22px 18px 30px}
+/* map */
+.map{position:absolute;left:90px;top:200px;width:1060px;height:790px;border-radius:40px;background:rgba(255,255,255,.04);border:2px solid rgba(255,255,255,.1)}
+.map .ax{position:absolute;pointer-events:none;font-size:22px;font-weight:500;color:#9fb2cf}
+.map .gx{position:absolute;pointer-events:none;top:30px;bottom:70px;width:2px;background:rgba(255,255,255,.06)}
+.map .gy{position:absolute;pointer-events:none;left:70px;right:30px;height:2px;background:rgba(255,255,255,.06)}
+.chipb{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2d5c93,#132e4d);border:3px solid rgba(255,255,255,.22);display:grid;place-items:center;transition:left 1s cubic-bezier(.3,1.2,.5,1),top 1s cubic-bezier(.3,1.2,.5,1),opacity .5s,transform .3s,border-color .3s,box-shadow .3s;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.chipb img{max-width:78px;max-height:40px}
+.chipb .wm{font:italic 700 15px Georgia,serif;color:#fff;max-width:92px;text-align:center;line-height:1.1}
+.map .zn{position:absolute;border-radius:18px;transition:background .25s;cursor:help}
+.map .zn:hover,.map .zn.on{background:rgba(244,185,40,.09);box-shadow:inset 0 0 0 2px rgba(244,185,40,.35)}
+.map .zc{position:absolute;z-index:5;width:330px;padding:18px 22px;border-radius:20px;background:var(--cream,#fbf6ea);color:#1b2a3d;box-shadow:0 18px 40px rgba(0,0,0,.35);pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.map .zc.on{opacity:1;transform:none}
+.map .zc small{display:block;font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#b07d07}
+.map .zc b{display:block;font-size:26px;line-height:1.15;margin:4px 0 6px}
+.map .zc span{display:block;font-size:18px;line-height:1.35;color:#43546b}
+.map .zc em{display:block;margin-top:8px;font-style:normal;font-size:16px;font-weight:600;color:#1d4470}
+.chipb.zdim{opacity:.3}
+.chipb.dim{opacity:.38}
+.chipb:hover{transform:scale(1.12);opacity:1;z-index:3}
+.chipb.sel{border-color:var(--gold);box-shadow:0 0 0 6px rgba(244,185,40,.3),0 0 40px rgba(244,185,40,.55);opacity:1;z-index:2}
+.chipb .rk{position:absolute;right:-8px;top:-8px;width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--ink);font-size:22px;font-weight:800;display:grid;place-items:center;transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.chipb.sel .rk{transform:scale(1)}
+.tipb{position:absolute;left:50%;bottom:-38px;transform:translateX(-50%);font-size:18px;font-weight:600;color:#fff;white-space:nowrap;opacity:0;transition:.2s;pointer-events:none}
+.chipb:hover .tipb{opacity:1}
+.mside{position:absolute;left:1200px;top:200px;width:630px}
+.mc{display:flex;gap:22px;align-items:center;padding:20px 24px;margin-bottom:20px;transition:transform .3s}
+.mc .lgp{flex:none;width:150px;height:90px;border-radius:22px;background:linear-gradient(135deg,#27507f,#132e4d);display:grid;place-items:center}
+.mc .lgp img{max-width:118px;max-height:48px}.mc .lgp .wm{font:italic 700 22px Georgia,serif;color:#fff}
+.mc .tx{flex:1;min-width:0}
+.mc .tx b{display:block;font-size:30px}
+.mc .tx span{display:block;font-size:20px;color:#5b6b80;line-height:1.35;margin-top:4px}
+.mc .pc{flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:800;color:var(--ink);background:conic-gradient(var(--gold) calc(var(--p)*1%),#e8dfc6 0);position:relative}
+.mc .pc:before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--cream)}
+.mc .pc em{position:relative;font-style:normal}
+.mc .x{flex:none;width:40px;height:40px;border-radius:50%;background:#ece3cc;color:var(--ink);font-size:24px;line-height:1}
+.mc.ph{background:transparent;border:3px dashed rgba(255,255,255,.25);box-shadow:none;color:#9fb2cf;font-size:24px;justify-content:center;height:130px}
+/* compare */
+.cg{position:absolute;left:90px;right:90px;top:160px;display:grid;grid-template-columns:330px repeat(3,minmax(0,1fr));column-gap:26px}
+.usp{font-size:19px;line-height:1.35;color:#d6e1f0;padding:10px 4px 0;min-height:56px}
+.hc{position:relative;height:148px;border-radius:30px;overflow:hidden;background:#0f2540;cursor:pointer;transition:box-shadow .25s,transform .25s}
+.hc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hc:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,46,77,.05),rgba(19,46,77,.9))}
+.hc .lg{position:absolute;left:24px;bottom:18px;z-index:1}.hc .lg img{max-height:50px;max-width:240px}.hc .lg .wm{font:italic 700 34px Georgia,serif;color:#fff}
+.hc .pct{position:absolute;right:16px;top:16px;z-index:1;background:var(--gold);color:var(--ink);font-size:22px;font-weight:800;padding:8px 16px;border-radius:30px}
+.hc.act{box-shadow:0 0 0 6px var(--gold)}
+.hc .sw{position:absolute;left:16px;top:16px;z-index:1;font-size:17px;font-weight:600;background:rgba(255,255,255,.9);color:var(--ink);padding:6px 12px;border-radius:20px;opacity:0;transition:.2s}
+.hc.act .sw,.hc:hover .sw{opacity:1}
+.rl{display:flex;align-items:center;font-size:26px;font-weight:500;color:#d6e1f0;height:56px;gap:14px}
+.rl span{display:flex;flex-direction:column;line-height:1.1}.rl small{font-size:16px;font-weight:400;color:#8fa3c0;margin-top:3px}
+.rl svg{width:34px;height:34px;color:var(--gold);flex:none}
+.rv{height:56px;display:flex;align-items:center;gap:8px;position:relative}
+.rv .wt{position:absolute;left:0;bottom:-3px;font-size:14px;font-weight:600;color:rgba(255,255,255,.72);white-space:nowrap}
+.rv i{flex:1;height:18px;border-radius:9px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
+.rv i:after{content:"";position:absolute;inset:0;background:#8fb0dc;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.rv i.f:after{transform:scaleX(1)}
+.rv.best i:after{background:var(--gold)}
+.rv em{flex:none;width:62px;text-align:right;font-style:normal;font-size:22px;font-weight:700;color:#fff;opacity:.85}
+.rv.best em{color:var(--gold)}
+.sep{grid-column:1/-1;height:2px;background:rgba(255,255,255,.08);margin:10px 0}
+.pk{padding:14px 18px;border-radius:22px;background:var(--cream);color:var(--ink);display:flex;align-items:center;gap:14px;text-decoration:none;min-height:80px}
+.pk .t{flex:1;min-width:0}.pk .t small{display:block;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9a7412}
+.pk .t b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:20px;line-height:1.25;overflow:hidden}
+.pk .pr{text-align:right}.pk .pr b{display:block;font-size:28px}.pk .pr s{font-size:18px;color:#5b6b80}
+.pk .go{flex:none;width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:26px}
+.strip{position:absolute;left:90px;right:90px;bottom:18px;display:flex;align-items:center;gap:12px}
+.strip>span{font-size:22px;color:#9fb2cf;white-space:nowrap;margin-right:8px}
+.strip button{flex:1;height:64px;border-radius:18px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.1);display:grid;place-items:center;transition:.2s;min-width:0}
+.strip button:hover{background:rgba(255,255,255,.14);border-color:var(--gold)}
+.strip button.in{border-color:var(--gold);background:rgba(244,185,40,.16)}
+.strip img{max-width:76%;max-height:28px}.strip .wm{font:italic 700 12px Georgia,serif;max-width:92%;overflow:hidden;white-space:nowrap}
+.strip button{overflow:hidden}
+.cnt{display:inline-block;min-width:44px;padding:2px 12px;border-radius:24px;background:var(--ink);color:var(--gold);font-size:26px;margin-left:6px}
+.hud.browse .steps span[data-st="1"],.hud.browse .steps span[data-st="2"],.hud.browse .steps span[data-st="3"]{display:none}
+.cta[disabled]{opacity:.4;pointer-events:none}
+</style>
+</head>
+<body>
+<script src="../js/demo-guard.js"></script>
+<div id="stage">
+ <div class="moonglow"></div>
+ <div class="stars" id="stars"></div>
+
+ <div class="hud off" id="hud">
+  <img src="../finder/img/logo_intro.png" alt="Mancini's Sleepworld">
+  <button class="back" id="back">← Back</button><button class="back" id="snd" aria-pressed="true">🔊 Sound on</button>
+  <div class="steps"><span data-st="1">1  Budget</span><span data-st="2">2  What matters</span><span data-st="3">3  Feel</span><span data-st="4">4  Matches</span><span data-st="5">5  Compare</span></div>
+ </div>
+
+ <section class="sc" id="intro"><div>
+  <div class="drift" id="drift"></div>
+  <img class="pop" data-at=".2" src="../finder/img/logo_intro.png" alt="Mancini's Sleepworld" style="position:absolute;left:50%;top:100px;width:320px;margin-left:-160px">
+  <div style="position:absolute;left:260px;top:310px;width:440px"><div class="bob"><img class="pop" data-at=".5" src="../img/luna_wave.webp" alt="Luna waving" style="width:100%"></div></div>
+  <div style="position:absolute;left:800px;top:340px;width:1000px">
+   <div class="eyebrow up" data-at=".9">Luna's brand matchmaker</div>
+   <h1 class="up" data-at="1.1" style="margin:22px 0 30px">Find the brand that <em>fits you</em></h1>
+   <p class="lead up" data-at="1.5" style="margin-bottom:50px">Three quick questions, then see 18 top brands side by side and compare your favorites head to head.</p>
+   <div class="up sndc" data-at="1.6"><span>Luna talks you through it:</span><button data-snd="1" aria-pressed="true">🔊 With sound</button><button data-snd="0" aria-pressed="false">🔇 Without sound</button></div>
+   <div class="up" data-at="1.9" style="display:flex;gap:22px;flex-wrap:wrap"><button class="cta" data-go="budget">Find my brands <span class="ar">→</span></button><button class="cta ghost" id="skip">Compare any brands</button></div>
+  </div>
+ </div></section>
+
+ <section class="sc" id="budget"><div>
+  <div style="position:absolute;left:130px;top:190px;width:1300px">
+   <div class="eyebrow up" data-at=".1">Question 1 of 3</div>
+   <h2 class="up" data-at=".25" style="margin-top:14px">What’s your <em>budget</em>?</h2>
+   <p class="lead up" data-at=".4" style="margin-top:12px">We compare prices by queen size.<br>Every option has 0% APR for up to 60 months.</p>
+  </div>
+  <img class="pop" data-at=".5" src="../img/luna_thumbs.webp" alt="" style="position:absolute;right:120px;top:150px;width:250px">
+  <div class="opts" style="top:500px;grid-template-columns:repeat(4,1fr)" id="bOpts"></div>
+ </div></section>
+
+ <section class="sc" id="prio"><div>
+  <div style="position:absolute;left:130px;top:180px;width:1300px">
+   <div class="eyebrow up" data-at=".1">Question 2 of 3</div>
+   <h2 class="up" data-at=".25" style="margin-top:14px">What matters <em>most</em> to you?</h2>
+   <p class="lead up" data-at=".4" style="margin-top:12px">Pick up to two.</p>
+  </div>
+  <div class="opts" style="top:420px;grid-template-columns:repeat(4,1fr);gap:28px" id="pOpts"></div>
+  <div class="up" data-at=".9" style="position:absolute;right:130px;bottom:70px;display:flex;gap:20px;align-items:center"><span class="hint" id="pHint">Choose one or two</span><button class="cta" id="pNext" data-go="feel" disabled>Next <span class="ar">→</span></button></div>
+ </div></section>
+
+ <section class="sc" id="feel"><div>
+  <div style="position:absolute;left:130px;top:180px;width:1300px">
+   <div class="eyebrow up" data-at=".1">Question 3 of 3</div>
+   <h2 class="up" data-at=".25" style="margin-top:14px">What feel do you <em>like</em>?</h2>
+  </div>
+  <div class="opts" style="top:360px;grid-template-columns:repeat(4,1fr)" id="fOpts"></div>
+ </div></section>
+
+ <section class="sc" id="match"><div>
+  <div class="map fade" data-at=".05" id="map"></div>
+  <div class="mside">
+   <div class="eyebrow up" data-at=".2" id="mEy">Your top matches</div>
+   <p class="lead up" data-at=".3" style="font-size:26px;margin:10px 0 24px" id="mLead">Glowing brands fit you best. Tap any brand on the map to swap it in.</p>
+   <div id="mList"></div>
+   <div class="up" data-at=".9" style="margin-top:14px"><button class="cta" id="mGo" data-go="cmp">Compare head to head <span class="ar">→</span></button></div>
+  </div>
+ </div></section>
+
+ <section class="sc" id="cmp"><div>
+  <div class="cg" id="cg"></div>
+  <div class="strip" id="strip"></div>
+ </div></section>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const SW='https://www.sleepworld.com';
+let sd=11;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const box=$('#stars');
+for(let i=0;i<140;i++){const d=document.createElement('i');d.className='star';const z=r()*3+1;d.style.cssText=`left:${r()*100}%;top:${r()*100}%;width:${z}px;height:${z}px;animation-delay:${-r()*3.2}s;animation-duration:${2.4+r()*2.4}s`;box.appendChild(d);}
+[[2,1500,120,14],[8,1700,90,18]].forEach(([t,x,y,p])=>{const c=document.createElement('i');c.className='comet';c.style.cssText=`left:${x}px;top:${y}px;animation-delay:${t}s;animation-duration:${p}s`;box.appendChild(c);});
+
+// brand data: price band (queen, approx), feel band 0 plush..1 firm, Luna's ratings 1-5:
+// value, cool, pressure, support, motion, natural, durable (from warranty), luxury
+const D=[
+['tempur-pedic','Tempur-Pedic','tempur-pedic',1189,5400,.2,.85,[2,4,5,3,5,2,4,5],['TEMPUR-ProBreeze 2.0 Medium 12"',3999,0,'/tempur-pedic-tempur-probreeze-2.0--medium-mattress-12in/TEM-PRO-BRE-3XM-MED-23.html']],
+['stearns-and-foster','Stearns & Foster','stearns-and-foster',2000,4500,.4,.9,[2,3,4,5,3,2,3,5],['Estate II Firm Pillow Top 15"',2599,0,'/stearns-and-foster-estate-ii--firm-pillow-top-mattress-15in/SEA-EST-3XM-FPT-26.html']],
+['sealy','Sealy','sealy',449,2500,.1,.85,[5,3,3,4,3,2,3,2],['Posturepedic Truett Soft 12.5"',449,779,'/sealy-posturepedic-truett-soft-mattress-12.5in/SEA-TRU-3M-SOF-25.html']],
+['beautyrest','Beautyrest','beautyrest',1000,4900,.1,.85,[3,3,4,4,5,2,4,4],['Black Series Four Plush Pillow Top 17.25"',4899,0,'/beautyrest-black-series-four-plush-pillow-top-mattress-17.25in/SIM-SE4-5M-PPT-24.html']],
+['avocado','Avocado','avocado',1399,3000,.45,.9,[3,4,3,4,3,5,5,3],['Green Hybrid Firm 11.5"',1399,0,'/avocado-green-hybrid-firm-mattress-11.5in/AVO-GRN-HYB-3M-FM.html']],
+['aireloom','Aireloom','aireloom',2400,7000,.5,1,[1,3,4,5,3,4,3,5],['Bay Preferred Trinity Firm 15.5"',3899.99,4199.99,'/aireloom-bay-preferred-trinity-firm-mattress-15.5in/ALB-TRI-3M-FM-26.html']],
+['casper','Casper','casper',595,2200,.45,.85,[4,3,3,3,4,2,3,2],['Slate Firm 10.5"',595,839,'/casper-slate--firm-mattress-10.5in/CAS-SLA-3M-FM-24.html']],
+['helix','Helix','helix',1148,1840,.4,.85,[3,4,4,4,4,2,5,3],['Luxe Midnight Medium Euro-Top 13.5"',1306,1741.33,'/helix-luxe-midnight-medium-euro-top-mattress-13.5in/BRK-HLX-LUX-GTC-MID-3M-MET-25.html']],
+['nectar','Nectar','nectar',499,1100,.5,.75,[5,3,4,3,4,2,5,2],['Luxe Hybrid Luxury Firm 14"',1099,1799,'/nectar-luxe-hybrid--luxury-firm-mattress-14in/ASH-NEC-LUX-HYB-3M-LF-24.html']],
+['dreamcloud','DreamCloud','dreamcloud',1099,1099,.2,.4,[4,3,4,3,4,2,4,3],['Premier Hybrid Plush Euro-Top 13"',1099,0,'/dreamcloud-premier-hybrid-plush-euro-top-mattress-13in/ASH-DRM-PRE-5M-PET.html']],
+['serta','Serta','serta',299,1500,.4,.85,[4,3,3,4,3,2,3,2],['Perfect Sleeper Cascade Canyon Firm 13"',799,0,'/serta-perfect-sleeper-cascade-canyon-firm-mattress-13in/SER-CAS-CAN-3M-FM-26.html']],
+['kingsdown','Kingsdown','kingsdown',750,1500,.6,1,[4,3,3,5,3,2,3,2],['Prime Gingerwood 2.0 Medium Firm 13"',749.99,974.99,'/kingsdown-prime-gingerwood-2.0-medium-firm-mattress-13in/KIG-GIN-3M-MF-26.html']],
+['kluft','Kluft','kluft',7099,12900,.1,.85,[1,3,5,5,3,4,4,5],['Regalia Luxury Firm 13.75"',7099.99,7799.99,'/kluft-regalia--luxury-firm-mattress-13.75in/ALB-REG-3M-LF.html']],
+['beautysleep','BeautySleep','beautysleep',249,649,.5,.85,[5,2,2,3,2,2,3,1],['Dream Weaver Firm Tight Top 11.5"',249,349,'/beautysleep-dream-weaver--firm-tight-top-mattress-11.5in/SIM-DRM-11-3M-FM-25.html']],
+['brooklyn-bedding','Brooklyn Bedding','brooklyn-bedding',932,1465,.45,.55,[4,5,4,4,4,2,5,3],['CopperFlex Pro Hybrid Medium Euro-Top 14"',932,0,'/brooklyn-bedding-copperflex-pro-hybrid-medium-euro-top-mattress-14in/BRK-COP-PRO-3M-MET.html']],
+['glacier','Glacier','glacier',509,787,.2,.7,[5,5,3,3,3,2,5,2],['Original Hybrid Medium Firm 12"',509,599,'/glacier-original-hybrid-medium-firm-mattress-12in/GLA-ORI-3M-MF-26.html']],
+['mancinis',"Mancini's",'mancini%27s',200,500,.6,1,[5,2,3,4,3,2,3,1],['Diamond Extra Firm 11"',499.99,649.99,'/mancini%27s-sleepworld-diamond-extra-firm-mattress-11in/BRK-DIA-3M-XF-25.html']],
+['sleepworld','Sleepworld Express','sleepworld',179,1599,.6,.85,[5,2,2,3,3,2,2,1],['Express 7" Foam Medium Firm',179,239,'/sleepworld-express-7in-foam-medium-firm-mattress/BRK-B100-3M-MF-25.html']]
+].map(a=>({k:a[0],n:a[1],slug:a[2],lo:a[3],hi:a[4],f0:a[5],f1:a[6],s:a[7],p:a[8]}));
+const CR={"tempur-pedic": 0.05, "brooklyn-bedding": 0.2, "glacier": 0.23, "helix": 0.27, "beautyrest": 0.35, "dreamcloud": 0.4, "sleepworld": 0.44, "nectar": 0.5, "casper": 0.52, "mancinis": 0.57, "sealy": 0.6, "serta": 0.63, "beautysleep": 0.66, "avocado": 0.72, "kingsdown": 0.78, "stearns-and-foster": 0.86, "aireloom": 0.93, "kluft": 0.97};D.forEach(b=>b.c=CR[b.k]);
+const USP={"tempur-pedic": "TEMPUR material, first developed by NASA, adapts to your shape, weight and temperature.", "stearns-and-foster": "Handcrafted to order since 1846, with IntelliCoil coil-within-coil support.", "sealy": "Posturepedic support: a reinforced center third for the heaviest part of your body.", "beautyrest": "Pioneered the pocketed coil in 1925. Each spring is wrapped to support you and stop motion.", "avocado": "Certified organic latex, wool and cotton (GOTS and GOLS), hand-tufted in California.", "aireloom": "Handmade in the USA since 1940 with natural fibers like cashmere, silk and wool.", "casper": "Zoned Support: firmer under your hips and waist to keep your spine aligned.", "helix": "The cradle of memory foam over a traditional coil core, tuned to how you sleep.", "nectar": "Deep, cradling gel memory foam that hugs pressure points, at an everyday price.", "dreamcloud": "A plush cashmere-blend euro top over coils, with reinforced edges.", "serta": "Perfect Sleeper: zoned comfort over coil support to ease aches and back pain.", "kingsdown": "Mattress makers since 1904. Every bed is tested and certified for its support level.", "kluft": "Hand-built by master craftsmen with cashmere, wool, horsehair and Talalay latex.", "beautysleep": "Pocketed coil support from the makers of Beautyrest, at an entry-level price.", "brooklyn-bedding": "Built in its own Arizona factory, with copper-infused foams that pull heat away.", "glacier": "Cooling-first design, from its GlacierTech cover to copper and graphite foams.", "mancinis": "Our own label, designed by our sleep experts for a premium feel at house-brand prices.", "sleepworld": "Our ready-to-go line of simple, supportive foam and coil beds at our lowest prices."};D.forEach(b=>b.u=USP[b.k]);
+const WT={"tempur-pedic": "10-yr full replacement", "stearns-and-foster": "10-yr limited", "sealy": "10-yr limited", "beautyrest": "10-yr non-prorated", "avocado": "25-yr limited", "aireloom": "10-yr limited", "casper": "10-yr limited", "helix": "Limited lifetime", "nectar": "Forever warranty", "dreamcloud": "10-yr non-prorated", "serta": "10-yr limited", "kingsdown": "10-yr limited", "kluft": "15-yr limited", "beautysleep": "10-yr limited", "brooklyn-bedding": "Limited lifetime", "glacier": "Limited lifetime", "mancinis": "10-yr warranty", "sleepworld": "5-yr warranty"};
+const by=Object.fromEntries(D.map(b=>[b.k,b]));
+const HASLOGO=b=>b.k!=='beautysleep';
+const lg=(b,cls='')=>HASLOGO(b)?`<img src="../img/brands/${b.k}.png" alt="${b.n}">`:`<span class="wm">${b.n}</span>`;
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const IC={
+ value:'<path d="M3 12V4h8l10 10-8 8z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/>',
+ cool:'<path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10M9 4l3 2 3-2M9 20l3-2 3 2" fill="none" stroke="currentColor" stroke-width="2"/>',
+ pressure:'<path d="M3 17c3-4 6-4 9 0s6 4 9 0M12 3v9M8.5 8.5 12 12l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2"/>',
+ support:'<path d="M12 3c-2 3-2 6 0 9s2 6 0 9M8 6h3M13 9h3M8 15h3M13 18h3" fill="none" stroke="currentColor" stroke-width="2"/>',
+ motion:'<circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M11 20c0-3 2.5-5 5-5s5 2 5 5" fill="none" stroke="currentColor" stroke-width="2"/>',
+ natural:'<path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l8-8" fill="none" stroke="currentColor" stroke-width="2"/>',
+ durable:'<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+ luxury:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" fill="none" stroke="currentColor" stroke-width="2"/>'};
+const A=[['value','Affordability'],['cool','Sleeps cool'],['pressure','Pressure relief'],['support','Support'],['motion','Reduce motion'],['natural','Natural materials'],['durable','Durability'],['luxury','Luxury craft']];
+const SUB={value:'Great comfort at a lower price',cool:'Pulls heat away so you stay cool',pressure:'Eases hips and shoulders',support:'Keeps your spine aligned all night',motion:'You won’t feel a partner move',natural:'Organic and natural fibers',durable:'Based on the brand’s warranty',luxury:'Premium materials, built by hand'};
+const PR=[['cool','Sleeping cool','I tend to run hot at night',1],['pressure','Pressure relief','Sore hips or shoulders',2],['support','Strong support','Back support matters most',3],['motion','Partner won’t wake me','We share the bed',4],['natural','Natural materials','Organic and eco-friendly',5],['durable','Built to last','A long warranty matters',6],['luxury','Handcrafted luxury','I want the very best',7],['value','Affordability','Great comfort for less',0]];
+const BU=[['Under $600',0,600,'$','Smart and simple'],['$600 to $1,500',600,1500,'$$','Our most popular range'],['$1,500 to $3,000',1500,3000,'$$$','A real step up'],['$3,000 and up',3000,99999,'$$$$','Treat yourself']];
+const FE=[['Plush','luna_c_plush',.15,'Sink in and get cozy'],['Medium','luna_c_medium',.5,'A balanced middle'],['Firm','luna_c_firm',.85,'Sleep on top, not in'],['Not sure','luna_c_mplush',-1,'Show me every feel']];
+const S={b:1,pr:[],f:-1,sel:[],act:2};
+
+$('#bOpts').innerHTML=BU.map(([t,,, d,s],i)=>`<button class="opt card" data-b="${i}"><span class="big">${d}<i>${'$'.repeat(4-d.length)}</i></span><b>${t}</b><small>${s}</small>${i==1?'<span class="tagp">Popular</span>':''}</button>`).join('');
+$('#pOpts').innerHTML=PR.map(([k,t,s],i)=>`<button class="opt card" data-p="${k}" aria-pressed="false" style="padding:26px 26px 28px"><svg viewBox="0 0 24 24">${IC[k]}</svg><b style="font-size:34px">${t}</b><small>${s}</small></button>`).join('');
+$('#fOpts').innerHTML=FE.map(([t,img,,s],i)=>`<button class="opt card c" data-f="${i}"><img class="lc" src="../img/${img}.webp" alt="Luna on a ${t.toLowerCase()} mattress"><b>${t}</b><small>${s}</small></button>`).join('');
+$('#drift').innerHTML=D.filter(HASLOGO).slice(0,14).map((b,i)=>{const x=[1380,1640,1500,1760,1300,1600,1450,1720,1350,1560,180,120,1680,1420][i],y=[120,260,420,560,700,820,960,380,900,640,820,140,980,240][i];return `<img src="../img/brands/${b.k}.png" style="left:${x-100}px;top:${y}px;width:${140+r()*60}px;animation-delay:${-r()*18}s">`}).join('');
+
+// scoring
+function score(b){const [ ,lo,hi]=BU[S.b];let bud=(b.hi>=lo&&b.lo<=hi)?1:(b.lo>hi?Math.max(0,1-(b.lo-hi)/hi*1.2):Math.max(0,1-(lo-b.hi)/lo*1.5));
+ const ix=k=>A.findIndex(a=>a[0]===k);const pri=S.pr.length?S.pr.reduce((a,k)=>a+b.s[ix(k)]/5,0)/S.pr.length:.7;
+ let fe=1;if(S.f>=0){const v=FE[S.f][2];fe=v>=b.f0&&v<=b.f1?1:Math.max(0,1-Math.min(Math.abs(v-b.f0),Math.abs(v-b.f1))*2.5)}
+ return .45*bud+.37*pri+.18*fe}
+const pct=b=>Math.min(98,Math.round(52+46*score(b)));
+function reasons(b){if(S.browse)return b.u;const out=[];const [ ,lo,hi]=BU[S.b];if(b.hi>=lo&&b.lo<=hi)out.push('Fits your budget');
+ S.pr.forEach(k=>{const v=b.s[A.findIndex(a=>a[0]===k)];if(v>=4)out.push(A.find(a=>a[0]===k)[1])});
+ if(S.f>=0){const v=FE[S.f][2];if(v>=b.f0&&v<=b.f1)out.push('Comes in '+FE[S.f][0].toLowerCase())}
+ return out.slice(0,3).join(' · ')||'A great all-rounder'}
+const ranked=()=>D.slice().sort((a,b)=>score(b)-score(a));
+
+// map
+const MW=1060,MH=790;
+function pos(b){const mid=Math.sqrt(b.lo*b.hi);const x=(Math.log(mid)-Math.log(250))/(Math.log(9000)-Math.log(250));const y=b.c;
+ return [110+Math.max(0,Math.min(1,x))*(MW-210),70+Math.max(0,Math.min(1,y))*(MH-200)]}
+let P=null;
+function layout(){if(P)return P;P=Object.fromEntries(D.map(b=>[b.k,pos(b)]));
+ for(let it=0;it<200;it++)for(const a of D)for(const c of D){if(a===c)continue;const pa=P[a.k],pc=P[c.k];let dx=pa[0]-pc[0],dy=pa[1]-pc[1],d=Math.hypot(dx,dy)||1;if(d<124){const m=(124-d)/2;pa[0]+=dx/d*m;pa[1]+=dy/d*m;pc[0]-=dx/d*m;pc[1]-=dy/d*m}}
+ for(const k in P){P[k][0]=Math.max(80,Math.min(MW-60,P[k][0]));P[k][1]=Math.max(66,Math.min(MH-130,P[k][1]))}return P}
+const ZX=[70,322.5,535,747.5,1030],ZY=[30,264.7,459.4,720];
+const ZC=['Budget','Value','Premium','Luxury'],ZR=['Technology','Tech meets tradition','Handcrafted'];
+const ZN=[[['Smart tech for less','Engineered foams and cooling hybrids at entry-level prices.'],['Direct-to-you innovators','Modern foams and cooling tech at a fair price.'],['Premium performance tech','Advanced materials for cooling and pressure relief.'],['Top-tier technology','The most advanced sleep materials made.']],
+[['Everyday essentials','Proven comfort at our lowest prices.'],['Best of both','Modern comfort layers over classic coil support.'],['Trusted name brands','Iconic coil brands with modern comfort layers.'],['Elevated classics','Premium builds that blend new materials with old-school craft.']],
+[['Classic comfort, simple price','Traditional innerspring builds for less.'],['Traditional value','Time-tested coil construction at a fair price.'],['Crafted and natural','Natural materials, finished by hand.'],['Handcrafted luxury','Made by hand with the finest natural materials.']]];
+function zoneOf(p){const c=ZX.findIndex((x,i)=>i<4&&p[0]>=x&&p[0]<ZX[i+1]),r=ZY.findIndex((y,i)=>i<3&&p[1]>=y&&p[1]<ZY[i+1]);return [Math.max(0,r),Math.max(0,c)]}
+function zonesHTML(){let h='';for(let r=0;r<3;r++)for(let c=0;c<4;c++)h+=`<div class="zn" data-z="${r},${c}" style="left:${ZX[c]+4}px;top:${ZY[r]+4}px;width:${ZX[c+1]-ZX[c]-8}px;height:${ZY[r+1]-ZY[r]-8}px"></div>`;return h+'<div class="zc" id="zc"></div>'}
+function showZone(z){const zc=$('#zc');if(!zc)return;$$('.map .zn').forEach(n=>n.classList.toggle('on',n.dataset.z===z));
+ if(!z){zc.classList.remove('on');$$('.chipb').forEach(c=>c.classList.remove('zdim'));return}
+ const [r,c]=z.split(',').map(Number),L=layout(),[t,d]=ZN[r][c];
+ const inz=D.filter(b=>{const q=zoneOf(L[b.k]);return q[0]===r&&q[1]===c});
+ $$('.chipb').forEach(ch=>ch.classList.toggle('zdim',!inz.some(b=>b.k===ch.dataset.m)));
+ zc.innerHTML=`<small>${ZC[c]} · ${ZR[r]}</small><b>${t}</b><span>${d}</span>${inz.length?`<em>${inz.map(b=>b.n).join(', ')}</em>`:''}`;
+ const left=c<2?ZX[c+1]+12:ZX[c]-342,top=Math.min(ZY[r]+10,720-230);zc.style.left=left+'px';zc.style.top=top+'px';zc.classList.add('on')}
+function drawMap(){const L=layout(),m=$('#map');
+ m.innerHTML=zonesHTML()+`${[.25,.5,.75].map(f=>`<div class="gx" style="left:${110+f*(MW-210)}px"></div>`).join('')}${[.33,.66].map(f=>`<div class="gy" style="top:${70+f*(MH-200)}px"></div>`).join('')}
+ <div class="ax" style="left:110px;bottom:22px">$ Budget</div><div class="ax" style="right:40px;bottom:22px">Luxury $$$$</div>
+ <div class="ax" style="left:26px;top:22px">↑ Technology</div><div class="ax" style="left:26px;bottom:56px">↓ Handcrafted</div>`+
+ D.map(b=>`<button class="chipb" data-m="${b.k}" style="left:${MW/2}px;top:${MH/2}px">${lg(b)}<span class="rk"></span><span class="tipb">${S.browse?b.n:b.n+' · '+pct(b)+'%'}</span></button>`).join('');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>$$('.chipb').forEach((c,i)=>{setTimeout(()=>{const p=L[c.dataset.m];c.style.left=p[0]+'px';c.style.top=p[1]+'px'},120+i*45)})));
+ setTimeout(markMap,1100);
+ $$('.map .zn').forEach(n=>{n.onmouseenter=()=>showZone(n.dataset.z);n.onmouseleave=()=>showZone(null);n.onclick=()=>showZone(n.classList.contains('on')?null:n.dataset.z)})}
+function markMap(){$$('.chipb').forEach(c=>{const i=S.sel.indexOf(c.dataset.m);c.classList.toggle('sel',i>=0);c.classList.toggle('dim',i<0&&S.sel.length>0);c.querySelector('.rk').textContent=i>=0?i+1:''})}
+function drawList(){$('#mList').innerHTML=[0,1,2].map(i=>{const b=by[S.sel[i]];if(!b)return `<div class="mc card ph">Tap a brand on the map</div>`;const p=pct(b);
+ return `<div class="mc card up" style="animation-delay:${.3+i*.12}s"><span class="lgp">${lg(b)}</span><div class="tx"><b>${b.n}</b><span>${reasons(b)}</span></div>${S.browse?'':`<span class="pc" style="--p:${p}"><em>${p}%</em></span>`}<button class="x" data-rm="${b.k}" aria-label="Remove ${b.n}">×</button></div>`}).join('');
+ $('#mGo').disabled=S.sel.length<2}
+
+// compare
+function drawCmp(anim=true){const L=S.sel.map(k=>by[k]);while(L.length<3)L.push(null);
+ const best=A.map((a,i)=>Math.max(...L.filter(Boolean).map(b=>b.s[i])));
+ let h=`<div><div class="eyebrow up" data-at=".05">Head to head</div><h2 class="up" data-at=".15" style="font-size:54px;margin-top:10px">How they <em>stack up</em></h2><p class="hint up" data-at=".25" style="margin-top:12px">Luna’s ratings, out of 5</p></div>`;
+ h+=L.map((b,i)=>b?`<div><div class="hc up${S.act===i?' act':''}" data-at="${.1+i*.1}" data-slot="${i}"><img src="../img/bp/${b.k}.jpg" alt=""><span class="sw">Tap a logo below to swap</span>${S.browse?'':`<span class="pct">${pct(b)}% match</span>`}<span class="lg">${lg(b)}</span></div><div class="usp up" data-at="${.2+i*.1}">${b.u}</div></div>`:`<div class="hc up${S.act===i?' act':''}" data-slot="${i}" style="display:grid;place-items:center;border:3px dashed rgba(255,255,255,.25);background:none"><span style="font-size:24px;color:#9fb2cf">Pick a brand below</span></div>`).join('');
+ h+='<div class="sep"></div>';
+ A.forEach(([k,t],ai)=>{h+=`<div class="rl"><svg viewBox="0 0 24 24">${IC[k]}</svg><span>${t}<small>${SUB[k]}</small></span></div>`;h+=L.map((b,i)=>b?`<div class="rv${b.s[ai]===best[ai]&&L.filter(Boolean).length>1?' best':''}" data-v="${b.s[ai]}" data-d="${ai*.09+i*.05}">${[1,2,3,4,5].map(()=>'<i></i>').join('')}<em>${b.s[ai]}/5</em>${k==='durable'?`<small class="wt">${WT[b.k]}</small>`:''}</div>`:'<div class="rv"></div>').join('')});
+ h+='<div class="sep"></div><div class="rl">Popular pick</div>'+L.map(b=>b?`<a class="pk" target="_top" href="${SW+b.p[3]}"><span class="t"><small>${b.n}</small><b title="${b.p[0].replace(/"/g,'&quot;')}">${b.p[0]}</b></span><span class="pr"><b>${money(b.p[1])}</b>${b.p[2]?`<s>${money(b.p[2])}</s>`:''}</span><span class="go">→</span></a>`:'<div></div>').join('');
+ $('#cg').innerHTML=h;
+ $('#cg').querySelectorAll('[data-at]').forEach(e=>e.style.animationDelay=e.dataset.at+'s');
+ $$('.rv[data-v]').forEach(r=>{const v=+r.dataset.v,is=[...r.querySelectorAll('i')];is.forEach((x,j)=>{if(j<v){if(anim){x.firstChild;setTimeout(()=>x.classList.add('f'),400+(+r.dataset.d)*1000+j*70)}else x.classList.add('f')}})});
+ $('#strip').innerHTML='<span>Swap in a brand:</span>'+D.map(b=>`<button data-sw="${b.k}" class="${S.sel.includes(b.k)?'in':''}" title="${b.n}">${lg(b)}</button>`).join('')}
+
+// scenes
+const STEP={budget:1,prio:2,feel:3,match:4,cmp:5};let cur=null;const hist=[];
+function show(id,push=true){
+ if(id==='intro'){hist.length=0;push=false}
+ if(id==='budget')S.browse=false;
+ if(id==='prio')syncPrio();
+ $('#hud').classList.toggle('browse',!!S.browse);
+ $('[data-st="4"]').textContent=S.browse?'Brand map':'4  Matches';$('[data-st="5"]').textContent=S.browse?'Compare':'5  Compare';
+ if(id==='match'){$('#mEy').textContent=S.browse?'Pick up to 3 brands':'Your top matches';$('#mLead').textContent=S.browse?'Here’s where every brand sits on price and how it’s made. Tap any brands on the map to compare them.':'Glowing brands fit you best. Tap any brand on the map to swap it in.'}
+ if(id==='match'){if(!S.keep){S.sel=ranked().slice(0,3).map(b=>b.k)}S.keep=false;drawMap();drawList()}
+ if(id==='cmp'){if(S.sel.length<2)S.sel=ranked().slice(0,3).map(b=>b.k);S.act=Math.min(2,S.sel.length);if(S.act>2)S.act=2;drawCmp()}
+ if(cur&&push&&cur!==id)hist.push(cur);
+ $$('.sc').forEach(s=>s.classList.remove('on'));const sc=$('#'+id);void sc.offsetWidth;
+ sc.querySelectorAll('[data-at]').forEach(e=>e.style.animationDelay=e.dataset.at+'s');sc.classList.add('on');cur=id;say(id==='match'&&S.browse?'browse':id);
+ $('#hud').classList.toggle('off',id==='intro');
+ $$('.steps span').forEach(s=>{const n=+s.dataset.st;s.className=n===STEP[id]?'cur':n<STEP[id]?'done':''})}
+function syncPrio(){$$('[data-p]').forEach(b=>b.setAttribute('aria-pressed',S.pr.includes(b.dataset.p)));$('#pNext').disabled=!S.pr.length;$('#pHint').textContent=S.pr.length?S.pr.length+' of 2 picked':'Choose one or two'}
+const au=new Audio();let sound=true;
+function say(key){au.pause();if(!sound||!key)return;au.src=`vo/${key}.mp3`;au.currentTime=0;setTimeout(()=>{if(au.src.endsWith(key+'.mp3'))au.play().catch(()=>{})},450)}
+$('#snd').onclick=()=>{sound=!sound;$('#snd').textContent=sound?'🔊 Sound on':'🔇 Sound off';$('#snd').setAttribute('aria-pressed',sound);if(!sound)au.pause();else say(cur)};
+function setSound(v){sound=v;$('#snd').textContent=sound?'🔊 Sound on':'🔇 Sound off';$('#snd').setAttribute('aria-pressed',sound);if(!sound)au.pause();document.querySelectorAll('[data-snd]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.snd==='1')===sound))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-snd]');if(b)setSound(b.dataset.snd==='1')},true);
+$('#skip').onclick=()=>{S.browse=true;S.pr=[];S.f=-1;S.b=1;S.sel=[];S.keep=true;show('match')};
+document.addEventListener('click',e=>{const t=e.target;
+ const g=t.closest('[data-go]');if(g&&!g.disabled){show(g.dataset.go);return}
+ const b=t.closest('[data-b]');if(b){S.b=+b.dataset.b;show('prio');return}
+ const p=t.closest('[data-p]');if(p){const k=p.dataset.p;if(S.pr.includes(k))S.pr=S.pr.filter(x=>x!==k);else{if(S.pr.length>=2)S.pr.shift();S.pr.push(k)}syncPrio();return}
+ const f=t.closest('[data-f]');if(f){S.f=FE[+f.dataset.f][2]<0?-1:+f.dataset.f;show('match');return}
+ const rm=t.closest('[data-rm]');if(rm){S.sel=S.sel.filter(x=>x!==rm.dataset.rm);drawList();markMap();return}
+ const m=t.closest('[data-m]');if(m){const k=m.dataset.m;if(S.sel.includes(k))S.sel=S.sel.filter(x=>x!==k);else{if(S.sel.length>=3)S.sel.pop();S.sel.push(k)}drawList();markMap();return}
+ const sl=t.closest('[data-slot]');if(sl){S.act=+sl.dataset.slot;$$('.hc').forEach(h=>h.classList.toggle('act',+h.dataset.slot===S.act));return}
+ const sw=t.closest('[data-sw]');if(sw){const k=sw.dataset.sw;if(S.sel.includes(k))return;if(S.act<S.sel.length)S.sel[S.act]=k;else{S.sel.push(k);S.act=Math.min(S.sel.length-1,2)}drawCmp();return}});
+$('#back').onclick=()=>{if(hist.length)show(hist.pop(),false)};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'&&hist.length)show(hist.pop(),false)});
+const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform=`scale(${k})`};
+addEventListener('resize',fit);fit();
+window.bmShow=show;window.bmState=S;
+show('intro',false);
+})();
+</script>
+</body>
+</html>

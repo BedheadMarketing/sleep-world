@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luna's adjustable base guide</title>
+<link rel="stylesheet" href="../finder/fonts/lex.css">
+<style>
+:root{--navy:#1d4470;--deep:#132e4d;--night:#0d2138;--gold:#f4b928;--ink:#1b2a3d;--cream:#fbf6ea}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#050c16;overflow:hidden}
+body{font-family:Lexend,system-ui,sans-serif;color:#fff}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;overflow:hidden;transform-origin:center;
+ background:radial-gradient(1200px 800px at 75% 20%,#24508a 0%,transparent 60%),radial-gradient(900px 700px at 10% 100%,#1a3d68 0%,transparent 60%),linear-gradient(180deg,var(--deep),var(--night))}
+.stars{position:absolute;inset:0;pointer-events:none}
+.star{position:absolute;border-radius:50%;background:#fff;animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+.comet{position:absolute;width:260px;height:2px;background:linear-gradient(90deg,transparent,#fff);border-radius:2px;opacity:0;transform:rotate(-18deg);animation:comet 1.6s ease-out infinite}
+@keyframes comet{0%{opacity:0;translate:0 0}2%{opacity:1}12%,100%{opacity:0;translate:-900px 300px}}
+.moonglow{position:absolute;right:-180px;top:-220px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(244,185,40,.18),transparent 65%)}
+
+/* scenes: animations only run while a scene is on, so they replay on each visit */
+.sc{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.sc.on{opacity:1;visibility:visible;transition:opacity .5s}
+.on .pop{animation:pop .8s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.5) translateY(40px)}to{opacity:1;transform:none}}
+.on .up{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:none}}
+.on .fl{animation:fl .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fl{from{opacity:0;transform:translateX(-80px)}to{opacity:1;transform:none}}
+.on .fr{animation:fr .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fr{from{opacity:0;transform:translateX(80px)}to{opacity:1;transform:none}}
+.on .fade{animation:fade .8s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.sway{animation:sway 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.on .sink{animation:sink 2s ease-in-out both}
+@keyframes sink{0%{transform:translateY(-60px);opacity:0}30%{opacity:1}60%{transform:translateY(6px)}100%{transform:translateY(0)}}
+
+/* hud */
+.hud{position:absolute;left:70px;top:52px;right:70px;display:flex;align-items:center;gap:30px;z-index:5;transition:opacity .5s}
+.hud.off{opacity:0;pointer-events:none}
+.hud img{height:62px}
+.back{font-size:24px;font-weight:500;color:#c9d6ea;padding:10px 20px;border-radius:30px;border:2px solid rgba(255,255,255,.18)}
+.back:hover{border-color:var(--gold);color:#fff}
+.steps{margin-left:auto;display:flex;gap:14px;font-size:22px;font-weight:500;color:#b9c8df}
+.steps span{padding:10px 22px;border-radius:40px;border:2px solid rgba(255,255,255,.18);transition:.3s}
+.steps span.cur{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.steps span.done{border-color:var(--gold);color:var(--gold)}
+
+.eyebrow{font-size:28px;letter-spacing:.14em;font-weight:600;color:var(--gold);text-transform:uppercase}
+h1{font-size:104px;line-height:1.02;font-weight:700;letter-spacing:-.02em}
+h2{font-size:76px;line-height:1.05;font-weight:700;letter-spacing:-.015em}
+h1 em,h2 em{font-style:normal;color:var(--gold)}
+.lead{font-size:36px;line-height:1.4;color:#d6e1f0;font-weight:300}
+.card{background:var(--cream);border-radius:40px;box-shadow:0 40px 90px rgba(0,0,0,.35);color:var(--ink)}
+.ticks{list-style:none;display:grid;gap:26px}
+.ticks li{display:flex;gap:22px;align-items:flex-start;font-size:36px;line-height:1.3}
+.ticks li i{flex:none;width:50px;height:50px;border-radius:50%;background:var(--gold);display:grid;place-items:center;margin-top:-2px}
+.ticks li i:after{content:"";width:22px;height:12px;border:solid var(--ink);border-width:0 0 5px 5px;transform:translateY(-3px) rotate(-45deg)}
+
+/* buttons */
+.cta{display:inline-flex;align-items:center;gap:14px;background:var(--gold);color:var(--ink);font-size:32px;font-weight:700;padding:24px 46px;border-radius:60px;box-shadow:0 16px 40px rgba(244,185,40,.3);transition:transform .2s,box-shadow .2s;text-decoration:none}
+.cta:hover{transform:translateY(-3px);box-shadow:0 22px 50px rgba(244,185,40,.45)}
+.cta.ghost{background:transparent;color:#fff;border:3px solid rgba(255,255,255,.4);box-shadow:none}
+.sndc{display:flex;align-items:center;gap:12px;margin:0 0 26px;font-size:24px;color:#c9d6ea}
+.sndc span{margin-right:6px}
+.sndc button{font:inherit;font-size:22px;font-weight:600;color:#fff;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.3);border-radius:40px;padding:10px 24px;cursor:pointer;transition:.2s}
+.sndc button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.cta.ghost:hover{border-color:var(--gold)}
+.cta .ar{transition:transform .2s}.cta:hover .ar{transform:translateX(6px)}
+.hint{font-size:22px;color:#8fa3c0}
+
+
+.hud .snd{margin-left:0}
+.bedbox{position:absolute;filter:drop-shadow(0 30px 60px rgba(0,0,0,.35))}
+.bedbox svg{width:100%;height:auto;display:block}
+.vt{position:absolute;display:flex;gap:8px;background:rgba(255,255,255,.08);padding:6px;border-radius:40px;z-index:3}
+.vt button{font-size:22px;font-weight:600;padding:10px 24px;border-radius:30px;color:#fff;transition:.2s}
+.vt button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.vt.hide{display:none}
+.bedbox.off{opacity:0!important;transition:opacity .5s}
+.inbox{position:absolute;opacity:0;pointer-events:none;transition:opacity .5s;filter:drop-shadow(0 30px 60px rgba(0,0,0,.35))}
+.inbox.on{opacity:1;pointer-events:auto}
+.inbox svg{width:100%;height:auto;display:block}
+.instate{position:absolute;left:28px;top:24px;background:var(--gold);color:var(--ink);font-weight:700;font-size:22px;padding:8px 18px;border-radius:24px;transition:background .3s}
+.instate.ok{background:#fff}
+.incap{margin:16px 6px 0;font-size:25px;line-height:1.35;color:#e6edf7;min-height:68px}
+.flow{animation:wflow 1s linear infinite}@keyframes wflow{to{stroke-dashoffset:-52}}
+.bedbox .mt.on circle{animation:blink .35s linear infinite}
+@keyframes blink{50%{opacity:.2}}
+.spot{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(120,170,230,.28),transparent);pointer-events:none}
+/* remote */
+.remote{position:absolute;display:flex;gap:14px;padding:18px;border-radius:34px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.14)}
+.remote button{min-width:150px;padding:16px 22px;border-radius:24px;background:rgba(255,255,255,.09);color:#fff;font-size:24px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:8px;transition:.2s}
+.remote button svg{width:44px;height:30px}
+.remote button:hover{background:rgba(255,255,255,.16)}
+.remote button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+/* option cards */
+.opts{position:absolute;left:130px;right:130px;display:grid;gap:34px}
+.opt{position:relative;padding:34px 30px 34px;text-align:left;transition:transform .25s,box-shadow .25s;outline:0;display:flex;flex-direction:column;gap:10px}
+.opt:hover,.opt:focus-visible{transform:translateY(-10px);box-shadow:0 0 0 6px var(--gold),0 40px 90px rgba(0,0,0,.35)}
+.opt[aria-pressed=true]{box-shadow:0 0 0 7px var(--gold),0 40px 90px rgba(0,0,0,.35)}
+.opt[aria-pressed=true]:after{content:"✓";position:absolute;right:22px;top:20px;width:50px;height:50px;border-radius:50%;background:var(--gold);color:var(--ink);font-size:30px;font-weight:800;display:grid;place-items:center}
+.opt .big{font-size:64px;font-weight:800;color:var(--navy);letter-spacing:.02em;line-height:1}
+.opt .big i{font-style:normal;opacity:.18}
+.opt b{font-size:40px;font-weight:700;line-height:1.15}
+.opt small{font-size:24px;color:#5b6b80;line-height:1.35}
+.opt svg{width:76px;height:76px;color:var(--navy)}
+/* need tiles */
+.opt .ico{width:84px;height:84px}
+.opt .ico svg{width:84px;height:84px}
+.opt .ico img{width:96px;height:96px;object-fit:contain}
+/* position scene */
+.chips{display:flex;flex-wrap:wrap;gap:14px}
+.chips button{font-size:24px;font-weight:600;padding:12px 24px;border-radius:40px;border:2px solid rgba(255,255,255,.3);color:#fff;transition:.2s}
+.chips button:hover{border-color:var(--gold)}
+.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.stat{display:flex;gap:16px;margin:26px 0 30px}
+.stat span{font-size:24px;font-weight:600;color:var(--ink);background:var(--cream);border-radius:30px;padding:10px 22px}
+.why{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.12);border-radius:30px;padding:30px 34px;font-size:32px;line-height:1.4;color:#e6edf7}
+.why b{display:block;font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.note{font-size:20px;color:#8fa3c0;margin-top:16px}
+/* options */
+.bases{position:absolute;left:130px;right:130px;top:330px;display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.base{position:relative;padding:40px 38px 34px;display:flex;flex-direction:column;gap:16px}
+.base.pick{box-shadow:0 0 0 7px var(--gold),0 40px 90px rgba(0,0,0,.35)}
+.base .rib{position:absolute;left:38px;top:-22px;background:var(--gold);color:var(--ink);font-size:20px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:10px 20px;border-radius:30px}
+.base small{font-size:20px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#b07d07}
+.base h3{font-size:36px;line-height:1.15;color:var(--navy)}
+.base ul{list-style:none;display:grid;align-content:start;gap:12px;font-size:23px;color:#3b4b60;line-height:1.3;flex:1}
+.base li{display:flex;gap:12px}.base li:before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--gold);margin-top:4px;box-shadow:inset 0 0 0 6px var(--gold),inset 0 0 0 7px #fff}
+.base .pr{display:flex;align-items:baseline;gap:14px;font-size:22px;color:#5b6b80}
+.base .pr b{font-size:46px;color:var(--ink)}.base .pr s{font-size:24px}
+.base .mo{font-size:22px;color:#3b4b60;margin-top:-10px;padding:10px 16px;background:#fdf1d2;border-radius:14px;align-self:flex-start}.base .mo b{color:var(--ink);font-size:26px}.base:not(.pick) .rib{background:#e9eef6;color:var(--navy)}.more .fin{font-size:19px;color:#9fb1cc;max-width:1100px;line-height:1.4}
+.base .why1{font-size:22px;font-weight:600;color:#b07d07;margin-top:-6px}
+.base a{align-self:flex-start;background:var(--navy);color:#fff;text-decoration:none;font-size:24px;font-weight:700;padding:16px 30px;border-radius:40px}
+.base a:hover{background:var(--deep)}
+.more{position:absolute;left:130px;right:130px;bottom:60px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:22px;color:#b9c8df}
+.more a{color:#fff;text-decoration:none;border:2px solid rgba(255,255,255,.25);border-radius:30px;padding:8px 18px;font-size:20px}
+.more a:hover{border-color:var(--gold)}
+.more .cta{font-size:24px;padding:14px 30px;margin-left:auto;text-decoration:none;color:var(--ink);border:0}
+</style>
+</head>
+<body>
+<script src="../js/demo-guard.js"></script>
+<div id="stage">
+ <div class="moonglow"></div>
+ <div class="stars" id="stars"></div>
+
+ <div class="hud off" id="hud">
+  <img src="../finder/img/logo_intro.png" alt="Mancini's Sleepworld">
+  <button class="back" id="back">← Back</button><button class="back" id="snd" aria-pressed="true">🔊 Sound on</button>
+  <div class="steps"><span data-st="1">1  How it works</span><span data-st="2">2  What it helps</span><span data-st="3">3  Your position</span><span data-st="4">4  Your base</span></div>
+ </div>
+
+ <section class="sc" id="intro"><div>
+  <img class="pop" data-at=".2" src="../finder/img/logo_intro.png" alt="Mancini's Sleepworld" style="position:absolute;left:50%;top:90px;width:300px;margin-left:-150px">
+  <div style="position:absolute;left:130px;top:300px;width:820px">
+   <div class="eyebrow up" data-at=".5">Luna's adjustable base guide</div>
+   <h1 class="up" data-at=".7" style="margin:22px 0 28px">Sleep better at <em>every angle</em></h1>
+   <p class="lead up" data-at="1.0" style="margin-bottom:44px">See how an adjustable base works, why the right angle helps, and which base fits the way you sleep.</p>
+   <div class="up sndc" data-at="1.3"><span>Luna talks you through it:</span><button data-snd="1" aria-pressed="true">🔊 With sound</button><button data-snd="0" aria-pressed="false">🔇 Without sound</button></div>
+   <div class="up" data-at="1.5"><button class="cta" data-go="how">Show me how <span class="ar">→</span></button></div>
+  </div>
+  <div class="spot" style="left:930px;top:250px;width:1000px;height:700px"></div>
+  <div class="bedbox fade" data-at=".6" id="bedI" style="left:960px;top:330px;width:900px"></div>
+  <img class="pop" data-at="1.1" src="../img/luna_pleft.webp" alt="" style="position:absolute;left:1640px;top:150px;width:210px">
+ </div></section>
+
+ <section class="sc" id="how"><div>
+  <div style="position:absolute;left:130px;top:160px;width:720px">
+   <div class="eyebrow up" data-at=".1">How it works</div>
+   <h2 class="up" data-at=".25" style="margin:18px 0 30px">Your bed, <em>your angle</em></h2>
+   <ul class="ticks">
+    <li class="up" data-at=".5"><i></i><span>Quiet motors lift the head and foot of your mattress.</span></li>
+    <li class="up" data-at=".7"><i></i><span>Tap a preset on the remote, or stop at any angle you like.</span></li>
+    <li class="up" data-at=".9"><i></i><span>Pairs with flexible foam and hybrid mattresses. Ask us about yours.</span></li>
+    <li class="up" data-at="1.1"><i></i><span>Hospitals rely on adjustable beds to help patients breathe easier and rest comfortably.</span></li>
+   </ul>
+   <div class="up" data-at="1.4" style="margin-top:34px"><button class="cta" data-go="need">What can it help with? <span class="ar">→</span></button></div>
+  </div>
+  <div class="spot" style="left:900px;top:160px;width:1000px;height:700px"></div>
+  <div class="bedbox fade" data-at=".3" id="bedH" style="left:940px;top:180px;width:880px"></div>
+  <div class="remote up" data-at=".8" id="remote" style="left:965px;top:760px"></div>
+  <p class="hint up" data-at="1" style="position:absolute;left:975px;top:930px">Try the remote. Each preset moves the base.</p>
+ </div></section>
+
+ <section class="sc" id="need"><div>
+  <div style="position:absolute;left:130px;top:180px;width:1500px">
+   <div class="eyebrow up" data-at=".1">What it helps</div>
+   <h2 class="up" data-at=".25" style="margin:18px 0 0">What would you like <em>help with?</em></h2>
+  </div>
+  <div class="opts" id="nOpts" style="top:440px;grid-template-columns:repeat(3,1fr)"></div>
+ </div></section>
+
+ <section class="sc" id="pos"><div>
+  <div style="position:absolute;left:130px;top:180px;width:760px">
+   <div class="eyebrow up" data-at=".1" id="pEy"></div>
+   <h2 class="up" data-at=".25" style="margin:16px 0 0" id="pT"></h2>
+   <div class="stat up" data-at=".4" id="pS"></div>
+   <div class="why up" data-at=".55"><b>Why it works</b><span id="pW"></span></div>
+   <p class="note up" data-at=".6" id="pN"></p>
+   <div class="up" data-at=".8" style="margin-top:40px"><button class="cta" data-go="options">Find my base <span class="ar">→</span></button></div>
+  </div>
+  <div class="spot" style="left:900px;top:180px;width:1000px;height:700px"></div>
+  <div class="bedbox fade" data-at=".2" id="bedP" style="left:950px;top:230px;width:880px"></div>
+  <div class="vt up" data-at=".5" id="vt" style="left:975px;top:150px"><button data-v="bed" aria-pressed="true">The position</button><button data-v="in" aria-pressed="false">Inside the body</button></div>
+  <div class="inbox" id="inP" style="left:1010px;top:212px;width:760px"><div id="inSvg"></div><div class="instate" id="inSt"></div><p class="incap" id="inCap"></p></div>
+  <div class="up" data-at=".7" style="position:absolute;left:975px;top:800px;width:860px"><p class="hint" style="margin-bottom:14px">An adjustable base also helps with:</p><div class="chips" id="pC"></div></div>
+ </div></section>
+
+ <section class="sc" id="options"><div>
+  <div style="position:absolute;left:130px;top:160px;width:1660px">
+   <div class="eyebrow up" data-at=".1">Your base</div>
+   <h2 class="up" data-at=".25" style="margin:16px 0 0" id="oT">Bases for <em>revitalizing sleep</em></h2>
+  </div>
+  <div class="bases" id="oB"></div>
+  <div class="more up" data-at=".9"><span class="fin">*0% APR for up to 60 months with approved Wells Fargo credit and 60 equal monthly payments. Year End Clearance prices, ends Dec 31.</span><a class="cta" target="_top" href="https://www.sleepworld.com/furniture/foundations/adjustable-foundations/">Shop all adjustable bases <span class="ar">→</span></a></div>
+ </div></section>
+</div>
+<script src="bed.js"></script><script src="inside.js"></script><script src="why.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const SW='https://www.sleepworld.com';
+let sd=11;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const box=$('#stars');
+for(let i=0;i<140;i++){const d=document.createElement('i');d.className='star';const z=r()*3+1;d.style.cssText=`left:${r()*100}%;top:${r()*100}%;width:${z}px;height:${z}px;animation-delay:${-r()*3.2}s;animation-duration:${2.4+r()*2.4}s`;box.appendChild(d);}
+const P=ADJ_POS;
+const PN={flat:'Flat',snore:'Anti-snore',reflux:'Head up',zerog:'Zero gravity',legs:'Feet up',tv:'Lounge'};
+const ICO={
+ flat:'<path d="M3 15h18M5 15v3M19 15v3M4 12h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ snore:'<path d="M3 16h18M4 13l8-3h8M5 10l3-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+ reflux:'<path d="M3 16h18M4 13l9-5h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+ zerog:'<path d="M3 17h18M3 12l7 3 5-4 6 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+ legs:'<path d="M3 17h18M3 13h9l5-3 4 1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+ tv:'<path d="M3 17h18M5 6l5 8h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'};
+const NEED=[
+ ['snore','Snoring','Me, or my partner',  '<path d="M6 15c0-4 3-7 7-7M10 20c0-4 2-6 5-6M17 6h4l-4 5h4M13 3h3l-3 3h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'],
+ ['reflux','Acid reflux and heartburn','Burning after I lie down','<path d="M12 21c4 0 7-2.8 7-6.8 0-3.6-2.3-6-4.2-7.9-.3 2-1.2 3.3-2.5 3.9.5-3.6-1-6.8-3.6-9.2-.2 3.7-2.6 6-4 8.1C3.8 10.7 5 12.5 5 14.2 5 18.2 8 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'],
+ ['back','Lower back pain','Stiff or sore when I wake up','<path d="M12 3c-1.5 2 1.5 3 0 5s1.5 3 0 5 1.5 3 0 5-1 2 0 3M8 6h2M14 9h2M8 12h2M14 15h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'],
+ ['legs','Tired, swollen legs','Long days on my feet','<path d="M9 3v9l-2 8h4l1-6 1 6h4l-2-8V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'],
+ ['tv','Reading and TV','Sitting up in bed','<rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'],
+ ['relax','Total relaxation','That weightless feeling','<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>']];
+const NP={snore:'snore',reflux:'reflux',back:'zerog',legs:'legs',tv:'tv',relax:'zerog'};
+const WHY={
+ snore:['Raise your head about 12°','Lifting your head a little helps keep your airway open, so you breathe easier and snore less.','Many bases have a one-touch anti-snore preset.'],
+ reflux:['Raise your head and chest','With your head and chest raised, gravity helps keep stomach acid down where it belongs. Raising the head of the bed is a common tip for nighttime heartburn.','A base lifts your whole upper body, not just your head like a stack of pillows.'],
+ back:['Zero gravity','Raising your head and knees takes pressure off your lower back and spreads your weight evenly, so your muscles can finally relax.','Look for a Zero-G preset and lumbar support.'],
+ legs:['Feet up','Lifting your legs helps blood and fluid flow back toward your heart, so tired legs feel lighter after a long day.',''],
+ tv:['Lounge','Sit up to read, watch TV or scroll, fully supported, without a pile of pillows behind you.','USB ports and underbed lights are handy here.'],
+ relax:['Zero gravity','Zero gravity spreads your weight evenly across the bed for that floating, weightless feeling.','Pair it with a massage base to unwind even more.']};
+const B={
+ elev1:['Sleep Partner ZZZ','Elevate 1.0',399.99,519.99,['Raises the head','Wired remote','750 lb weight capacity'],'/sleep-partner-zzz-elevate-1.0-adjustable-base/ISS-ADJ-ELV1-3B.html'],
+ elev2:['Sleep Partner ZZZ','Elevate 2.0',799.99,1039.99,['Head and foot lift','Wireless remote with Zero-G and anti-snore presets','850 lb weight capacity'],'/sleep-partner-zzz-elevate-2.0-adjustable-base/ISS-ADJ-ELV2-3XB.html'],
+ elev3:['Sleep Partner ZZZ','Elevate 3.0',1099.99,1429.99,['Zero-G and anti-snore presets','Built-in massage','USB ports and underbed lighting'],'/sleep-partner-zzz-elevate-3.0-adjustable-base/ISS-ADJ-ELV3-3B.html'],
+ ease4:['Sealy','Ease 4.0',899,0,['Zero-Gravity preset','Head and foot lock in any position','25-year limited warranty'],'/sealy-ease-4.0-adjustable-foundation/SEA-ADJ-EAS4-3XB-22.html'],
+ power:['Tempur-Pedic','Ergo 3.0 Power Base',1599,0,['Lumbar lift up to 6 in. for your lower back','Zero Gravity preset and 3-level massage','USB-C ports and underbed lighting'],'/tempur-pedic-ergo-3.0-power-base/TEM-ADJ-ERG3-3XB-23.html'],
+ smart:['Tempur-Pedic','Ergo 3.0 Smart Base',2099,0,['Snore Response adjusts while you sleep','Lumbar lift up to 6 in.','Two-zone massage'],'/tempur-pedic-ergo-3.0-smart-base/TEM-ADJ-ERG3-SB-3XB-23.html'],
+ pro:['Tempur-Pedic','Ergo ProSmart Base',2599,0,['Snore Response adjusts while you sleep','WaveForm massage','SoundScape and Wind Down programs'],'/tempur-pedic-ergo-prosmart-base/TEM-ADJ-ERG-PRO-SB-3XB-23.html'],
+ elev4:['Sleep Partner ZZZ','Elevate 4.0',1399.99,2599.99,[],'/sleep-partner-zzz-elevate-4.0-adjustable-base/ISS-ADJ-ELV4-3XB.html'],
+ black:['Beautyrest','Black Luxury 2.0',1899,0,[],'/beautyrest-black-luxury-2.0-adjustable-base/SIM-ADJ-BLA-3XB-26.html']};
+const REC={snore:[['elev2','smart','elev3'],0,'Anti-snore at the touch of a button'],reflux:[['elev1','elev2','elev3'],1,'Head-up support every night'],back:[['ease4','power','smart'],1,'Zero gravity plus lumbar support'],legs:[['elev2','elev3','power'],0,'Easy feet-up relief'],tv:[['elev2','elev3','power'],1,'Lounge with power at hand'],relax:[['elev3','power','pro'],0,'Zero gravity with massage'],'':[['elev1','elev2','elev3'],1,'Our most popular presets']};
+const money=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+const S={need:'',pos:'zerog'};
+const bI=AdjBed($('#bedI')),bH=AdjBed($('#bedH')),bP=AdjBed($('#bedP'));
+let loop=null;
+function cycle(bed,list,onstep){clearInterval(loop);let i=0;const st=()=>{const k=list[i++%list.length];bed.go(k);onstep&&onstep(k)};st();loop=setInterval(st,2600)}
+// remote
+const RM=['flat','snore','zerog','legs','tv'];
+$('#remote').innerHTML=RM.map(k=>`<button data-rm="${k}" aria-pressed="false"><svg viewBox="0 0 24 24">${ICO[k]}</svg>${PN[k]}</button>`).join('');
+const markRm=k=>$$('[data-rm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rm===k));
+$('#nOpts').innerHTML=NEED.map(([k,t,s,ic])=>`<button class="opt card" data-n="${k}"><span class="ico"><img src="img/need_${k}.webp" alt=""></span><b>${t}</b><small>${s}</small></button>`).join('');
+const PT={snore:'Raise your head <em>about 12°</em>',reflux:'Raise your <em>head and chest</em>',zerog:'Try <em>zero gravity</em>',legs:'Put your <em>feet up</em>',tv:'Sit back and <em>lounge</em>',flat:'Back to <em>flat</em>'};
+WHY.flat=['Flat','One tap on the remote takes you back to flat for a classic night’s sleep.',''];
+function drawPos(k){S.pos=k;const wk=(S.need&&NP[S.need]===k)?S.need:({snore:'snore',reflux:'reflux',zerog:'back',legs:'legs',tv:'tv',flat:'flat'})[k];const w=WHY[wk];
+ $('#pEy').textContent=S.need?'For '+NEED.find(n=>n[0]===S.need)[1].toLowerCase():'Position';
+ $('#pT').innerHTML=PT[k];
+ const a=P[k];$('#pS').innerHTML=(a[0]?`<span>Head ${a[0]}°</span>`:'')+(a[1]?`<span>Knees ${a[1]}°</span>`:'')+(!a[0]&&!a[1]?'<span>Flat</span>':'');
+ $('#pW').textContent=w[1];$('#pN').textContent=w[2];
+ $$('[data-nc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nc===S.need));bP.go(k);setupWhy()}
+const NS={snore:'Snoring',reflux:'Acid reflux',back:'Back pain',legs:'Tired legs',tv:'Reading and TV',relax:'Relaxation'};
+$('#pC').innerHTML=NEED.map(([k])=>`<button data-nc="${k}" aria-pressed="false">${NS[k]}</button>`).join('');
+
+const WCAP={snore:['Lying flat, your tongue and the soft tissue in your throat can relax back and narrow your airway.','Raising your head a little can help keep your airway more open, so air flows more easily.'],reflux:['Lying flat, stomach acid can more easily flow back up into the esophagus.','With your upper body raised, gravity helps keep stomach acid down where it belongs.'],back:['Lying flat with straight legs, the muscles in your hips can pull your lower back into an arch.','Raising your head and knees lets those muscles relax, so your spine can rest in its natural S-curve with less pressure on your lower back.'],legs:['After a long day, blood can pool in your lower legs, so they feel heavy and swollen.','With your feet up, gravity helps blood flow back to your heart, so tired legs can feel lighter.'],tv:['A stack of pillows can push your head forward and leave your lower back without support.','A base raises your whole back as one, so your neck and lower back stay supported while you read or watch.'],relax:['Lying flat, your weight presses into a few points: your head, shoulders, hips and heels.','Zero gravity spreads your weight more evenly, for that floating, weightless feeling.']};
+let wv=null,wtm=0;
+function view(v){$('#bedP').classList.toggle('off',v==='in');$('#inP').classList.toggle('on',v==='in');$$('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(wv){v==='in'?wv.play():wv.stop()}}
+function setupWhy(){clearTimeout(wtm);const has=ADJ_WHY.includes(S.need);$('#vt').classList.toggle('hide',!has);if(wv)wv.stop();view('bed');if(!has){wv=null;return}
+ wv=AdjWhy($('#inSvg'),S.need);wtm=setTimeout(()=>view('in'),3600)}
+$('#inSvg').addEventListener('why',e=>{const {t,label}=e.detail;$('#inSt').textContent=label;$('#inSt').classList.toggle('ok',t>=.5);$('#inCap').textContent=WCAP[S.need]?WCAP[S.need][t<.5?0:1]:''});
+const TRIO=[['elev1','Most affordable'],['elev2','Most popular'],['pro','Most advanced']];
+const mo=v=>'$'+Math.ceil(v/60);
+function drawOpts(){
+ $('#oT').innerHTML='Bases for <em>revitalizing sleep</em>';
+ $('#oB').innerHTML=TRIO.map(([k,tag],i)=>{const b=B[k],pk=i===1;return `<div class="base card up${pk?' pick':''}" data-at="${.35+i*.12}"><span class="rib">${tag}</span><small>${b[0]}</small><h3>${b[1]}</h3><ul>${b[4].map(f=>`<li>${f}</li>`).join('')}</ul><div class="pr">From <b>${money(b[2])}</b>${b[3]?`<s>${money(b[3])}</s>`:''}</div><div class="mo">or <b>${mo(b[2])}/mo</b> for 60 months at 0% APR*</div><a target="_top" href="${SW+b[5]}">See details</a></div>`}).join('');
+ $('#oB').querySelectorAll('[data-at]').forEach(e=>e.style.animationDelay=e.dataset.at+'s')}
+// scenes
+const STEP={how:1,need:2,pos:3,options:4};let cur=null;const hist=[];
+function show(id,push=true){
+ if(id==='intro'){hist.length=0;push=false}
+ clearInterval(loop);clearTimeout(wtm);if(wv)wv.stop();
+ if(id==='intro')cycle(bI,['zerog','tv','legs','snore','flat']);
+ if(id==='how'){cycle(bH,RM.slice(1).concat('flat'),markRm)}
+ if(id==='pos')setTimeout(()=>drawPos(S.need?NP[S.need]:S.pos),350);
+ if(id==='options')drawOpts();
+ if(cur&&push&&cur!==id)hist.push(cur);
+ $$('.sc').forEach(s=>s.classList.remove('on'));const sc=$('#'+id);void sc.offsetWidth;
+ sc.querySelectorAll('[data-at]').forEach(e=>e.style.animationDelay=e.dataset.at+'s');sc.classList.add('on');cur=id;
+ say(id==='pos'?'pos_'+(S.need||'relax'):id);
+ $('#hud').classList.toggle('off',id==='intro');
+ $$('.steps span').forEach(s=>{const n=+s.dataset.st;s.className=n===STEP[id]?'cur':n<STEP[id]?'done':''})}
+const au=new Audio();let sound=true;
+function say(key){au.pause();if(!sound||!key||key==='intro')return;au.src=`vo/${key}.mp3`;au.currentTime=0;setTimeout(()=>{if(au.src.endsWith(key+'.mp3'))au.play().catch(()=>{})},450)}
+function setSound(v){sound=v;$('#snd').textContent=sound?'🔊 Sound on':'🔇 Sound off';$('#snd').setAttribute('aria-pressed',sound);if(!sound)au.pause();$$('[data-snd]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.snd==='1')===sound))}
+$('#snd').onclick=()=>{setSound(!sound);if(sound)say(cur==='pos'?'pos_'+(S.need||'relax'):cur)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-snd]');if(b)setSound(b.dataset.snd==='1')},true);
+document.addEventListener('click',e=>{const t=e.target;
+ const g=t.closest('[data-go]');if(g){show(g.dataset.go);return}
+ const rm=t.closest('[data-rm]');if(rm){clearInterval(loop);markRm(rm.dataset.rm);bH.go(rm.dataset.rm);return}
+ const n=t.closest('[data-n]');if(n){S.need=n.dataset.n;show('pos');return}
+ const vv=t.closest('[data-v]');if(vv){clearTimeout(wtm);view(vv.dataset.v);return}
+ const nc=t.closest('[data-nc]');if(nc){S.need=nc.dataset.nc;drawPos(NP[S.need]);say('pos_'+S.need);return}});
+$('#back').onclick=()=>{if(hist.length)show(hist.pop(),false)};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'&&hist.length)show(hist.pop(),false)});
+const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform=`scale(${k})`};
+addEventListener('resize',fit);fit();
+window.adjShow=show;window.adjState=S;
+show('intro',false);
+})();
+</script>
+</body>
+</html>

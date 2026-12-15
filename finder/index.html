@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find your comfort with Luna</title>
+<link rel="stylesheet" href="fonts/lex.css">
+<style>
+:root{--navy:#1d4470;--deep:#132e4d;--night:#0d2138;--gold:#f4b928;--ink:#1b2a3d;--cream:#fbf6ea}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#050c16;overflow:hidden}
+body{font-family:Lexend,system-ui,sans-serif;color:#fff}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;overflow:hidden;transform-origin:center;
+ background:radial-gradient(1200px 800px at 75% 20%,#24508a 0%,transparent 60%),radial-gradient(900px 700px at 10% 100%,#1a3d68 0%,transparent 60%),linear-gradient(180deg,var(--deep),var(--night))}
+.stars{position:absolute;inset:0;pointer-events:none}
+.star{position:absolute;border-radius:50%;background:#fff;animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+.comet{position:absolute;width:260px;height:2px;background:linear-gradient(90deg,transparent,#fff);border-radius:2px;opacity:0;transform:rotate(-18deg);animation:comet 1.6s ease-out infinite}
+@keyframes comet{0%{opacity:0;translate:0 0}2%{opacity:1}12%,100%{opacity:0;translate:-900px 300px}}
+.moonglow{position:absolute;right:-180px;top:-220px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(244,185,40,.18),transparent 65%)}
+
+/* scenes: animations only run while a scene is on, so they replay on each visit */
+.sc{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.sc.on{opacity:1;visibility:visible;transition:opacity .5s}
+.on .pop{animation:pop .8s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.5) translateY(40px)}to{opacity:1;transform:none}}
+.on .up{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:none}}
+.on .fl{animation:fl .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fl{from{opacity:0;transform:translateX(-80px)}to{opacity:1;transform:none}}
+.on .fr{animation:fr .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fr{from{opacity:0;transform:translateX(80px)}to{opacity:1;transform:none}}
+.on .fade{animation:fade .8s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.sway{animation:sway 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.on .sink{animation:sink 2s ease-in-out both}
+@keyframes sink{0%{transform:translateY(-60px);opacity:0}30%{opacity:1}60%{transform:translateY(6px)}100%{transform:translateY(0)}}
+
+/* hud */
+.hud{position:absolute;left:70px;top:52px;right:70px;display:flex;align-items:center;gap:30px;z-index:5;transition:opacity .5s}
+.hud.off{opacity:0;pointer-events:none}
+.hud img{height:62px}
+.back{font-size:24px;font-weight:500;color:#c9d6ea;padding:10px 20px;border-radius:30px;border:2px solid rgba(255,255,255,.18)}
+.back:hover{border-color:var(--gold);color:#fff}
+.steps{margin-left:auto;display:flex;gap:14px;font-size:22px;font-weight:500;color:#b9c8df}
+.steps span{padding:10px 22px;border-radius:40px;border:2px solid rgba(255,255,255,.18);transition:.3s}
+.steps span.cur{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.steps span.done{border-color:var(--gold);color:var(--gold)}
+
+.eyebrow{font-size:28px;letter-spacing:.14em;font-weight:600;color:var(--gold);text-transform:uppercase}
+h1{font-size:104px;line-height:1.02;font-weight:700;letter-spacing:-.02em}
+h2{font-size:76px;line-height:1.05;font-weight:700;letter-spacing:-.015em}
+h1 em,h2 em{font-style:normal;color:var(--gold)}
+.lead{font-size:36px;line-height:1.4;color:#d6e1f0;font-weight:300}
+.card{background:var(--cream);border-radius:40px;box-shadow:0 40px 90px rgba(0,0,0,.35);color:var(--ink)}
+.ticks{list-style:none;display:grid;gap:26px}
+.ticks li{display:flex;gap:22px;align-items:flex-start;font-size:36px;line-height:1.3}
+.ticks li i{flex:none;width:50px;height:50px;border-radius:50%;background:var(--gold);display:grid;place-items:center;margin-top:-2px}
+.ticks li i:after{content:"";width:22px;height:12px;border:solid var(--ink);border-width:0 0 5px 5px;transform:translateY(-3px) rotate(-45deg)}
+
+/* buttons */
+.cta{display:inline-flex;align-items:center;gap:14px;background:var(--gold);color:var(--ink);font-size:32px;font-weight:700;padding:24px 46px;border-radius:60px;box-shadow:0 16px 40px rgba(244,185,40,.3);transition:transform .2s,box-shadow .2s;text-decoration:none}
+.cta:hover{transform:translateY(-3px);box-shadow:0 22px 50px rgba(244,185,40,.45)}
+.cta.ghost{background:transparent;color:#fff;border:3px solid rgba(255,255,255,.4);box-shadow:none}
+.cta.ghost:hover{border-color:var(--gold)}
+.cta .ar{transition:transform .2s}.cta:hover .ar{transform:translateX(6px)}
+.hint{font-size:22px;color:#8fa3c0}
+
+/* comfort scale */
+.scale{position:absolute;left:150px;right:150px;bottom:86px;height:150px;pointer-events:none}
+.track{position:absolute;left:0;right:0;top:56px;height:16px;border-radius:10px;background:linear-gradient(90deg,#b8c6ff,#8ea2e0 50%,#3d5b9a)}
+.band{position:absolute;top:44px;height:40px;border-radius:24px;background:rgba(244,185,40,.28);border:3px solid var(--gold);transition:left .7s cubic-bezier(.5,0,.3,1),width .7s cubic-bezier(.5,0,.3,1)}
+.dot{position:absolute;top:50px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#fff;border:5px solid var(--navy)}
+.lab{position:absolute;top:100px;transform:translateX(-50%);font-size:24px;font-weight:500;color:#c9d6ea;white-space:nowrap}
+.ends{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;font-size:24px;color:#9fb2cf}
+.pin{position:absolute;top:-28px;transition:left .7s cubic-bezier(.3,1.3,.5,1)}
+.pin b{position:absolute;bottom:0;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-size:24px;font-weight:700;padding:10px 20px;border-radius:30px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.pin b:after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+
+/* sleep position tiles */
+.tiles{position:absolute;left:110px;right:110px;top:420px;display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
+.tile{padding:26px 20px 30px;text-align:center;transition:transform .25s,box-shadow .25s;outline:0}
+.tile img{width:100%;transition:transform .3s}
+.tile b{display:block;font-size:40px;font-weight:700;margin-top:14px}
+.tile small{display:block;font-size:22px;color:#5b6b80;margin-top:6px}
+.tile:hover,.tile:focus-visible{transform:translateY(-10px);box-shadow:0 0 0 6px var(--gold),0 40px 90px rgba(0,0,0,.4)}
+.tile:hover img{transform:scale(1.05)}
+
+/* position and result scenes */
+.imgcard{position:absolute;left:110px;top:200px;width:860px;height:560px;display:grid;place-items:center;overflow:hidden}
+.imgcard:before{content:"";position:absolute;inset:0;background:radial-gradient(500px 260px at 50% 70%,rgba(142,162,224,.35),transparent 70%)}
+.imgcard img{position:relative;width:800px}
+.tag{position:absolute;left:150px;top:228px;z-index:2;background:var(--navy);color:#fff;font-size:26px;font-weight:600;padding:12px 26px;border-radius:30px}
+.txt{position:absolute;left:1050px;top:190px;width:790px}
+.txt h2{margin:14px 0 36px}
+#result .txt{top:170px}#result .cta{font-size:28px;padding:20px 36px}#result .txt h2{margin:10px 0 22px;font-size:68px}#result .rtags{margin:20px 0 28px}
+
+/* build chips */
+.chips{display:flex;gap:22px;flex-wrap:wrap}
+.chip{font-size:30px;font-weight:600;padding:18px 34px;border-radius:40px;border:2px solid rgba(255,255,255,.3);color:#dbe5f3;transition:.25s}
+.chip:hover{border-color:var(--gold);color:#fff}
+.chip[aria-pressed="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.res{font-size:40px;font-weight:600}
+.res b{color:var(--gold)}
+
+/* result */
+.rtags{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 36px}
+.rtags span{font-size:24px;font-weight:500;padding:10px 22px;border-radius:30px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+.swap{animation:swap .5s ease both}
+@keyframes swap{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.note{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:18px;color:#8fa3c0}
+.cs{display:block;width:100%;height:auto}
+.cs text{font-family:Lexend,system-ui,sans-serif}
+.cs-t{position:absolute;left:130px;width:740px;height:250px;box-sizing:border-box;padding:34px 44px;display:flex;flex-direction:column;justify-content:center;transition:box-shadow .45s,transform .45s}
+.cs-t.on{box-shadow:0 0 0 6px var(--gold),0 40px 90px rgba(0,0,0,.35)}
+.cs-h{font-size:44px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:16px}
+.cs-h span{font-size:26px;font-weight:600;color:#7a8aa0}
+.cs-h i{width:30px;height:30px;border-radius:9px;border:4px solid;flex:none}
+.cs-p{font-size:29px;line-height:1.35;margin-top:12px}
+.cs-p b{font-weight:600;color:var(--navy)}
+</style>
+</head>
+<body>
+<script src="../js/demo-guard.js"></script>
+<div id="stage">
+ <div class="moonglow"></div>
+ <div class="stars" id="stars"></div>
+
+ <div class="hud off" id="hud">
+  <img src="img/logo_intro.png" alt="Mancini's Sleepworld">
+  <button class="back" id="back">← Back</button><button class="back" id="snd" aria-pressed="true">🔊 Sound on</button>
+  <div class="steps"><span data-st="1">1  How you sleep</span><span data-st="2">2  Your build</span><span data-st="3">3  Test it</span><span data-st="4">4  Your match</span></div>
+ </div>
+
+ <!-- intro -->
+ <section class="sc" id="intro"><div>
+  <img class="pop" data-at=".2" src="img/logo_intro.png" alt="Mancini's Sleepworld" style="position:absolute;left:50%;top:110px;width:340px;margin-left:-170px">
+  <div style="position:absolute;left:300px;top:300px;width:440px"><div class="bob"><img class="pop" data-at=".5" src="img/luna_wave.webp" alt="Luna waving" style="width:100%"></div></div>
+  <div style="position:absolute;left:820px;top:350px;width:960px">
+   <div class="eyebrow up" data-at=".9">Luna's comfort guide</div>
+   <h1 class="up" data-at="1.1" style="margin:22px 0 30px">How to choose your <em>comfort level</em></h1>
+   <p class="lead up" data-at="1.5" style="margin-bottom:50px">Answer two quick questions and I'll point you to the right feel.</p>
+   <div class="up" data-at="1.9"><div style="display:flex;gap:22px;flex-wrap:wrap"><button class="cta" data-go="terms" data-snd="1">🔊 Start with sound <span class="ar">→</span></button><button class="cta ghost" data-go="terms" data-snd="0">🔇 Start without sound</button></div></div>
+  </div>
+ </div></section>
+
+ <!-- firmness vs support -->
+ <section class="sc" id="terms"><div>
+  <div style="position:absolute;left:130px;top:120px;width:1460px">
+   <div class="eyebrow up" data-at=".1">First, two words</div>
+   <h2 class="up" data-at=".25" style="margin-top:16px;font-size:72px;white-space:nowrap">Firmness and support <em>aren't the same</em></h2>
+  </div>
+  <div class="card up cs-t" id="csT1" data-at=".6" style="top:330px">
+   <div class="cs-h"><i style="background:#bfe0f5;border-color:#5fb2e3"></i>Firmness <span>· the comfort layers</span></div>
+   <div class="cs-p">How soft or firm the bed feels as it <b>gives way and hugs</b> the weight on top of it.</div>
+  </div>
+  <div class="card up cs-t" id="csT2" data-at=".8" style="top:610px">
+   <div class="cs-h"><i style="background:#27446e;border-color:#f4b928"></i>Support <span>· the core</span></div>
+   <div class="cs-p">How well the bed <b>pushes back up</b> from underneath to keep you aligned.</div>
+  </div>
+  <div class="card up" data-at="1" style="position:absolute;left:910px;top:330px;width:760px;height:530px;padding:24px 30px;box-sizing:border-box">
+   <svg class="cs" id="csBell" viewBox="0 0 700 482" role="img" aria-label="A kettlebell sinks into the comfort layers, then the support core pushes it back up"></svg>
+  </div>
+  <div style="position:absolute;right:16px;top:360px;width:215px"><div class="bob"><img class="fr" data-at=".4" src="img/luna_pleft.webp" alt="" style="width:100%"></div></div>
+  <div class="up" data-at="1.4" style="position:absolute;left:130px;top:930px;right:130px;display:flex;align-items:center;justify-content:space-between">
+   <p class="lead" style="color:#fff;font-weight:400">A plush bed can still be <b style="color:var(--gold);font-weight:600">very supportive.</b> Softer just means more sink.</p>
+   <button class="cta" data-go="how">Next <span class="ar">→</span></button>
+  </div>
+ </div></section>
+
+ <!-- how do you sleep -->
+ <section class="sc" id="how"><div>
+  <div style="position:absolute;left:0;right:0;top:180px;text-align:center">
+   <div class="eyebrow up" data-at=".1">Step 1</div>
+   <h2 class="up" data-at=".25" style="margin-top:16px">How do you <em>usually sleep?</em></h2>
+  </div>
+  <div class="tiles">
+   <button class="card tile pop" data-at=".5" data-pos="side"><img src="img/luna_c_mplush.webp" alt=""><b>Side</b><small>On my side</small></button>
+   <button class="card tile pop" data-at=".65" data-pos="back"><img src="img/luna_c_mfirm.webp" alt=""><b>Back</b><small>Face up</small></button>
+   <button class="card tile pop" data-at=".8" data-pos="stomach"><img src="img/luna_c_firm.webp" alt=""><b>Stomach</b><small>Face down</small></button>
+   <button class="card tile pop" data-at=".95" data-pos="combo"><img src="img/luna_c_medium.webp" alt=""><b>A mix</b><small>I switch it up</small></button>
+  </div>
+  <p class="lead up" data-at="1.3" style="position:absolute;left:0;right:0;top:880px;text-align:center">Pick the position you spend the most time in.</p>
+ </div></section>
+
+ <!-- position result -->
+ <section class="sc" id="pos"><div>
+  <div class="card imgcard fl" data-at=".05"><img class="sink" data-at=".3" id="pImg" src="img/luna_c_mplush.webp" alt=""></div>
+  <div class="tag fade" data-at=".9" id="pTag"></div>
+  <div class="txt">
+   <div class="eyebrow up" data-at=".2" id="pEye"></div>
+   <h2 class="up" data-at=".35" id="pHead"></h2>
+   <ul class="ticks" id="pTicks"></ul>
+   <div class="up" data-at="1.6" style="margin-top:44px"><button class="cta" data-go="build">Fine-tune for my build <span class="ar">→</span></button></div>
+  </div>
+  <div class="scale fade" data-at="1">
+   <div class="ends"><span>Softer, more contouring</span><span>Firmer, less sink</span></div>
+   <div class="track"></div><div class="band" id="pBand"></div><div class="dots"></div>
+   <div class="pin" id="pPin"><b>Start here</b></div>
+  </div>
+ </div></section>
+
+ <!-- build -->
+ <section class="sc" id="build"><div>
+  <div style="position:absolute;left:130px;top:180px;width:1250px">
+   <div class="eyebrow up" data-at=".1">Step 2</div>
+   <h2 class="up" data-at=".25" style="margin:16px 0 26px">Your build <em>fine-tunes it</em></h2>
+   <p class="lead up" data-at=".5" style="width:1150px">Lighter bodies sink in less, so a little softer can feel right. Heavier bodies sink in more, so a little firmer can help.</p>
+  </div>
+  <div style="position:absolute;right:60px;top:140px;width:350px"><div class="sway"><img class="fr" data-at=".4" src="img/luna_thumbs.webp" alt="" style="width:100%"></div></div>
+  <div class="up" data-at=".8" style="position:absolute;left:130px;top:540px;right:130px">
+   <div style="font-size:30px;color:#b9c8df;margin-bottom:20px">Which range best describes you? <span style="color:#8fa3c0">(optional)</span></div>
+   <div class="chips" id="chips">
+    <button class="chip" data-w="0" aria-pressed="false">Under 130 lb</button>
+    <button class="chip" data-w="1" aria-pressed="false">130 to 230 lb</button>
+    <button class="chip" data-w="2" aria-pressed="false">Over 230 lb</button>
+    <button class="chip" data-w="-1" aria-pressed="false">Prefer not to say</button>
+   </div>
+   <div style="display:flex;align-items:center;justify-content:space-between;margin-top:34px">
+    <div class="res" id="bRes"></div>
+    <button class="cta" data-go="test">Next <span class="ar">→</span></button>
+   </div>
+  </div>
+  <div class="scale fade" data-at="1">
+   <div class="ends"><span>Softer, more contouring</span><span>Firmer, less sink</span></div>
+   <div class="track"></div><div class="band" id="bBand"></div><div class="dots"></div>
+  </div>
+ </div></section>
+
+ <!-- test it -->
+ <section class="sc" id="test"><div>
+  <div style="position:absolute;left:110px;top:170px;width:420px"><div class="bob"><img class="fl" data-at=".2" src="img/luna_pright.webp" alt="" style="width:100%"></div></div>
+  <div style="position:absolute;left:620px;top:180px;width:1180px">
+   <div class="eyebrow up" data-at=".2">Step 3</div>
+   <h2 class="up" data-at=".35" style="margin:16px 0 26px">Test it like you <em>sleep</em></h2>
+   <p class="lead up" data-at=".6" style="margin-bottom:40px">Lie in your usual position with a pillow like yours at home. Then try the feel one step softer and one step firmer.</p>
+   <ul class="ticks">
+    <li class="up" data-at=".9"><i></i>Any pressure at your shoulder or hip?</li>
+    <li class="up" data-at="1.1"><i></i>Does your waist feel supported?</li>
+    <li class="up" data-at="1.3"><i></i>Can you roll over easily?</li>
+   </ul>
+   <div class="up" data-at="1.6" style="margin-top:50px"><button class="cta" data-go="result">See my match <span class="ar">→</span></button></div>
+  </div>
+ </div></section>
+
+ <!-- result -->
+ <section class="sc" id="result"><div>
+  <div class="card imgcard fl" data-at=".05"><img class="sink" data-at=".3" id="rImg" src="img/luna_c_mplush.webp" alt=""></div>
+  <div class="tag fade" data-at=".9" id="rTag"></div>
+  <div class="txt">
+   <div class="eyebrow up" data-at=".2" id="rEye">Your match</div>
+   <h2 class="up" data-at=".35" id="rHead"></h2>
+   <p class="lead up" data-at=".6" id="rBody" style="color:#fff;font-weight:400;font-size:29px;line-height:1.38"></p>
+   <div class="rtags up" data-at=".8" id="rTags"></div>
+   <div class="up" data-at="1" style="display:flex;gap:20px;flex-wrap:wrap">
+    <a class="cta" id="rShop" href="#" target="_blank" rel="noopener"></a>
+    <button class="cta ghost" id="rCmp"></button>
+   </div>
+   <div class="up" data-at="1.2" style="margin-top:26px;display:flex;gap:30px;align-items:center">
+    <button class="back" data-go="intro">↻ Start over</button>
+    <span class="hint">Or try both at one of our 56 stores.</span>
+   </div>
+  </div>
+  <div class="scale fade" data-at="1">
+   <div class="ends"><span>Softer, more contouring</span><span>Firmer, less sink</span></div>
+   <div class="track"></div><div class="band" id="rBand"></div><div class="dots"></div>
+   <div class="pin" id="rPin"><b>Luna's pick</b></div>
+  </div>
+  <p class="note fade" data-at="1.4">Comfort varies by person and mattress. Ongoing or worsening pain deserves advice from a medical professional.</p>
+ </div></section>
+</div>
+
+<script>
+(function(){
+ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+ // stars and comets
+ let sd=7;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ const box=$('#stars');
+ for(let i=0;i<140;i++){const d=document.createElement('i');d.className='star';const z=r()*3+1;
+  d.style.cssText=`left:${r()*100}%;top:${r()*100}%;width:${z}px;height:${z}px;animation-delay:${-r()*3.2}s;animation-duration:${2.4+r()*2.4}s`;box.appendChild(d);}
+ [[0,1500,120,13],[5,1700,90,17],[9,1400,160,19]].forEach(([t,x,y,p])=>{const c=document.createElement('i');c.className='comet';c.style.cssText=`left:${x}px;top:${y}px;animation-delay:${t}s;animation-duration:${p}s`;box.appendChild(c);});
+
+ // comfort data from the Mancini's Mattress Fit Guide
+ const SW='https://www.sleepworld.com';
+ const L=[
+  {n:'Plush',img:'plush',d:'Deep cushioning. Your shoulders and hips settle into a soft, cradling surface.',t:['Side sleepers','Lighter bodies','Deep cushioning'],u:'/mattresses/soft/'},
+  {n:'Medium Plush',img:'mplush',d:'Gentle contouring. A soft hug around your shoulders and hips with a little less sink.',t:['Side sleepers','Combination sleepers','Gentle contouring'],u:'/mattresses/soft/'},
+  {n:'Medium',img:'medium',d:'Balanced comfort. A little cushioning and a steady surface give you room to change positions.',t:['Combination sleepers','Side & back sleepers','Balanced comfort'],u:'/mattresses/medium/'},
+  {n:'Medium Firm',img:'mfirm',d:'Cushioning with less sink. A steadier feel helps keep your hips from settling too deeply.',t:['Back sleepers','Stomach sleepers','Less sink'],u:'/mattresses/firm/'},
+  {n:'Firm',img:'firm',d:'A stable, level feel. This surface gives very little under your midsection.',t:['Stomach sleepers','Heavier bodies','Minimal sink'],u:'/mattresses/extra-firm/'}];
+ const P={
+  side:{eye:'Side sleepers',who:'a side sleeper',start:1,range:[0,2],img:'mplush',tag:'Medium Plush',head:'Start with <em>Medium Plush</em>',
+   ticks:['Your shoulder and hip sink in just enough','Your waist stays supported, so your spine stays straight'],w:[[0,1],[1,2],[2,3]]},
+  back:{eye:'Back sleepers',who:'a back sleeper',start:3,range:[2,3],img:'mfirm',tag:'Medium Firm',head:'Start with <em>Medium Firm</em>',
+   ticks:['Your hips settle in slightly','Your lower back keeps its natural curve'],w:[[1,2],[2,3],[3,4]]},
+  stomach:{eye:'Stomach sleepers',who:'a stomach sleeper',start:4,range:[3,4],img:'firm',tag:'Firm',head:'Start with <em>Firm</em>',
+   ticks:['Keeps your middle from dipping too far','Pressure at your ribs or hips? Compare Medium Firm'],w:[[2,3],[3,4],[4,4]]},
+  combo:{eye:'A mix of positions',who:'a combination sleeper',start:2.5,range:[2,3],img:'medium',tag:'Medium',head:'Try <em>Medium</em> to <em>Medium Firm</em>',
+   ticks:['Easy to roll from one position to the next','Mostly in one position? Start with that one'],w:[[1,2],[2,3],[3,4]]}};
+ const WL=['under 130 lb','between 130 and 230 lb','over 230 lb'];
+ const S={pos:'side',w:-1,touched:false,cmp:false};
+
+ // scale dots and labels
+ $$('.dots').forEach(d=>d.outerHTML=L.map((l,k)=>`<i class="dot" style="left:${k*25}%"></i><span class="lab" style="left:${k*25}%">${l.n}</span>`).join(''));
+ const band=(el,[a,b])=>{el.style.left=(a*25-1.5)+'%';el.style.width=((b-a)*25+3)+'%';};
+ const range=()=>S.w>=0?P[S.pos].w[S.w]:P[S.pos].range;
+ const pick=()=>{const [a,b]=range(),s=P[S.pos].start;return Math.abs(a-s)<=Math.abs(b-s)?a:b;};
+ const other=k=>{const [a,b]=range();return a!==b?(k===a?b:a):(k>0?k-1:k+1);};
+ const rangeTxt=([a,b])=>a===b?`<b>${L[a].n}</b>`:`<b>${L[a].n}</b> to <b>${L[b].n}</b>`;
+
+ function fillPos(){const p=P[S.pos];$('#pImg').src=`img/luna_c_${p.img}.webp`;$('#pImg').alt=`Luna on a ${p.tag} mattress`;$('#pTag').textContent=p.tag;
+  $('#pEye').textContent=p.eye;$('#pHead').innerHTML=p.head;$('#pTicks').innerHTML=p.ticks.map((t,k)=>`<li class="up" data-at="${.8+k*.3}"><i></i>${t}</li>`).join('');
+  band($('#pBand'),p.range);$('#pPin').style.left=(p.start*25)+'%';}
+ function fillBuild(){$$('.chip').forEach(c=>c.setAttribute('aria-pressed',S.touched&&+c.dataset.w===S.w));
+  const rg=range();band($('#bBand'),rg);
+  $('#bRes').innerHTML=S.touched&&S.w>=0?`Try ${rangeTxt(rg)}`:`As ${P[S.pos].who}: ${rangeTxt(rg)}`;}
+ function fillResult(swap){const base=pick(),k=S.cmp?other(base):base,o=S.cmp?base:other(base),l=L[k],p=P[S.pos];
+  $('#rImg').src=`img/luna_c_${l.img}.webp`;$('#rImg').alt=`Luna on a ${l.n} mattress`;$('#rTag').textContent=l.n;
+  $('#rHead').innerHTML=S.cmp?`Compare <em>${l.n}</em>`:`Luna recommends <em>${l.n}</em>`;
+  $('#rEye').textContent=`Your match · ${p.eye.replace(/s$/,'')}${S.w>=0?', '+WL[S.w]:''}`;
+  $('#rBody').textContent=`${l.d} Compare ${L[o].n} if you'd like ${o<k?'more':'less'} sink.`;
+  $('#rTags').innerHTML=l.t.map(t=>`<span>${t}</span>`).join('');
+  $('#rShop').innerHTML=`Shop ${l.n} <span class="ar">→</span>`;$('#rShop').href=SW+l.u;
+  $('#rCmp').textContent=S.cmp?`Back to ${L[o].n}`:`Compare ${L[o].n}`;
+  band($('#rBand'),range());$('#rPin').style.left=(k*25)+'%';$('#rPin b').textContent=S.cmp?'Comparing':"Luna's pick";
+  if(swap)['#rImg','#rHead','#rBody','#rTags','#rTag'].forEach(s=>{const e=$(s);e.classList.remove('swap');void e.offsetWidth;e.classList.add('swap');});}
+
+ // navigation
+ const STEP={intro:0,terms:0,how:1,pos:1,build:2,test:3,result:4};
+ const hist=[];let cur=null;
+ function show(id,push=true){
+  if(id==='intro'){hist.length=0;S.w=-1;S.touched=false;push=false;}
+  if(id==='pos')fillPos();if(id==='build')fillBuild();if(id==='result'){S.cmp=false;fillResult();}
+  if(cur&&push)hist.push(cur);
+  $$('.sc').forEach(s=>s.classList.remove('on'));
+  const sc=$('#'+id);void sc.offsetWidth;
+  sc.querySelectorAll('[data-at]').forEach(e=>e.style.animationDelay=e.dataset.at+'s');
+  sc.classList.add('on');cur=id;if(typeof say==='function')say(voKey(id));
+  $('#hud').classList.toggle('off',id==='intro');
+  $$('.steps span').forEach(s=>{const n=+s.dataset.st;s.className=n===STEP[id]?'cur':n<STEP[id]?'done':'';});}
+ window.lunaShow=show;
+ const au=new Audio();let sound=true;
+ function say(key){au.pause();if(!sound||!key)return;au.src=`vo/${key}.mp3`;au.currentTime=0;setTimeout(()=>{if(au.src.endsWith(key+'.mp3'))au.play().catch(()=>{});},450);}
+ $('#snd').onclick=()=>{sound=!sound;$('#snd').textContent=sound?'🔊 Sound on':'🔇 Sound off';$('#snd').setAttribute('aria-pressed',sound);if(!sound)au.pause();else say(voKey(cur));};
+function setSound(v){sound=v;$('#snd').textContent=sound?'🔊 Sound on':'🔇 Sound off';$('#snd').setAttribute('aria-pressed',sound);if(!sound)au.pause();document.querySelectorAll('[data-snd]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.snd==='1')===sound))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-snd]');if(b)setSound(b.dataset.snd==='1')},true);
+ const voKey=id=>({terms:'terms',how:'how',pos:'pos_'+S.pos,build:'build',test:'test',result:'res'+pick()})[id];
+ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){show(g.dataset.go);return;}
+  const t=e.target.closest('[data-pos]');if(t){S.pos=t.dataset.pos;S.w=-1;S.touched=false;show('pos');return;}
+  const c=e.target.closest('.chip');if(c){S.w=+c.dataset.w;S.touched=true;fillBuild();return;}
+  if(e.target.closest('#rCmp')){S.cmp=!S.cmp;fillResult(true);}});
+ $('#back').onclick=()=>{if(hist.length)show(hist.pop(),false);};
+ document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'&&hist.length)show(hist.pop(),false);
+  if(e.key==='ArrowRight'){const b=$('#'+cur+' .cta[data-go]');if(b)b.click();}});
+
+ const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform=`scale(${k})`;};
+ addEventListener('resize',fit);fit();
+ show('intro',false);
+})();
+</script>
+<script>
+/* comfort vs support: a kettlebell drops in; the comfort layers give way around it (downward force),
+   then the support core pushes back up from the bottom */
+(function(){
+ const svg=document.getElementById('csBell');if(!svg)return;
+ const NS='http://www.w3.org/2000/svg',reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const W=700,L=30,R=670,TOP=300,CL=80,SL=100,BOT=TOP+CL+SL,CX=372;
+ const t1=document.getElementById('csT1'),t2=document.getElementById('csT2');
+ const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+ const shape=(x,w)=>Math.exp(-Math.pow(Math.abs(x-CX)/w,3.2));
+ // mattress
+ el('rect',{x:L,y:TOP-6,width:R-L,height:BOT-TOP+6,rx:20,fill:'#e7ecf4'});
+ const core=el('path',{fill:'#3a5684'});
+ const coils=el('g',{fill:'none','stroke-width':5,'stroke-linecap':'round','stroke-linejoin':'round'});
+ const coilP=[];for(let x=L+42;x<=R-30;x+=52)coilP.push([x,el('path',{},coils)]);
+ const up=el('g',{});const ups=[-156,-78,0,78,156].map(o=>{const g=el('g',{},up);el('path',{d:'M0 22 L0 -24 M-14 -10 L0 -25 L14 -10',stroke:'#2fbf71','stroke-width':8,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},g);return[o,g]});
+ const comfort=el('path',{fill:'#bfe0f5'});
+ const cline=el('path',{fill:'none',stroke:'#5fb2e3','stroke-width':4});
+ const dn=el('g',{});const dns=[-112,112].map(o=>{const g=el('g',{},dn);el('path',{d:'M0 -14 L0 14 M-10 4 L0 15 L10 4',stroke:'#e5532d','stroke-width':6,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},g);return[o,g]});
+ const tag1=el('text',{x:L+16,y:TOP+CL/2+8,'font-size':19,'font-weight':700,fill:'#1d6fa3'});tag1.textContent='Comfort layers';
+ const tag2bg=el('rect',{x:L+6,y:BOT-42,width:136,height:34,rx:10,fill:'#27446e'});const tag2=el('text',{x:L+16,y:BOT-16,'font-size':19,'font-weight':700,fill:'#fff'});tag2.textContent='Support core';
+ // kettlebell, drawn around its base point (0,0)
+ const bell=el('g',{});
+ el('path',{d:'M-50 -112 C-62 -196 62 -196 50 -112',fill:'none',stroke:'#2a3446','stroke-width':24,'stroke-linecap':'round'},bell);
+ el('path',{d:'M-47.3 0 A78 78 0 1 1 47.3 0 Z',fill:'#2f3b52'},bell);
+ el('path',{d:'M-46 -96 A60 60 0 0 1 4 -122',fill:'none',stroke:'#58688a','stroke-width':9,'stroke-linecap':'round'},bell);
+ el('rect',{x:-50,y:-6,width:100,height:8,rx:3,fill:'#222b3b'},bell);
+ const kg=el('text',{x:0,y:-46,'text-anchor':'middle','font-size':24,'font-weight':700,fill:'#f4b928'},bell);kg.textContent='YOU';
+ const big=el('g',{});el('path',{d:'M0 -40 L0 34 M-22 12 L0 36 L22 12',stroke:'#e5532d','stroke-width':11,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},big);
+ const lab=el('text',{x:W/2,y:30,'text-anchor':'middle','font-size':25,'font-weight':700,fill:'#1d4470'});
+ const lab2=el('text',{x:W/2,y:60,'text-anchor':'middle','font-size':19,'font-weight':500,fill:'#5d6f8a'});
+ const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,cl=(v)=>Math.max(0,Math.min(1,v));
+ function frame(t){
+  // .00-.14 drop in · .14-.34 comfort gives way · .34-.50 hold · .50-.64 support pushes back · .64-.86 hold · .86-1 lift off
+  let drop=0,d=0,p=0;
+  if(t<.14){drop=1-ease(t/.14)}
+  else if(t<.86){d=ease(cl((t-.14)/.2));p=ease(cl((t-.5)/.14))}
+  else{const k=ease((t-.86)/.14);drop=k;d=1-k;p=1-k}
+  const D=40*d-14*p*d, C=16*d-12*p*d; // comfort sink, core sink
+  const sy=x=>TOP+D*shape(x,58), cy=x=>TOP+CL+C*shape(x,120);
+  let top='',ct='',bot='';
+  for(let x=L;x<=R;x+=6){top+=(x==L?'M':'L')+x+' '+sy(x).toFixed(1)+' ';ct+=(x==L?'M':'L')+x+' '+cy(x).toFixed(1)+' '}
+  for(let x=R;x>=L;x-=6)bot+='L'+x+' '+cy(x).toFixed(1)+' ';
+  comfort.setAttribute('d',top+bot+'Z');cline.setAttribute('d',top);
+  core.setAttribute('d',ct+'L'+R+' '+BOT+' L'+L+' '+BOT+' Z');
+  const glow=p>.05;
+  core.setAttribute('fill',glow?'#27446e':'#3a5684');
+  coils.setAttribute('stroke',glow?'#f4b928':'#7f93b8');
+  coilP.forEach(([x,q])=>{const y0=cy(x)+9,y1=BOT-9,h=y1-y0;let dd='M'+x+' '+y1;for(let i=1;i<=10;i++)dd+=' L'+(x+(i%2?-12:12))+' '+(y1-h*i/10).toFixed(1);q.setAttribute('d',dd)});
+  const by=sy(CX)-drop*170;
+  bell.setAttribute('transform',`translate(${CX} ${by.toFixed(1)}) scale(.85)`);
+  big.setAttribute('transform',`translate(${CX} ${(by-205).toFixed(1)})`);
+  big.style.opacity=(cl(t/.1)*(1-p)*(t<.86?1:0)).toFixed(2);
+  dn.style.opacity=(d*(1-p)).toFixed(2);
+  dns.forEach(([o,g])=>g.setAttribute('transform',`translate(${CX+o} ${(sy(CX+o)+CL/2-8).toFixed(1)})`));
+  up.style.opacity=(p*(t<.86?1:1-(t-.86)/.14)).toFixed(2);
+  const bob=Math.sin(t*Math.PI*14)*4*p;
+  ups.forEach(([o,g])=>g.setAttribute('transform',`translate(${CX+o} ${(BOT-40-bob-Math.abs(o)/10).toFixed(1)})`));
+  tag1.setAttribute('fill',p>.05?'#8a9bb4':'#1d6fa3');
+  let a,b2;
+  if(t<.14){a='Add some weight…';b2=''}
+  else if(p<.05){a='Comfort layers give way';b2='The top cushions sink and shape around it'}
+  else {a='Support pushes back up';b2='The core holds it up so nothing sags'}
+  if(lab.textContent!==a)lab.textContent=a;if(lab2.textContent!==b2)lab2.textContent=b2;
+  t1&&t1.classList.toggle('on',t>=.14&&p<.05&&t<.86);t2&&t2.classList.toggle('on',p>=.05&&t<.86);
+ }
+ const P=6500,t0=performance.now();
+ function loop(now){frame(reduce?.75:((now-t0)%P)/P);if(!reduce)requestAnimationFrame(loop)}
+ requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
