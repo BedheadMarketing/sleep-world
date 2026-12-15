@@ -1540,5 +1540,6 @@ $('#sform').onsubmit=e=>{e.preventDefault();toast('Searching sleepworld.com for 
  new IntersectionObserver(e=>{if(e[0].isIntersecting&&!user&&!t){set(ks[i]);t=setInterval(()=>{if(user)return clearInterval(t);i=(i+1)%ks.length;set(ks[i])},3200)}else if(!e[0].isIntersecting&&t){clearInterval(t);t=null}},{threshold:.35}).observe(el)}}
 </script>
 <script>(function(){const e=document.getElementById('exclusives');if(!e)return;let q=0;const f=()=>{q=0;const r=e.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;e.style.setProperty('--exy',(-(r.top)*0.35).toFixed(1)+'px')};addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});f()})();</script>
+<script src="js/demo.js"></script>
 </body>
 </html>
