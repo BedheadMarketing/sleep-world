@@ -757,7 +757,13 @@ html{scroll-padding-top:calc(var(--hh,120px) + 74px)}
 @keyframes hxGlow{0%{opacity:.55;transform:translate(-50%,-50%) scale(.92)}100%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
 .hx-in{padding-top:18px}
 .hx .sx-crumb{margin-bottom:10px;text-align:center}
-.hx-stage{max-width:1040px;margin:0 auto;text-align:center}
+.hx-stage{max-width:1180px;margin:0 auto;text-align:center;display:flex;align-items:center;justify-content:center;gap:24px}
+.hx-copy{flex:1 1 auto;min-width:0;max-width:760px}
+.hx-l3{position:relative;flex:0 0 clamp(300px,32vw,460px);height:clamp(380px,40vw,560px);margin:-20px -30px -40px 0}
+.hx-l3 img,.hx-l3 canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.hx-l3 img{filter:drop-shadow(0 18px 30px rgba(0,0,0,.35));transition:opacity .4s}
+.hx-l3 canvas{opacity:0;transition:opacity .5s}.hx-l3.ready canvas{opacity:1}.hx-l3.ready img{opacity:0}
+.hx-l3:after{content:'';position:absolute;left:18%;right:18%;bottom:2%;height:22px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.4),transparent 70%);z-index:-1}
 .hx-copy{text-align:center}
 .hx-kick{margin:0;font-weight:700;font-size:clamp(16px,2.1vw,30px);letter-spacing:.3em;white-space:nowrap;text-transform:uppercase;padding-left:.32em}
 .hx-rule{display:flex;align-items:center;gap:14px;max-width:620px;margin:8px auto 0}
@@ -792,7 +798,7 @@ html{scroll-padding-top:calc(var(--hh,120px) + 74px)}
 .hx-track a:before{content:"★";color:var(--sale);margin-right:6px}
 @keyframes hxRun{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.hx-tw,.hx-tw:after,.hx-glow,.hx-luna,.hx-track{animation:none}}
-@media (max-width:900px){.hx-ways{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.hx-ways{grid-template-columns:1fr 1fr}.hx-stage{flex-direction:column;gap:0}.hx-l3{order:-1;flex:none;width:210px;height:220px;margin:-8px auto 2px}}
 @media (max-width:600px){.hx-way{padding:12px 10px 14px}.hx-kick{font-size:14px;letter-spacing:.2em}.hx-num,.hx-off{font-size:64px}.hx-up{font-size:19px}.hx-rule img{height:22px}.hx-clock{padding:10px;gap:8px}.hx-ways{gap:10px}.hx-way em{display:none}.hx-way b{font-size:16px}.hx-way span{display:none}.hx-ask{margin-top:24px}}
 /* sticky navigator */
 .sx-nav{position:sticky;top:var(--hh,0px);z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 6px 18px rgba(19,46,77,.06)}
@@ -957,6 +963,7 @@ html{scroll-padding-top:calc(var(--hh,120px) + 74px)}
     <h1 class="hx-big"><span class="hx-up">Up<br>to</span><span class="hx-num">40%</span><span class="hx-off">Off</span></h1>
     <p class="hx-sub">54 mattresses from 11 top brands. Queens from <b>$199.99</b>, and save up to <b>$825</b>.</p>
    </div>
+   <div class="hx-l3" aria-hidden="true"><img src="img/luna_wave.webp" alt=""><canvas></canvas></div>
   </div>
   <p class="hx-ask">How do you want to save?</p>
   <div class="hx-ways">
@@ -968,6 +975,42 @@ html{scroll-padding-top:calc(var(--hh,120px) + 74px)}
  </div>
  <div class="hx-tick" aria-label="Deals right now"><div class="hx-track" id="tick"></div></div>
 </section>
+<script>
+/* Hero 3D Luna: large, follows the cursor */
+(function(){const box=document.querySelector('.hx-l3');if(!box||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function go(){const T=window.THREE;if(!T||!T.GLTFLoader)return;const cv=box.querySelector('canvas');let r;
+ try{r=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){return}if(!r.getContext())return;
+ r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.outputEncoding=T.sRGBEncoding;
+ const scene=new T.Scene(),cam=new T.PerspectiveCamera(24,1,.1,40);
+ scene.add(new T.HemisphereLight(0xffffff,0x6f84a8,1.15));const key=new T.DirectionalLight(0xffffff,1.5);key.position.set(1.5,2,3);scene.add(key);const rim=new T.DirectionalLight(0xf4d58a,1);rim.position.set(-2,1,-2);scene.add(rim);
+ const rig=new T.Group();scene.add(rig);const eyeNodes=[];let eyeR=0,mixer=null,act=null,ready=false,H=1;const clock=new T.Clock();
+ lunaKit().then(buf=>new T.GLTFLoader().parse(buf.slice(0),'',g=>{window.lunaTint&&lunaTint(g.scene);const m=g.scene,bb=new T.Box3().setFromObject(m),c=bb.getCenter(new T.Vector3()),sz=bb.getSize(new T.Vector3());
+  m.position.sub(c);rig.add(m);H=Math.max(sz.y,sz.x*1.1);size();
+  if(g.animations&&g.animations.length){mixer=new T.AnimationMixer(m);act=mixer.clipAction(g.animations[0]);act.setLoop(T.LoopOnce);act.clampWhenFinished=true;act.play()}
+  m.traverse(o=>{if(/pupil|glint/i.test(o.name))eyeNodes.push({o,p:o.position.clone()});if(/sclera/i.test(o.name)&&!eyeR){const s=new T.Box3().setFromObject(o).getSize(new T.Vector3());eyeR=Math.max(s.x,s.y)/2}});
+  ready=true;box.classList.add('ready')},()=>{})).catch(()=>{});
+ function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;r.setSize(w,h,false);cam.aspect=w/h;const fit=H*1.12/2/Math.tan(cam.fov*Math.PI/360);cam.position.set(0,0,Math.max(fit,fit/cam.aspect*.9));cam.lookAt(0,0,0);cam.updateProjectionMatrix()}
+ new ResizeObserver(size).observe(cv);size();
+ let px=null,py=null,last=0,yaw=-.35,pitch=0,vis=true;
+ addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;last=performance.now()},{passive:true});
+ document.addEventListener('pointerleave',()=>{px=null});
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(box);
+ box.style.pointerEvents='auto';box.style.cursor='pointer';box.addEventListener('click',()=>{if(act){act.reset();act.play()}});
+ function aim(){if(px===null||performance.now()-last>4000){yaw=-.35;pitch=0;return}
+  const b=cv.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height*.4;
+  const dx=(px-cx)/Math.max(360,innerWidth*.5),dy=(py-cy)/Math.max(320,innerHeight*.6);
+  yaw=Math.max(-.85,Math.min(.6,dx*1.2));pitch=Math.max(-.42,Math.min(.32,dy*.7))}
+ const tv=new T.Vector3(),off=new T.Vector3();
+ function eyes(){if(!eyeNodes.length)return;const k=eyeR*.22,ox=Math.max(-1,Math.min(1,(yaw+.25)/.6)),oy=Math.max(-1,Math.min(1,-pitch/.35));
+  rig.updateMatrixWorld(true);for(const e of eyeNodes){const par=e.o.parent;tv.copy(e.p);par.localToWorld(tv);off.set(ox*k,oy*k,0).applyQuaternion(rig.quaternion);tv.add(off);e.o.position.copy(par.worldToLocal(tv))}}
+ rig.rotation.y=yaw;
+ (function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05);if(!ready||document.hidden||!vis)return;
+  if(mixer)mixer.update(dt);rig.position.y=Math.sin(clock.elapsedTime*1.4)*H*.012;aim();rig.rotation.y+=(yaw-rig.rotation.y)*.08;rig.rotation.x+=(pitch-rig.rotation.x)*.08;eyes();r.render(scene,cam)})();
+ window.__heroLuna={get ready(){return ready},aim:(x,y)=>{px=x;py=y;last=performance.now()}}}
+function wait(n){if(window.lunaKit)window.lunaKit().then(go).catch(()=>{});else if(n<40)setTimeout(()=>wait(n+1),150)}
+if(document.readyState==='complete')wait(0);else addEventListener('load',()=>wait(0))})();
+</script>
+
 
 <nav class="sx-nav" aria-label="Sale sections">
  <div class="w">
