@@ -1,6 +1,6 @@
-/* Demo mode: guided walkthrough of what's new on the homepage. Prepared by Bedhead. */
+/* Demo mode: guided walkthrough of what's new on the homepage and the Tempur-Adapt product page. Prepared by Bedhead. */
 (function(){
-const STEPS=[
+const HOME_STEPS=[
  {sel:'.promo',t:'Sale bar with a live countdown',c:8,
   why:'The current site mentions the sale in one place. We put the offer and a ticking countdown above everything, on every page.',
   matters:'A real deadline is one of the strongest nudges to buy now instead of "later". It also tells every visitor right away that there is a sale on.',
@@ -86,6 +86,84 @@ const STEPS=[
   matters:'Seeing other people buy reassures shoppers they’re making a good choice.',
   expect:'A lift in conversion, especially during the sale.'}
 ];
+const PDP_STEPS=[
+ {sel:'.buy .gal',t:'A gallery that opens in a real bedroom',c:7,
+  why:'The current page opens on a plain product shot and a generic video thumbnail. We lead with the Adapt in a styled bedroom, then show the comfort scale and the layers.',
+  matters:'Shoppers buy the picture of their own bedroom first. A real room makes a $1,500 mattress feel worth it before they read a word.',
+  expect:'More people scrolling past the first screen, and longer time on the page.'},
+ {sel:'.buy .price',t:'The price tells you why it’s a deal',c:10,
+  why:'The current page shows $1,539.30 with no comparison, so it looks like any other price. We anchor it to the current-generation Adapt Medium ($2,299) and show the savings, plus the 2 free pillows.',
+  matters:'A clearance price only works if people can see what they’re saving. Without the anchor, the best deal on the site looks ordinary.',
+  expect:'A higher add-to-cart rate on this page. This is the biggest lever we have here.'},
+ {sel:'.buy .cmini',t:'Comfort shown on one simple scale',c:8,
+  why:'The current SleepMatch graphic says “red = extra firm” on a Medium mattress. We show Medium on the same 5-level scale used across the site, with who it suits and a link to Luna’s comfort guide.',
+  matters:'“Will this feel right?” is the top reason people don’t buy a mattress online. A confusing firmness label makes them leave or go to a store.',
+  expect:'Fewer people leaving to compare, and more opening the comfort guide and then adding to cart.'},
+ {sel:'#sizes',t:'Starts on Queen, with correct sizes',c:7,
+  why:'The current page defaults to Twin XL (the cheapest, least-bought size) and lists Twin XL as 53″ × 80″. We start on Queen and fixed the dimensions.',
+  matters:'Queen is the most-bought size. Starting there shows the price most people will pay, and a wrong dimension costs trust.',
+  expect:'Fewer people changing sizes, and fewer questions about size.'},
+ {sel:'.buy .addon',t:'Add a base or a protector in one tap',c:8,
+  why:'Bases and protectors are now simple choices next to the price, each with a short reason. The protector shows that it unlocks 365 nights instead of the standard 120.',
+  matters:'Add-ons are where the margin is. Showing them at the moment of purchase, with a reason to buy, beats a separate page nobody visits.',
+  expect:'A higher average order value, and more protectors attached to mattress orders.'},
+ {sel:'#fnudge',t:'A progress bar to 0% financing',c:9,
+  why:'Wells Fargo 0% APR for 60 months only starts at $1,699, and the current page only says that in the fine print. The bar shows how close the cart is and what gets you there.',
+  matters:'A Queen is $1,539.30, just $160 short. Showing the gap turns financing into a reason to add a protector or a base.',
+  expect:'More orders over $1,699, more financing applications, and a higher average order value.'},
+ {sel:'.buy .cta',t:'Buy online, or try it in a store',c:9,
+  why:'Next to Add to cart there is now a second button to try it at the nearest store, with the store name filled in.',
+  matters:'Many Tempur-Pedic shoppers want to lie down first. If the page only offers online checkout, they leave to “think about it.” This keeps them with Sleepworld.',
+  expect:'More store visits from the website, and fewer visitors lost to other retailers.'},
+ {sel:'.buy .perks',t:'Delivery and guarantees you can trust',c:7,
+  why:'The current page shows a delivery date in the past (Dec 11) and says both “Arrives compressed and rolled” and “In a box: No.” We show tomorrow’s date, what’s included, the price guarantee and when clearance pricing ends.',
+  matters:'Mixed messages near the buy button make people doubt the whole page. Clear promises remove the last reasons to wait.',
+  expect:'Fewer people dropping off near the buy button.'},
+ {sel:'#jn',t:'A menu for the page that stays on screen',c:8,
+  why:'A bar that sticks to the top as you scroll. It jumps to each section and keeps the price and Add to cart in view. On phones the current sticky button is covered by pop-ups and chat widgets.',
+  matters:'Most people decide halfway down the page. The buy button should be there when they do.',
+  expect:'More add-to-carts from shoppers who scroll down the page.'},
+ {sel:'#why',t:'Why people love TEMPUR, in plain words',c:6,
+  why:'Three benefits in everyday language: pressure relief, a partner’s movement you don’t feel, and a cool-to-touch cover.',
+  matters:'Shoppers buy outcomes, not foam names. This answers “what’s in it for me?” in a few seconds.',
+  expect:'Better engagement with the page, and support for the add-to-cart rate.'},
+ {sel:'#fit',t:'“Is Medium right for you?”',c:8,
+  why:'Pick how you sleep and the page says whether Medium fits, who it’s great for, and when to look firmer.',
+  matters:'Being honest about who it isn’t for builds trust and cuts returns, which is a real cost on a mattress.',
+  expect:'More confident buyers, and fewer comfort returns and exchanges.'},
+ {sel:'#inside',t:'What’s inside, layer by layer',c:5,
+  why:'An interactive view of the three layers, each with one job explained in a sentence.',
+  matters:'It helps explain the price. Shoppers can see the materials they’re paying for.',
+  expect:'Answers a common question before it goes to chat or the phone.'},
+ {sel:'#deal',t:'Same Adapt feel. Hundreds less.',c:9,
+  why:'“Previous generation” sounds like “old” to shoppers. This side-by-side shows it matches the current Adapt on comfort, height, materials and cover, at a lower price while stock lasts.',
+  matters:'This turns the weakest-sounding thing about this product into its best reason to buy now.',
+  expect:'A higher conversion rate on clearance Tempur-Pedic models, and faster clearance of stock.'},
+ {sel:'.adjb',t:'Made for an adjustable base',c:6,
+  why:'A short section shows the mattress flexes with a base and what raising your head or legs can help with. It links to Luna’s adjustable base guide.',
+  matters:'An adjustable base is the biggest add-on in the store. Showing why it matters makes the upgrade feel useful, not pushy.',
+  expect:'More bases added to Adapt orders.'},
+ {sel:'#reviews',t:'Reviews that help people decide',c:8,
+  why:'The current page sorts reviews by Most Recent, so warranty complaints sit on top. We sort by Most helpful, add filters such as Couples, and show example store replies.',
+  matters:'Reviews are the most-read section on a mattress page. The first few set the tone, and a reply to a complaint shows that someone cares.',
+  expect:'More shoppers reading reviews and then adding to cart, and fewer leaving after a bad first review.'},
+ {sel:'#faq',t:'Questions answered for today',c:6,
+  why:'The current Q&A is five to six years old. We answer the real questions shoppers ask now, from “previous generation” to financing, with Ask Luna for anything else.',
+  matters:'Old answers make the page look neglected. Current answers handle objections before they become a call or a lost sale.',
+  expect:'Fewer support questions, and more confident buyers.'},
+ {sel:'.trybox',t:'Lie down on it first',c:8,
+  why:'A store block with the nearest store, today’s hours and directions, and an easy way to change store.',
+  matters:'Sleepworld’s 56 stores are an advantage online-only brands don’t have. Every product page should invite people in.',
+  expect:'More store visits and directions requests from product pages.'},
+ {sel:'.sib',t:'Compare before you leave',c:6,
+  why:'If Adapt Medium isn’t quite right, the page offers the closest options: the Hybrid, the current Adapt, and every Tempur-Pedic comfort level.',
+  matters:'A shopper who decides “not this one” should land on another Sleepworld product, not on Google.',
+  expect:'Fewer exits from this page, and more product views per visit.'}
+];
+const IS_PDP=!!document.querySelector('section.buy');
+const STEPS=IS_PDP?PDP_STEPS:HOME_STEPS;
+const TOP=IS_PDP?200:140;
+const PAGE=IS_PDP?'this product page':'the homepage';
 const css=`
 .dm-btn{position:absolute;top:5px;right:12px;z-index:400;display:inline-flex;align-items:center;gap:8px;background:#0f2742;color:#fff;border:2px solid #FFBB20;border-radius:999px;padding:6px 14px 6px 7px;font:700 13px/1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .2s}
 .dm-btn:hover{transform:translateY(-1px);background:#16365a}
@@ -107,8 +185,8 @@ body.dm-on .proof:not(.dm-keep){display:none}
 .dm-sec p{margin:0;font-size:14.5px;line-height:1.45;color:#2b3c52}
 .dm-nav{display:flex;align-items:center;gap:8px;margin-top:14px}
 .dm-dots{flex:1;height:4px;background:#e3e9f1;border-radius:2px;overflow:hidden}.dm-dots i{display:block;height:100%;background:#FFBB20;transition:width .4s}
-.dm-nav button{font:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:10px 18px;cursor:pointer;border:2px solid #1D436A;background:#fff;color:#1D436A}
-.dm-nav .nx{background:#1D436A;color:#fff}.dm-nav .nx:hover{background:#132e4d}
+.dm-nav button{white-space:nowrap;font:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:10px 18px;cursor:pointer;border:2px solid #1D436A;background:#fff;color:#1D436A}
+.dm-nav .nx{background:#1D436A;color:#fff}.dm-nav .ex{border-color:transparent!important;padding:10px 8px!important;color:#6b7c90!important}.dm-nav .nx:hover{background:#132e4d}
 .dm-nav button[disabled]{opacity:.35;cursor:default}
 .dm-intro p{font-size:15px;line-height:1.5;color:#2b3c52;margin:0 0 10px}
 .dm-kbd{font-size:12px;color:#8a99ab;margin-top:8px}
@@ -122,11 +200,11 @@ function start(){if(!hole)build();document.body.classList.add('dm-on');hole.styl
 function stop(){document.body.classList.remove('dm-on');if(hole){hole.style.display=card.style.display='none'}idx=-1;releaseProof()}
 function intro(){idx=-1;scrollTo({top:0,behavior:'smooth'});
  Object.assign(hole.style,{position:'fixed',left:'50%',top:'50%',width:'0px',height:'0px'});hole.classList.add('fx');
- card.innerHTML=`<div class="dm-top"><span>Demo mode</span><button class="dm-x" aria-label="Exit demo">×</button></div><h3>What’s new on the homepage</h3><div class="dm-intro"><p>We’ll walk through the ${STEPS.length} changes from the current sleepworld.com, one at a time.</p><p>For each one you’ll see why we did it, why it matters, what we expect it to do, and how critical it is on a scale of 1 to 10.</p></div><div class="dm-nav"><div class="dm-dots"><i style="width:0"></i></div><button class="nx" type="button">Start tour →</button></div><div class="dm-kbd">Tip: use the ← → arrow keys, Esc to exit.</div>`;
+ card.innerHTML=`<div class="dm-top"><span>Demo mode</span><button class="dm-x" aria-label="Exit demo">×</button></div><h3>${IS_PDP?'What’s new on the product page':'What’s new on the homepage'}</h3><div class="dm-intro"><p>${IS_PDP?'Using the Tempur-Adapt Medium as the example, we’ll':'We’ll'} walk through the ${STEPS.length} changes from the current sleepworld.com${IS_PDP?' product page':''}, one at a time.</p><p>For each one you’ll see why we did it, why it matters, what we expect it to do, and how critical it is on a scale of 1 to 10.</p></div><div class="dm-nav"><div class="dm-dots"><i style="width:0"></i></div><button class="nx" type="button">Start tour →</button></div><div class="dm-kbd">Tip: use the ← → arrow keys, Esc to exit.</div>`;
  place(null);wire()}
 function releaseProof(){if(proofHold){const p=document.getElementById('proof');if(p)p.classList.remove('on','dm-keep');proofHold=null}}
-function go(i){if(i<0)return intro();if(i>=STEPS.length)return done();idx=i;const s=STEPS[i];releaseProof();
- const el=document.querySelector(s.sel);if(!el){return go(i+(i>idx?1:1))}
+function go(i){if(i<0)return intro();if(i>=STEPS.length)return done();const dir=i<idx?-1:1;idx=i;const s=STEPS[i];releaseProof();
+ const el=document.querySelector(s.sel);if(!el||!el.getClientRects().length){return go(i+dir)}
  if(s.show==='proof'){if(window.__proofNow)window.__proofNow();const p=document.getElementById('proof');if(p){p.classList.add('on','dm-keep');proofHold=true}}
  const hi=s.c>=9;
  card.innerHTML=`<div class="dm-top"><span>Feature ${i+1} of ${STEPS.length}</span><button class="dm-x" aria-label="Exit demo">×</button></div>
@@ -141,7 +219,7 @@ function go(i){if(i<0)return intro();if(i>=STEPS.length)return done();idx=i;cons
  if(s.fixed){hole.classList.add('fx');const r=el.getBoundingClientRect();Object.assign(hole.style,{position:'fixed',left:r.left-pad+'px',top:r.top-pad+'px',width:r.width+pad*2+'px',height:r.height+pad*2+'px'});place(r);return}
  hole.classList.remove('fx');
  const r0=el.getBoundingClientRect(),y0=r0.top+scrollY,vh=innerHeight;
- const target=Math.max(0,r0.height+40<vh*.62?y0-Math.max(140,(vh*.62-r0.height)/2):y0-140);
+ const target=Math.max(0,r0.height+40<vh*.62?y0-Math.max(TOP,(vh*.62-r0.height)/2):y0-TOP);
  scrollTo({top:target,behavior:'smooth'});
  Object.assign(hole.style,{position:'absolute',left:r0.left+scrollX-pad+'px',top:y0-pad+'px',width:r0.width+pad*2+'px',height:r0.height+pad*2+'px'});
  setTimeout(()=>{if(idx!==i)return;const r=el.getBoundingClientRect();Object.assign(hole.style,{left:r.left+scrollX-pad+'px',top:r.top+scrollY-pad+'px',width:r.width+pad*2+'px',height:r.height+pad*2+'px'});place(r)},650);
@@ -156,10 +234,12 @@ function place(r){const vw=innerWidth,vh=innerHeight,cw=card.offsetWidth||440,ch
  if(r&&r.width>vw*.8&&vh-r.bottom<=ch+m*2&&r.top<=ch+m*2){left=vw-cw-m-8;top=Math.max(m,vh-ch-m)}
  card.style.top=Math.max(m,Math.min(top,vh-ch-m))+'px';card.style.left=left+'px'}
 function done(){idx=-1;releaseProof();Object.assign(hole.style,{position:'fixed',left:'50%',top:'50%',width:'0px',height:'0px'});hole.classList.add('fx');
- card.innerHTML=`<div class="dm-top"><span>Demo mode</span><button class="dm-x" aria-label="Exit demo">×</button></div><h3>That’s the tour</h3><div class="dm-intro"><p>${STEPS.length} changes, all aimed at one thing: helping more visitors find the right mattress and buy it, online or in a store.</p><p>Explore the page freely, or run the tour again any time from the Demo mode button.</p></div><div class="dm-nav"><button class="pv" type="button">← Back</button><div class="dm-dots"><i style="width:100%"></i></div><button class="nx" type="button">Exit demo</button></div>`;
+ const next=IS_PDP?`<p>Next, head back to the homepage, or explore this page freely.</p>`:`<p>Next up: the product page. We rebuilt the Tempur-Adapt Medium page the same way, and the tour continues there.</p>`;
+ card.innerHTML=`<div class="dm-top"><span>Demo mode</span><button class="dm-x" aria-label="Exit demo">×</button></div><h3>${IS_PDP?'That’s the product page':'That’s the homepage'}</h3><div class="dm-intro"><p>${STEPS.length} changes, all aimed at one thing: helping more visitors find the right mattress and buy it, online or in a store.</p>${next}</div><div class="dm-nav"><button class="pv" type="button">← Back</button><div class="dm-dots"><i style="width:100%"></i></div>${IS_PDP?'<button class="ex" type="button">Exit demo</button><button class="nx" type="button">Homepage →</button>':'<button class="ex" type="button">Exit demo</button><button class="nx" type="button">Product page tour →</button>'}</div>`;
  place(null);wire(true)}
 function wire(end){card.querySelector('.dm-x').onclick=stop;const pv=card.querySelector('.pv'),nx=card.querySelector('.nx');
- if(pv)pv.onclick=()=>end?go(STEPS.length-1):go(idx-1);if(nx)nx.onclick=()=>end?stop():go(idx+1);setTimeout(()=>nx&&nx.focus({preventScroll:true}),60)}
+ const ex=card.querySelector('.ex');if(ex)ex.onclick=stop;
+ if(pv)pv.onclick=()=>end?go(STEPS.length-1):go(idx-1);if(nx)nx.onclick=()=>end?(location.href=IS_PDP?'index.html':'tempur-adapt.html?demo'):go(idx+1);setTimeout(()=>nx&&nx.focus({preventScroll:true}),60)}
 btn.addEventListener('click',start);
 document.addEventListener('keydown',e=>{if(!document.body.classList.contains('dm-on'))return;
  if(e.key==='Escape'){stop()}else if(e.key==='ArrowRight'){e.preventDefault();card.querySelector('.nx').click()}else if(e.key==='ArrowLeft'){e.preventDefault();const p=card.querySelector('.pv');if(p)p.click()}});
