@@ -5,7 +5,8 @@
   var ROOT = me ? new URL('../', me).href : new URL('./', location.href).href;
   var MAP = [
     [/TEM-ADA-(3XM|5M|E6M)-MED/i, 'tempur-adapt.html'],
-    [/^\/sale\//, 'index.html#sale'],
+    [/^\/sale\/(bedding|furniture)-deals/, 'sale.html#more'],
+    [/^\/sale\//, 'sale.html'],
     [/^\/mattresses\/(twin|twin-xl|full|queen|king|eastern-king|cal-king\w*)\/?$/, 'index.html#sizes'],
     [/^\/mattresses\/(hybrid|memory-foam|innerspring|bed-in-box)\/?$/, 'index.html#best'],
     [/^\/mattresses\/[a-z-]+\/?$/, 'brands.html'],
