@@ -22,7 +22,7 @@ const HOME_STEPS=[
   matters:'Price, return and delivery worries are the top reasons people put off buying a mattress online. Answering them early builds trust.',
   expect:'Higher trust and conversion, especially from first-time visitors.'},
  {sel:'#sale',t:'Sale section that guides people to savings',c:10,
-  why:'Instead of a long list of products, the sale is organized by category and price point, with the countdown repeated.',
+  why:'Instead of a long list of products, the sale is organized by category and price point, with the countdown repeated. Every sale link now opens the new sale page.',
   matters:'The sale has to guide shoppers to savings by category, need and brand, not drop them into a list of every product. This is where the year’s biggest event gets shopped.',
   expect:'More sale revenue, and shoppers finding a deal in their budget faster.'},
  {sel:'#sizes',t:'Shop by size',c:6,
@@ -160,10 +160,61 @@ const PDP_STEPS=[
   matters:'A shopper who decides “not this one” should land on another Sleepworld product, not on Google.',
   expect:'Fewer exits from this page, and more product views per visit.'}
 ];
+const SALE_STEPS=[
+ {sel:'.sx-hero',t:'A sale page that sells the event',c:10,
+  why:'Clicking Sale on the current site drops shoppers into a list of 54 mattresses sorted by price, starting with a 4-inch foam mattress. We open with the offer, a ticking countdown, and the single biggest markdown in the sale.',
+  matters:'The first screen decides whether a shopper believes there is a real deal here. A plain product list says “nothing special”.',
+  expect:'Fewer people leaving the sale page right away, and more clicks into deals.'},
+ {sel:'.sx-nav',t:'Every way to shop the sale, one tap away',c:7,
+  why:'A sticky bar lets shoppers jump to biggest savings, budget, need, brand, most popular, the deal finder or bases and bedding, with the time left always showing.',
+  matters:'Different shoppers want different ways in. Nobody should have to scroll a list to find theirs.',
+  expect:'More shoppers reaching a deal that fits them, especially on phones.'},
+ {sel:'#biggest',t:'The biggest markdowns, ranked',c:9,
+  why:'Real queen prices ranked by dollars off (up to $825) or by percent off (up to 45%), with no more than two per brand so the range shows.',
+  matters:'The current page hides its best deals among 54 products. Ranking them puts the strongest reason to buy at the top.',
+  expect:'More clicks on high-ticket deals, and a higher average order value.'},
+ {sel:'#budget',t:'Shop by budget',c:9,
+  why:'Four queen price tiers, each with its deal count, starting price and standout deal.',
+  matters:'Budget is the first filter most mattress shoppers have in mind. Starting there makes the sale feel easy.',
+  expect:'Faster paths to a product page, and fewer exits from the sale.'},
+ {sel:'#needs',t:'Shop by how you sleep',c:8,
+  why:'Firmer support, softer feel, sleeps hot, pressure relief, couples, eco friendly, under $599 and top rated, each showing how many are on sale and the best discount.',
+  matters:'Shoppers think in problems (“I sleep hot”), not product names. This matches how they search.',
+  expect:'More engaged sale visitors and better-fit purchases, which means fewer returns.'},
+ {sel:'#brands',t:'The best deal from every brand',c:8,
+  why:'Each of the 11 brands in the sale shows its deepest markdown, lowest queen price and best deal.',
+  matters:'Many shoppers arrive loyal to a brand. They should see their brand’s best deal right away.',
+  expect:'Higher conversion from brand-led shoppers and brand-search traffic.'},
+ {sel:'#popular',t:'Shoppers’ favorites',c:7,
+  why:'The clearance mattresses ranked highest by the site’s own popularity sort.',
+  matters:'“What are other people buying?” is a top question. Popular picks reassure undecided shoppers.',
+  expect:'A lift in conversion among first-time visitors.'},
+ {sel:'#deals',t:'A deal finder, not a product list',c:9,
+  why:'Shoppers pick a budget, a need and a brand, and see the six best matches first, ranked by savings, with more on request.',
+  matters:'This replaces the all-products list with a guided shortlist, so nobody has to scroll through 54 mattresses.',
+  expect:'More product page views per visit, and a shorter path to buying.'},
+ {sel:'#tempur',t:'Tempur-Pedic clearance, anchored',c:8,
+  why:'The clearance TEMPUR-Adapt queen ($1,539.30) shown next to the newest Adapt ($2,299), linking to the redesigned product page.',
+  matters:'It’s the best Tempur-Pedic value in the store, but today it isn’t even on the sale page.',
+  expect:'More Tempur-Pedic clearance sales.'},
+ {sel:'#more',t:'Finish the bed while it’s on sale',c:7,
+  why:'Adjustable bases (up to 46% off), bedding and beds from the sale, with real prices.',
+  matters:'Bases and bedding are the easiest way to grow each order. The current sale page shows mattresses only.',
+  expect:'More bases and bedding added to mattress orders.'},
+ {sel:'#fin',t:'Financing with real monthly payments',c:8,
+  why:'0% APR for up to 60 months, shown as monthly amounts on real sale mattresses, and on every deal card of $1,699 or more.',
+  matters:'Seeing “$54.92 a month” makes a $3,295 mattress feel within reach.',
+  expect:'More shoppers trading up to premium mattresses.'},
+ {sel:'.sx-close',t:'A last call with the deadline',c:7,
+  why:'The page closes with the countdown again, the guarantees, and two clear next steps: find my deal, or try them in a store.',
+  matters:'Shoppers who scroll to the bottom are still deciding. The deadline gives them a reason to decide now.',
+  expect:'More conversions in the final days of the sale.'}
+];
 const IS_PDP=!!document.querySelector('section.buy');
-const STEPS=IS_PDP?PDP_STEPS:HOME_STEPS;
-const TOP=IS_PDP?200:140;
-const PAGE=IS_PDP?'this product page':'the homepage';
+const IS_SALE=!IS_PDP&&!!document.getElementById('bigGrid');
+const STEPS=IS_PDP?PDP_STEPS:IS_SALE?SALE_STEPS:HOME_STEPS;
+const TOP=IS_PDP?200:IS_SALE?210:140;
+const PAGE=IS_PDP?'this product page':IS_SALE?'the sale page':'the homepage';
 const css=`
 .dm-btn{position:absolute;top:5px;right:12px;z-index:400;display:inline-flex;align-items:center;gap:8px;background:#0f2742;color:#fff;border:2px solid #FFBB20;border-radius:999px;padding:6px 14px 6px 7px;font:700 13px/1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .2s}
 .dm-btn:hover{transform:translateY(-1px);background:#16365a}
@@ -200,7 +251,7 @@ function start(){if(!hole)build();document.body.classList.add('dm-on');hole.styl
 function stop(){document.body.classList.remove('dm-on');if(hole){hole.style.display=card.style.display='none'}idx=-1;releaseProof()}
 function intro(){idx=-1;scrollTo({top:0,behavior:'smooth'});
  Object.assign(hole.style,{position:'fixed',left:'50%',top:'50%',width:'0px',height:'0px'});hole.classList.add('fx');
- card.innerHTML=`<div class="dm-top"><span>Demo mode</span><button class="dm-x" aria-label="Exit demo">×</button></div><h3>${IS_PDP?'What’s new on the product page':'What’s new on the homepage'}</h3><div class="dm-intro"><p>${IS_PDP?'Using the Tempur-Adapt Medium as the example, we’ll':'We’ll'} walk through the ${STEPS.length} changes from the current sleepworld.com${IS_PDP?' product page':''}, one at a time.</p><p>For each one you’ll see why we did it, why it matters, what we expect it to do, and how critical it is on a scale of 1 to 10.</p></div><div class="dm-nav"><div class="dm-dots"><i style="width:0"></i></div><button class="nx" type="button">Start tour →</button></div><div class="dm-kbd">Tip: use the ← → arrow keys, Esc to exit.</div>`;
+ card.innerHTML=`<div class="dm-top"><span>Demo mode</span><button class="dm-x" aria-label="Exit demo">×</button></div><h3>${IS_PDP?'What’s new on the product page':IS_SALE?'What’s new on the sale page':'What’s new on the homepage'}</h3><div class="dm-intro"><p>${IS_PDP?'Using the Tempur-Adapt Medium as the example, we’ll':'We’ll'} walk through the ${STEPS.length} changes from the current sleepworld.com${IS_PDP?' product page':IS_SALE?' sale page':''}, one at a time.</p><p>For each one you’ll see why we did it, why it matters, what we expect it to do, and how critical it is on a scale of 1 to 10.</p></div><div class="dm-nav"><div class="dm-dots"><i style="width:0"></i></div><button class="nx" type="button">Start tour →</button></div><div class="dm-kbd">Tip: use the ← → arrow keys, Esc to exit.</div>`;
  place(null);wire()}
 function releaseProof(){if(proofHold){const p=document.getElementById('proof');if(p)p.classList.remove('on','dm-keep');proofHold=null}}
 function go(i){if(i<0)return intro();if(i>=STEPS.length)return done();const dir=i<idx?-1:1;idx=i;const s=STEPS[i];releaseProof();
@@ -234,12 +285,12 @@ function place(r){const vw=innerWidth,vh=innerHeight,cw=card.offsetWidth||440,ch
  if(r&&r.width>vw*.8&&vh-r.bottom<=ch+m*2&&r.top<=ch+m*2){left=vw-cw-m-8;top=Math.max(m,vh-ch-m)}
  card.style.top=Math.max(m,Math.min(top,vh-ch-m))+'px';card.style.left=left+'px'}
 function done(){idx=-1;releaseProof();Object.assign(hole.style,{position:'fixed',left:'50%',top:'50%',width:'0px',height:'0px'});hole.classList.add('fx');
- const next=IS_PDP?`<p>Next, head back to the homepage, or explore this page freely.</p>`:`<p>Next up: the product page. We rebuilt the Tempur-Adapt Medium page the same way, and the tour continues there.</p>`;
- card.innerHTML=`<div class="dm-top"><span>Demo mode</span><button class="dm-x" aria-label="Exit demo">×</button></div><h3>${IS_PDP?'That’s the product page':'That’s the homepage'}</h3><div class="dm-intro"><p>${STEPS.length} changes, all aimed at one thing: helping more visitors find the right mattress and buy it, online or in a store.</p>${next}</div><div class="dm-nav"><button class="pv" type="button">← Back</button><div class="dm-dots"><i style="width:100%"></i></div>${IS_PDP?'<button class="ex" type="button">Exit demo</button><button class="nx" type="button">Homepage →</button>':'<button class="ex" type="button">Exit demo</button><button class="nx" type="button">Product page tour →</button>'}</div>`;
+ const next=IS_SALE?`<p>That’s the full tour. Head back to the homepage, or explore the sale freely.</p>`:IS_PDP?`<p>Next up: the sale page. Instead of a list of every product, it guides shoppers to savings, and the tour continues there.</p>`:`<p>Next up: the product page. We rebuilt the Tempur-Adapt Medium page the same way, and the tour continues there.</p>`;
+ card.innerHTML=`<div class="dm-top"><span>Demo mode</span><button class="dm-x" aria-label="Exit demo">×</button></div><h3>${IS_PDP?'That’s the product page':IS_SALE?'That’s the sale page':'That’s the homepage'}</h3><div class="dm-intro"><p>${STEPS.length} changes, all aimed at one thing: helping more visitors find the right mattress and buy it, online or in a store.</p>${next}</div><div class="dm-nav"><button class="pv" type="button">← Back</button><div class="dm-dots"><i style="width:100%"></i></div>${IS_SALE?'<button class="ex" type="button">Exit demo</button><button class="nx" type="button">Homepage →</button>':IS_PDP?'<button class="ex" type="button">Exit demo</button><button class="nx" type="button">Sale page tour →</button>':'<button class="ex" type="button">Exit demo</button><button class="nx" type="button">Product page tour →</button>'}</div>`;
  place(null);wire(true)}
 function wire(end){card.querySelector('.dm-x').onclick=stop;const pv=card.querySelector('.pv'),nx=card.querySelector('.nx');
  const ex=card.querySelector('.ex');if(ex)ex.onclick=stop;
- if(pv)pv.onclick=()=>end?go(STEPS.length-1):go(idx-1);if(nx)nx.onclick=()=>end?(location.href=IS_PDP?'index.html':'tempur-adapt.html?demo'):go(idx+1);setTimeout(()=>nx&&nx.focus({preventScroll:true}),60)}
+ if(pv)pv.onclick=()=>end?go(STEPS.length-1):go(idx-1);if(nx)nx.onclick=()=>end?(location.href=IS_SALE?'index.html':IS_PDP?'sale.html?demo':'tempur-adapt.html?demo'):go(idx+1);setTimeout(()=>nx&&nx.focus({preventScroll:true}),60)}
 btn.addEventListener('click',start);
 document.addEventListener('keydown',e=>{if(!document.body.classList.contains('dm-on'))return;
  if(e.key==='Escape'){stop()}else if(e.key==='ArrowRight'){e.preventDefault();card.querySelector('.nx').click()}else if(e.key==='ArrowLeft'){e.preventDefault();const p=card.querySelector('.pv');if(p)p.click()}});
