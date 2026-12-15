@@ -478,6 +478,30 @@ footer a:hover{color:#fff}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:120;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
 .credit{position:fixed;left:14px;bottom:14px;z-index:90;background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.12);border-radius:999px;font-size:12px;padding:6px 12px;font-weight:600}
+.proof{position:fixed;left:14px;bottom:56px;z-index:95;width:min(350px,calc(100vw - 28px));opacity:0;transform:translateY(16px) scale(.97);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.3,1.3,.5,1)}
+.proof.on{opacity:1;transform:none;pointer-events:auto}
+.proof .pin{display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);text-decoration:none;border-radius:18px;padding:10px 30px 10px 10px;box-shadow:0 14px 40px rgba(15,39,66,.22),0 0 0 1px rgba(15,39,66,.06)}
+.proof .pin:hover{box-shadow:0 16px 44px rgba(15,39,66,.28),0 0 0 2px var(--gold)}
+.proof .pim,.proof .pic{flex:none;width:62px;height:62px;border-radius:12px;overflow:hidden;display:grid;place-items:center;position:relative}
+.proof .pim img{width:100%;height:100%;object-fit:cover}
+.proof .pic{background:var(--navy);color:var(--gold)}.proof .pic svg{width:28px;height:28px}
+.proof .pic-live{background:#fff1ec;color:var(--sale)}
+.proof .pic-rev{background:#fff7e0;color:#e0a100}
+.proof .pdot{position:absolute;right:8px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--sale);animation:pping 1.6s infinite}
+@keyframes pping{0%{box-shadow:0 0 0 0 rgba(229,83,45,.55)}80%,100%{box-shadow:0 0 0 9px rgba(229,83,45,0)}}
+.proof .ptx{font-size:14px;line-height:1.35;color:#34465c;min-width:0}
+.proof .ptx b{color:var(--navy)}
+.proof .pwho,.proof .pnum{color:var(--ink)!important}
+.proof .pnum{font-size:15px}
+.proof small{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:5px;font-size:12px;color:#7a8a9e}
+.proof .pver{display:inline-flex;align-items:center;gap:4px;color:#1f8a4c;font-weight:600}.proof .pver svg{width:13px;height:13px}
+.proof .plive{color:var(--sale);font-weight:700}
+.proof .pstars{color:#e0a100;letter-spacing:1px}
+.proof .px{position:absolute;right:6px;top:6px;z-index:1;width:24px;height:24px;border:0;border-radius:50%;background:transparent;color:#9aa8b8;font-size:17px;line-height:1;cursor:pointer}
+.proof .px:hover{background:var(--soft);color:var(--ink)}
+@media(max-width:900px){.proof{bottom:126px;width:min(330px,calc(100vw - 110px))}.proof .pim,.proof .pic{width:52px;height:52px}.proof .ptx{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.proof{transition:opacity .2s}.proof .pdot{animation:none}}
+
 
 /* Ask Luna chat */
 .lchat{position:fixed;right:18px;bottom:18px;z-index:95;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:15px}
@@ -1176,6 +1200,36 @@ window.lunaKit=(()=>{let p;return()=>p||(p=new Promise((res,rej)=>{const sc=docu
  <button type="button" class="lc-btn" id="lcbtn" aria-label="Chat with Luna" aria-expanded="false"><img src="img/luna_wave.webp" alt=""><canvas aria-hidden="true"></canvas><span class="dot"></span><span class="lc-ask" aria-hidden="true">Ask Luna</span></button>
 </div>
 <div class="credit">Homepage concept · Prepared by Bedhead</div>
+<div class="proof" id="proof" role="status" aria-live="polite"><button class="px" type="button" aria-label="Dismiss">×</button><a class="pin" id="proofIn" href="#sale"></a></div>
+<script>(function(){
+const el=document.getElementById('proof'),inn=document.getElementById('proofIn');if(!el)return;
+const SW='https://www.sleepworld.com';
+const chk='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.5 8.2l2.3 2.2 4.7-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const F=[
+ {t:'buy',who:'Jessica in Fremont',what:'just bought the <b>Sealy Posturepedic Truett Firm</b>',img:'img/p_sealy.jpg',ago:'4 min ago',href:SW+'/sealy-posturepedic-truett-firm-mattress-12.5in/SEA-TRU-5M-FM-25.html'},
+ {t:'live',n:128,what:'people are shopping the <b>Year End Clearance</b> right now',href:'#sale'},
+ {t:'buy',who:'Marcus in San Jose',what:'just bought the <b>TEMPUR-Adapt Medium 11"</b>',img:'img/pdp/adapt_room.jpg',ago:'11 min ago',href:'tempur-adapt.html'},
+ {t:'visit',n:14,what:'people booked a <b>SleepMatch visit</b> in Livermore today',href:'#store'},
+ {t:'buy',who:'Priya in Walnut Creek',what:'just bought the <b>Helix Luxe Midnight Euro-Top</b>',img:'img/p_helix.jpg',ago:'23 min ago',href:SW+'/helix-luxe-midnight-medium-euro-top-mattress-13.5in/BRK-HLX-LUX-GTC-MID-3M-MET-25.html'},
+ {t:'rev',who:'David in Concord',what:'“The team made it easy. Best sleep I’ve had in years.”',ago:'Reviewed this week',href:'#revs'},
+ {t:'buy',who:'Ana in Sacramento',what:'just bought the <b>Avocado Green Hybrid Plush</b>',img:'img/p_avocado.jpg',ago:'38 min ago',href:SW+'/avocado-green-hybrid-plush-pillow-top-mattress-13in/AVO-GRN-HYB-3M-PT.html'}];
+const ic={live:'<span class="pdot"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4-3 5-3 9a3 3 0 006 0c0-1-.5-2-1-3 3 1 5 4 5 7a7 7 0 01-14 0c0-6 7-8 7-13z" fill="currentColor"/></svg>',
+ visit:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v8H4zM6 11V8a3 3 0 013-3h6a3 3 0 013 3v3M3 19h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+ rev:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z" fill="currentColor"/></svg>'};
+function html(f){
+ const media=f.img?`<span class="pim"><img src="${f.img}" alt=""></span>`:`<span class="pic pic-${f.t}">${ic[f.t]}</span>`;
+ const top=f.t==='buy'||f.t==='rev'?`<b class="pwho">${f.who}</b>`:`<b class="pnum">${f.n}</b>`;
+ const meta=f.t==='buy'?`<span class="pver">${chk}Verified purchase</span> · ${f.ago}`:f.t==='rev'?`<span class="pstars">★★★★★</span> · ${f.ago}`:f.t==='live'?'<span class="plive">Live</span> · Updated just now':'<span class="pver">'+chk+'Mancini’s Sleepworld</span> · Today';
+ return media+`<span class="ptx">${top} ${f.what}<small>${meta}</small></span>`}
+let i=0,tm,off=false;const SHOW=6500,GAP=9000;
+function show(){if(off)return;const f=F[i++%F.length];inn.innerHTML=html(f);inn.href=f.href;el.classList.add('on');tm=setTimeout(hide,SHOW)}
+function hide(){el.classList.remove('on');if(!off)tm=setTimeout(show,GAP)}
+el.addEventListener('mouseenter',()=>clearTimeout(tm));el.addEventListener('mouseleave',()=>{if(el.classList.contains('on')){clearTimeout(tm);tm=setTimeout(hide,2500)}});
+el.querySelector('.px').addEventListener('click',e=>{e.preventDefault();off=true;clearTimeout(tm);el.classList.remove('on')});
+window.__proofNow=show;
+tm=setTimeout(show,7000);
+})();</script>
+
 
 <script>
 {
