@@ -9,7 +9,7 @@ const STEPS=[
   why:'We added the shopper’s nearest store with today’s hours, a bigger search bar, and one-click links to financing and the phone number.',
   matters:'Most mattress buyers visit a store before buying. Showing the local store and hours up front connects the website to the showroom.',
   expect:'More store visits and calls from the site, and more people using search to go straight to what they want.'},
- {sel:'nav.main',t:'Clear menus with a sale countdown',c:8,
+ {sel:'nav.main',t:'Clear, visual menus',c:8,
   why:'Each menu opens a visual panel that lets people shop by size, comfort, brand or need, with a deal card in each. "Find your mattress" collects every guide in one place.',
   matters:'Shoppers who can’t find their path leave. Clear choices in the menu get them to the right products in fewer clicks.',
   expect:'Fewer visitors leaving from the homepage, and more people reaching product pages.'},
