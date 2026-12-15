@@ -756,8 +756,8 @@ html{scroll-padding-top:calc(var(--hh,120px) + 74px)}
 .hx-glow{position:absolute;z-index:-1;left:50%;top:44%;width:900px;height:520px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(244,185,40,.32),rgba(244,185,40,0));animation:hxGlow 4s ease-in-out infinite alternate}
 @keyframes hxGlow{0%{opacity:.55;transform:translate(-50%,-50%) scale(.92)}100%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
 .hx-in{padding-top:18px}
-.hx .sx-crumb{margin-bottom:6px}
-.hx-stage{display:grid;grid-template-columns:1fr auto;align-items:center;justify-content:center;gap:10px;max-width:1040px;margin:0 auto}
+.hx .sx-crumb{margin-bottom:10px;text-align:center}
+.hx-stage{max-width:1040px;margin:0 auto;text-align:center}
 .hx-copy{text-align:center}
 .hx-kick{margin:0;font-weight:700;font-size:clamp(16px,2.1vw,30px);letter-spacing:.3em;white-space:nowrap;text-transform:uppercase;padding-left:.32em}
 .hx-rule{display:flex;align-items:center;gap:14px;max-width:620px;margin:8px auto 0}
@@ -770,18 +770,18 @@ html{scroll-padding-top:calc(var(--hh,120px) + 74px)}
 .hx-big .hx-num,.hx-big .hx-off{background:linear-gradient(180deg,#ffd45c 0%,#f4b928 55%,#e09a0c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hx-sub{margin:10px auto 0;font-size:clamp(17px,1.7vw,21px);color:rgba(255,255,255,.9);max-width:46ch}
 .hx-sub b{color:#fff}
-.hx-clock{display:inline-flex;align-items:center;gap:14px;margin-top:18px;padding:10px 12px 10px 20px;border-radius:20px;background:rgba(229,83,45,.16);border:1.5px solid rgba(229,83,45,.6);flex-wrap:wrap;justify-content:center}
+.hx-clock{display:inline-flex;align-items:center;gap:14px;margin:4px 0 22px;padding:10px 12px 10px 20px;border-radius:20px;background:rgba(229,83,45,.16);border:1.5px solid rgba(229,83,45,.6);flex-wrap:wrap;justify-content:center}
 .hx-cl{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffb39b}
 .hx .sx-cd div{background:rgba(9,24,46,.55)}
 .hx-luna{width:clamp(150px,17vw,250px);filter:drop-shadow(0 18px 30px rgba(0,0,0,.4));animation:sxFloat 5s ease-in-out infinite;margin-left:-20px}
 .hx-ask{text-align:center;margin:26px 0 12px;font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75)}
 .hx-ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-bottom:30px}
-.hx-way{position:relative;display:flex;flex-direction:column;gap:2px;padding:16px 46px 16px 18px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(6px);transition:transform .2s,background .2s,border-color .2s}
+.hx-way{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:16px 18px 44px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(6px);transition:transform .2s,background .2s,border-color .2s}
 .hx-way:hover{transform:translateY(-4px);background:rgba(255,255,255,.14);border-color:var(--gold)}
 .hx-way small{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 .hx-way b{font-size:20px;line-height:1.2}
 .hx-way span{font-size:13.5px;color:rgba(255,255,255,.75)}
-.hx-way em{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:rgba(255,255,255,.12)}
+.hx-way em{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:rgba(255,255,255,.12)}
 .hx-way.hot{background:var(--gold);color:var(--deep);border-color:var(--gold)}
 .hx-way.hot small{color:var(--sale)}.hx-way.hot span{color:rgba(19,46,77,.8)}.hx-way.hot em{background:var(--deep);color:#fff}
 .hx-tick{background:var(--gold);color:var(--deep);overflow:hidden;white-space:nowrap;border-top:1px solid rgba(255,255,255,.25)}
@@ -792,8 +792,8 @@ html{scroll-padding-top:calc(var(--hh,120px) + 74px)}
 .hx-track a:before{content:"★";color:var(--sale);margin-right:6px}
 @keyframes hxRun{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.hx-tw,.hx-tw:after,.hx-glow,.hx-luna,.hx-track{animation:none}}
-@media (max-width:900px){.hx-stage{grid-template-columns:1fr}.hx-luna{position:absolute;right:8px;top:4px;width:110px;margin:0;opacity:.95}.hx-copy{padding-top:70px}.hx-ways{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.hx-kick{font-size:14px;letter-spacing:.2em}.hx-num,.hx-off{font-size:64px}.hx-up{font-size:19px}.hx-rule img{height:22px}.hx-clock{padding:10px;gap:8px}.hx-ways{gap:10px}.hx-way{padding:12px 12px 14px}.hx-way em{display:none}.hx-way b{font-size:16px}.hx-way span{display:none}.hx-ask{margin-top:24px}.hx-luna{width:92px}}
+@media (max-width:900px){.hx-ways{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.hx-way{padding:12px 10px 14px}.hx-kick{font-size:14px;letter-spacing:.2em}.hx-num,.hx-off{font-size:64px}.hx-up{font-size:19px}.hx-rule img{height:22px}.hx-clock{padding:10px;gap:8px}.hx-ways{gap:10px}.hx-way em{display:none}.hx-way b{font-size:16px}.hx-way span{display:none}.hx-ask{margin-top:24px}}
 /* sticky navigator */
 .sx-nav{position:sticky;top:var(--hh,0px);z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 6px 18px rgba(19,46,77,.06)}
 .sx-nav .w{display:flex;align-items:center;gap:8px;min-height:62px;overflow-x:auto;scrollbar-width:none}
@@ -951,13 +951,12 @@ html{scroll-padding-top:calc(var(--hh,120px) + 74px)}
   <div class="sx-crumb"><a href="index.html">Home</a> / Year End Clearance</div>
   <div class="hx-stage">
    <div class="hx-copy">
+    <div class="hx-clock"><span class="hx-cl">Ends Dec 31 in</span><div class="sx-cd" data-cd><div><b data-d>00</b><small>days</small></div><div><b data-h>00</b><small>hrs</small></div><div><b data-m>00</b><small>min</small></div><div><b data-s>00</b><small>sec</small></div></div></div>
     <p class="hx-kick">Year End Clearance Sale</p>
     <div class="hx-rule" aria-hidden="true"><i></i><img src="img/logo_intro.png" alt=""><i></i></div>
     <h1 class="hx-big"><span class="hx-up">Up<br>to</span><span class="hx-num">40%</span><span class="hx-off">Off</span></h1>
     <p class="hx-sub">54 mattresses from 11 top brands. Queens from <b>$199.99</b>, and save up to <b>$825</b>.</p>
-    <div class="hx-clock"><span class="hx-cl">Ends Dec 31 in</span><div class="sx-cd" data-cd><div><b data-d>00</b><small>days</small></div><div><b data-h>00</b><small>hrs</small></div><div><b data-m>00</b><small>min</small></div><div><b data-s>00</b><small>sec</small></div></div></div>
    </div>
-   <img class="hx-luna" src="img/luna_pleft.webp" alt="Luna, the Sleepworld moon, pointing at the sale">
   </div>
   <p class="hx-ask">How do you want to save?</p>
   <div class="hx-ways">

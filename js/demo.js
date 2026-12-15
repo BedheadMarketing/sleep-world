@@ -161,8 +161,8 @@ const PDP_STEPS=[
   expect:'Fewer exits from this page, and more product views per visit.'}
 ];
 const SALE_STEPS=[
- {sel:'.sx-hero',t:'A sale page that sells the event',c:10,
-  why:'Clicking Sale on the current site drops shoppers into a list of 54 mattresses sorted by price, starting with a 4-inch foam mattress. We open with a full event banner in the look of the clearance ads: the offer in giant type, Luna, a ticking countdown, four ways to save, and a ticker of real deals.',
+ {sel:'.hx',t:'A sale page that sells the event',c:10,
+  why:'Clicking Sale on the current site drops shoppers into a list of 54 mattresses sorted by price, starting with a 4-inch foam mattress. We open with a full event banner in the look of the clearance ads: a ticking countdown up top, the offer in giant type, four ways to save, and a ticker of real deals.',
   matters:'The first screen decides whether a shopper believes there is a real deal here. A plain product list says “nothing special”.',
   expect:'Fewer people leaving the sale page right away, and more clicks into deals.'},
  {sel:'.sx-nav',t:'Every way to shop the sale, one tap away',c:7,
