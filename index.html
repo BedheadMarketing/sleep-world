@@ -478,7 +478,7 @@ footer a:hover{color:#fff}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:120;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
 .credit{position:fixed;left:14px;bottom:14px;z-index:90;background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.12);border-radius:999px;font-size:12px;padding:6px 12px;font-weight:600}
-.proof{position:fixed;left:14px;bottom:56px;z-index:95;width:min(350px,calc(100vw - 28px));opacity:0;transform:translateY(16px) scale(.97);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.3,1.3,.5,1)}
+.proof{position:fixed;left:14px;bottom:16px;z-index:95;width:min(350px,calc(100vw - 28px));opacity:0;transform:translateY(16px) scale(.97);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.3,1.3,.5,1)}
 .proof.on{opacity:1;transform:none;pointer-events:auto}
 .proof .pin{display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);text-decoration:none;border-radius:18px;padding:10px 30px 10px 10px;box-shadow:0 14px 40px rgba(15,39,66,.22),0 0 0 1px rgba(15,39,66,.06)}
 .proof .pin:hover{box-shadow:0 16px 44px rgba(15,39,66,.28),0 0 0 2px var(--gold)}
@@ -499,7 +499,7 @@ footer a:hover{color:#fff}
 .proof .pstars{color:#e0a100;letter-spacing:1px}
 .proof .px{position:absolute;right:6px;top:6px;z-index:1;width:24px;height:24px;border:0;border-radius:50%;background:transparent;color:#9aa8b8;font-size:17px;line-height:1;cursor:pointer}
 .proof .px:hover{background:var(--soft);color:var(--ink)}
-@media(max-width:900px){.proof{bottom:126px;width:min(330px,calc(100vw - 110px))}.proof .pim,.proof .pic{width:52px;height:52px}.proof .ptx{font-size:13px}}
+@media(max-width:900px){.proof{bottom:86px;width:min(330px,calc(100vw - 110px))}.proof .pim,.proof .pic{width:52px;height:52px}.proof .ptx{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.proof{transition:opacity .2s}.proof .pdot{animation:none}}
 
 
@@ -1199,7 +1199,6 @@ window.lunaKit=(()=>{let p;return()=>p||(p=new Promise((res,rej)=>{const sc=docu
  <div class="lc-tip" id="lctip">Hi, I'm Luna! <b>Need help finding your mattress?</b></div>
  <button type="button" class="lc-btn" id="lcbtn" aria-label="Chat with Luna" aria-expanded="false"><img src="img/luna_wave.webp" alt=""><canvas aria-hidden="true"></canvas><span class="dot"></span><span class="lc-ask" aria-hidden="true">Ask Luna</span></button>
 </div>
-<div class="credit">Homepage concept · Prepared by Bedhead</div>
 <div class="proof" id="proof" role="status" aria-live="polite"><button class="px" type="button" aria-label="Dismiss">×</button><a class="pin" id="proofIn" href="#sale"></a></div>
 <script>(function(){
 const el=document.getElementById('proof'),inn=document.getElementById('proofIn');if(!el)return;
