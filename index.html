@@ -1230,6 +1230,7 @@ tm=setTimeout(show,7000);
 })();</script>
 
 
+<script src="js/zips.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1490,12 +1491,15 @@ function setStore(i){cur=i;const [n,a,p,,,c]=S[i];$$('.sname').forEach(e=>e.text
  const g=$('.sdir');if(g)g.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent("Mancini's Sleepworld "+a);
  renderList();}
 let qry='',from=null;
+// center of a ZIP, or of every ZIP that starts with a partial one
+const zipAt=q=>{const m=(window.ZIPS||[]).filter(z=>z[0].startsWith(q));return m.length?[1,2].map(i=>m.reduce((t,z)=>t+z[i],0)/m.length):null};
 function renderList(){const q=qry.trim().toLowerCase();let L=S.map((x,k)=>k);
  const zip=/^\d{3,5}$/.test(q);
  if(q&&!zip)L=L.filter(k=>(S[k][0]+' '+S[k][6]+' '+S[k][7]).toLowerCase().includes(q));
- const dist=k=>from?hv(from[0],from[1],S[k]):(zip?Math.abs(+S[k][7]-+q.padEnd(5,'0')):mi(cur,k));
+ const at=from||(zip?zipAt(q):null);
+ const dist=k=>at?hv(at[0],at[1],S[k]):(zip?Math.abs(+S[k][7]-+q.padEnd(5,'0')):mi(cur,k));
  L.sort((x,y)=>dist(x)-dist(y));
- $('#slist').innerHTML=L.length?L.map(k=>{const [n,a,p,,,c]=S[k];const d=from?hv(from[0],from[1],S[k]):mi(cur,k);return `<button data-s="${k}"${c?'':' disabled'}${k===cur?' aria-current="true"':''}><span><b>${n}</b>${k===cur?'<em class="me">Your store</em>':''}${c?'':'<em class="soon">Coming soon</em>'}<br><small>${a}</small></span><small class="sd">${(!zip||from)&&k!==cur?d.toFixed(1)+' mi<br>':''}${p}</small></button>`}).join(''):`<p class="none">No stores match "${qry.replace(/[<>&"]/g,'')}". Try a nearby city or ZIP.</p>`;
+ $('#slist').innerHTML=L.length?L.map(k=>{const [n,a,p,,,c]=S[k];const d=at?dist(k):mi(cur,k);return `<button data-s="${k}"${c?'':' disabled'}${k===cur?' aria-current="true"':''}><span><b>${n}</b>${k===cur?'<em class="me">Your store</em>':''}${c?'':'<em class="soon">Coming soon</em>'}<br><small>${a}</small></span><small class="sd">${(at||!zip&&k!==cur)?d.toFixed(1)+' mi<br>':''}${p}</small></button>`}).join(''):`<p class="none">No stores match "${qry.replace(/[<>&"]/g,'')}". Try a nearby city or ZIP.</p>`;
  $('#scount').textContent=q?(zip?'Closest to ZIP '+q:L.length+' of '+S.length+' locations'):(from?'Closest to you':S.length+' locations, nearest to '+S[cur][0]+' first');}
 $('#sq').addEventListener('input',e=>{qry=e.target.value;from=null;renderList()});
 $('#sgeo').addEventListener('click',()=>{if(!navigator.geolocation){toast('Location is not available in this browser.');return}
