@@ -96,7 +96,7 @@ const PDP_STEPS=[
   matters:'A clearance price only works if people can see what they’re saving. Without the anchor, the best deal on the site looks ordinary.',
   expect:'A higher add-to-cart rate on this page. This is the biggest lever we have here.'},
  {sel:'.buy .cmini',t:'Comfort shown on one simple scale',c:8,e:1,
-  why:'The current SleepMatch graphic says “red = extra firm” on a Medium mattress. We show Medium on the same 5-level scale used across the site, with who it suits and a link to Luna’s comfort guide.',
+  why:'The current SleepMatch graphic says “red = extra firm” on a Medium mattress. We show Medium on the same plush, medium and firm scale used across the site, with who it suits and a link to Luna’s comfort guide.',
   matters:'“Will this feel right?” is the top reason people don’t buy a mattress online. A confusing firmness label makes them leave or go to a store.',
   expect:'Fewer people leaving to compare, and more opening the comfort guide and then adding to cart.'},
  {sel:'#sizes',t:'Starts on Queen, with correct sizes',c:7,e:1,

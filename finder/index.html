@@ -189,7 +189,7 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 
  <!-- position result -->
  <section class="sc" id="pos"><div>
-  <div class="card imgcard fl" data-at=".05"><img class="sink" data-at=".3" id="pImg" src="img/luna_c_mplush.webp" alt=""></div>
+  <div class="card imgcard fl" data-at=".05"><img class="sink" data-at=".3" id="pImg" src="img/luna_c_plush.webp" alt=""></div>
   <div class="tag fade" data-at=".9" id="pTag"></div>
   <div class="txt">
    <div class="eyebrow up" data-at=".2" id="pEye"></div>
@@ -249,7 +249,7 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 
  <!-- result -->
  <section class="sc" id="result"><div>
-  <div class="card imgcard fl" data-at=".05"><img class="sink" data-at=".3" id="rImg" src="img/luna_c_mplush.webp" alt=""></div>
+  <div class="card imgcard fl" data-at=".05"><img class="sink" data-at=".3" id="rImg" src="img/luna_c_plush.webp" alt=""></div>
   <div class="tag fade" data-at=".9" id="rTag"></div>
   <div class="txt">
    <div class="eyebrow up" data-at=".2" id="rEye">Your match</div>
@@ -287,34 +287,32 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
  // comfort data from the Mancini's Mattress Fit Guide
  const SW='https://www.sleepworld.com';
  const L=[
-  {n:'Plush',img:'plush',d:'Deep cushioning. Your shoulders and hips settle into a soft, cradling surface.',t:['Side sleepers','Lighter bodies','Deep cushioning'],u:'/mattresses/soft/'},
-  {n:'Medium Plush',img:'mplush',d:'Gentle contouring. A soft hug around your shoulders and hips with a little less sink.',t:['Side sleepers','Combination sleepers','Gentle contouring'],u:'/mattresses/soft/'},
-  {n:'Medium',img:'medium',d:'Balanced comfort. A little cushioning and a steady surface give you room to change positions.',t:['Combination sleepers','Side & back sleepers','Balanced comfort'],u:'/mattresses/medium/'},
-  {n:'Medium Firm',img:'mfirm',d:'Cushioning with less sink. A steadier feel helps keep your hips from settling too deeply.',t:['Back sleepers','Stomach sleepers','Less sink'],u:'/mattresses/firm/'},
-  {n:'Firm',img:'firm',d:'A stable, level feel. This surface gives very little under your midsection.',t:['Stomach sleepers','Heavier bodies','Minimal sink'],u:'/mattresses/extra-firm/'}];
+  {n:'Plush',img:'plush',d:'Soft, cradling comfort. Your shoulders and hips settle in while the bed hugs your curves.',t:['Side sleepers','Lighter bodies','Deep cushioning'],u:'/mattresses/soft/'},
+  {n:'Medium',img:'medium',d:'Balanced comfort. A little cushioning and a steady surface keep you level and give you room to change positions.',t:['Back sleepers','Combination sleepers','Balanced comfort'],u:'/mattresses/medium/'},
+  {n:'Firm',img:'firm',d:'A stable, level feel. This surface gives very little under your midsection.',t:['Stomach sleepers','Heavier bodies','Minimal sink'],u:'/mattresses/firm/'}];
  const P={
-  side:{eye:'Side sleepers',who:'a side sleeper',start:1,range:[0,2],img:'mplush',tag:'Medium Plush',head:'Start with <em>Medium Plush</em>',
-   ticks:['Your shoulder and hip sink in just enough','Your waist stays supported, so your spine stays straight'],w:[[0,1],[1,2],[2,3]]},
-  back:{eye:'Back sleepers',who:'a back sleeper',start:3,range:[2,3],img:'mfirm',tag:'Medium Firm',head:'Start with <em>Medium Firm</em>',
-   ticks:['Your hips settle in slightly','Your lower back keeps its natural curve'],w:[[1,2],[2,3],[3,4]]},
-  stomach:{eye:'Stomach sleepers',who:'a stomach sleeper',start:4,range:[3,4],img:'firm',tag:'Firm',head:'Start with <em>Firm</em>',
-   ticks:['Keeps your middle from dipping too far','Pressure at your ribs or hips? Compare Medium Firm'],w:[[2,3],[3,4],[4,4]]},
-  combo:{eye:'A mix of positions',who:'a combination sleeper',start:2.5,range:[2,3],img:'medium',tag:'Medium',head:'Try <em>Medium</em> to <em>Medium Firm</em>',
-   ticks:['Easy to roll from one position to the next','Mostly in one position? Start with that one'],w:[[1,2],[2,3],[3,4]]}};
+  side:{eye:'Side sleepers',who:'a side sleeper',start:0,range:[0,1],img:'plush',tag:'Plush',head:'Start with <em>Plush</em>',
+   ticks:['Your shoulder and hip sink in just enough','Your waist stays supported, so your spine stays straight'],w:[[0,0],[0,1],[1,1]]},
+  back:{eye:'Back sleepers',who:'a back sleeper',start:1,range:[1,2],img:'medium',tag:'Medium',head:'Start with <em>Medium</em>',
+   ticks:['Your hips settle in slightly','Your lower back keeps its natural curve'],w:[[1,1],[1,2],[2,2]]},
+  stomach:{eye:'Stomach sleepers',who:'a stomach sleeper',start:2,range:[1,2],img:'firm',tag:'Firm',head:'Start with <em>Firm</em>',
+   ticks:['Keeps your middle from dipping too far','Pressure at your ribs or hips? Compare Medium'],w:[[1,2],[2,2],[2,2]]},
+  combo:{eye:'A mix of positions',who:'a combination sleeper',start:1,range:[1,1],img:'medium',tag:'Medium',head:'Start with <em>Medium</em>',
+   ticks:['Easy to roll from one position to the next','Mostly in one position? Start with that one'],w:[[0,1],[1,1],[1,2]]}};
  const WL=['under 130 lb','between 130 and 230 lb','over 230 lb'];
  const S={pos:'side',w:-1,touched:false,cmp:false};
 
  // scale dots and labels
- $$('.dots').forEach(d=>d.outerHTML=L.map((l,k)=>`<i class="dot" style="left:${k*25}%"></i><span class="lab" style="left:${k*25}%">${l.n}</span>`).join(''));
- const band=(el,[a,b])=>{el.style.left=(a*25-1.5)+'%';el.style.width=((b-a)*25+3)+'%';};
+ $$('.dots').forEach(d=>d.outerHTML=L.map((l,k)=>`<i class="dot" style="left:${k*50}%"></i><span class="lab" style="left:${k*50}%">${l.n}</span>`).join(''));
+ const band=(el,[a,b])=>{el.style.left=(a*50-1.5)+'%';el.style.width=((b-a)*50+3)+'%';};
  const range=()=>S.w>=0?P[S.pos].w[S.w]:P[S.pos].range;
  const pick=()=>{const [a,b]=range(),s=P[S.pos].start;return Math.abs(a-s)<=Math.abs(b-s)?a:b;};
- const other=k=>{const [a,b]=range();return a!==b?(k===a?b:a):(k>0?k-1:k+1);};
+ const other=k=>{const [a,b]=range();return a!==b?(k===a?b:a):k===1?(S.w===0?0:2):1;};
  const rangeTxt=([a,b])=>a===b?`<b>${L[a].n}</b>`:`<b>${L[a].n}</b> to <b>${L[b].n}</b>`;
 
  function fillPos(){const p=P[S.pos];$('#pImg').src=`img/luna_c_${p.img}.webp`;$('#pImg').alt=`Luna on a ${p.tag} mattress`;$('#pTag').textContent=p.tag;
   $('#pEye').textContent=p.eye;$('#pHead').innerHTML=p.head;$('#pTicks').innerHTML=p.ticks.map((t,k)=>`<li class="up" data-at="${.8+k*.3}"><i></i>${t}</li>`).join('');
-  band($('#pBand'),p.range);$('#pPin').style.left=(p.start*25)+'%';}
+  band($('#pBand'),p.range);$('#pPin').style.left=(p.start*50)+'%';}
  function fillBuild(){$$('.chip').forEach(c=>c.setAttribute('aria-pressed',S.touched&&+c.dataset.w===S.w));
   const rg=range();band($('#bBand'),rg);
   $('#bRes').innerHTML=S.touched&&S.w>=0?`Try ${rangeTxt(rg)}`:`As ${P[S.pos].who}: ${rangeTxt(rg)}`;}
@@ -326,7 +324,7 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
   $('#rTags').innerHTML=l.t.map(t=>`<span>${t}</span>`).join('');
   $('#rShop').innerHTML=`Shop ${l.n} <span class="ar">→</span>`;$('#rShop').href=SW+l.u;
   $('#rCmp').textContent=S.cmp?`Back to ${L[o].n}`:`Compare ${L[o].n}`;
-  band($('#rBand'),range());$('#rPin').style.left=(k*25)+'%';$('#rPin b').textContent=S.cmp?'Comparing':"Luna's pick";
+  band($('#rBand'),range());$('#rPin').style.left=(k*50)+'%';$('#rPin b').textContent=S.cmp?'Comparing':"Luna's pick";
   if(swap)['#rImg','#rHead','#rBody','#rTags','#rTag'].forEach(s=>{const e=$(s);e.classList.remove('swap');void e.offsetWidth;e.classList.add('swap');});}
 
  // navigation
